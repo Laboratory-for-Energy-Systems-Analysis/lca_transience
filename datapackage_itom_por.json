@@ -1,8 +1,8 @@
 {
     "profile": "data-package",
-    "name": "ce-economy",
-    "title": "Output of ce economy measures",
-    "description": "Implementation ce economy measures into premise",
+    "name": "itom_por",
+    "title": "Output ITOM-POR into premise",
+    "description": "Implementation of ITOM-POR into premise",
     "version": "0.0.1",
     "contributors":[
     {
@@ -13,12 +13,11 @@
         "premise": ">=2.2.1"
     },
     "ecoinvent": {
-        "version": "3.10",
+        "version": "3.12",
         "system model": "cut-off"
     },
     "scenarios": [
-        "WP1 NPI_ce",
-        "WP1 NetZero_ce"
+        "CL"
     ],
     "licenses": [{
     "id": "CC0-1.0",
@@ -27,7 +26,7 @@
       }],
     "resources": [
         {
-            "path": "scenario_data/scenario_data_ce.csv",
+            "path": "scenario_data/scenario_data_itom_por.csv",
             "profile": "tabular-data-resource",
             "name": "scenario_data",
             "format": "csv",
@@ -102,7 +101,7 @@
             }
         },
         {
-            "path": "configuration_file/config_ce.yaml",
+            "path": "configuration_file/config_itom_por.yaml",
             "profile": "data-resource",
             "name": "config",
             "format": "yaml",
@@ -110,7 +109,7 @@
             "encoding": "utf-8"
         },
         {
-            "path": "inventories/lci-ce.xlsx",
+            "path": "inventories/lci-itom_por.xlsx",
             "profile": "data-resource",
             "name": "inventories",
             "format": "csv",
