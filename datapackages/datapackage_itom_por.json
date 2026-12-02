@@ -102,7 +102,7 @@
             }
         },
         {
-            "path": "configuration_file/config_itom_por-rebuild.yaml",
+            "path": "configuration_file/config_itom_por-rebuild-economic.yaml",
             "profile": "data-resource",
             "name": "config",
             "format": "yaml",

@@ -1,0 +1,966 @@
+name,reference product,ISIC rev.4 ecoinvent,lifetime,param_confidence
+"Passenger car, compressed gas, Medium, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,14.74,0.7
+"Passenger car, gasoline, Lower medium, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,14.74,0.7
+"wind power plant construction, 2MW, offshore, moving parts, direct drive","wind power plant, 2MW, offshore, moving parts",4220:Construction of utility projects,20,0.6
+hydrogen transmission pipeline construction,"pipeline, for hydrogen transmission",4930:Transport via pipeline,50,0.75
+hydrogen transmission pipeline installation,"pipeline, for hydrogen transmission",4930:Transport via pipeline,50,0.75
+hard coal briquettes factory construction,hard coal briquettes factory,4290:Construction of other civil engineering projects,40,0.6
+"heat and power co-generation unit construction, 6400kW thermal, common components for heat+electricity","heat and power co-generation unit, 6400kW thermal, common components for heat+electricity",4220:Construction of utility projects,20,0.7
+"pump production, 40W","pump, 40W",2812:Manufacture of fluid power equipment,12,0.5
+procurement TI EPR,procurement TI EPR,4290:Construction of other civil engineering projects,40,0.6
+"wooden board factory construction, cement bonded boards","wooden board factory, cement bonded boards",4290:Construction of other civil engineering projects,50,0.6
+"Passenger car, plugin gasoline hybrid, Lower medium, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+"pipeline construction, natural gas, long distance, high capacity, onshore","pipeline, natural gas, long distance, high capacity, onshore",4220:Construction of utility projects,40,0.6
+"Passenger car, compressed gas, Small, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,14.74,0.65
+"hydropower plant construction, run-of-river","hydropower plant, run-of-river",4220:Construction of utility projects,80,0.5
+"Passenger car, gasoline, Van, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.55
+"furnace production, logs, hardwood storage area, 30kW","furnace, logs, hardwood storage area, 30kW","2815:Manufacture of ovens, furnaces and furnace burners",15,0.6
+"Passenger car, gasoline, Lower medium, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, diesel hybrid, Van, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.75
+"photovoltaic plant construction, 570kWp, multi-Si, on open ground","photovoltaic plant, 570kWp, multi-Si, on open ground",4220:Construction of utility projects,30,0.75
+"anaerobic digestion plant construction, agriculture, with methane recovery","anaerobic digestion plant, agriculture, with methane recovery",4290:Construction of other civil engineering projects,20,0.6
+"heat and power co-generation unit construction, 50kW electrical, components for electricity only","heat and power co-generation unit, 50kW electrical, components for electricity only",4220:Construction of utility projects,15,0.7
+"wind power plant construction, 2MW, offshore, moving parts","wind power plant, 2MW, offshore, moving parts",4220:Construction of utility projects,20,0.7
+"gas motor production, mini CHP plant","gas motor, mini CHP plant","2710:Manufacture of electric motors, generators, transformers and electricity di",15,0.5
+"Passenger car, diesel hybrid, Large SUV, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,12,0.6
+"Passenger bus, diesel, 13m single deck urban bus, EURO-V","Passenger bus, EURO-V",2910:Manufacture of motor vehicles,13,0.6
+hard coal coke factory construction,hard coal coke factory,4290:Construction of other civil engineering projects,30,0.6
+switchgear MV,switchgear MV,0161:Support activities for crop production,25,0.7
+"Passenger bus, compressed gas, 13m single deck urban bus, EURO-III","Passenger bus, EURO-III",2910:Manufacture of motor vehicles,13,0.5
+"passenger bus, fuel cell electric, 13m single deck coach bus",passenger bus,2910:Manufacture of motor vehicles,13,0.6
+"methanol production facility, construction","methanol production facility, construction",4290:Construction of other civil engineering projects,50,0.6
+"passenger car production, electric, without battery","passenger car, electric, without battery",2910:Manufacture of motor vehicles,14.74,0.7
+transformer 12kV,transformer 12kV,0161:Support activities for crop production,50,0.7
+"oil storage production, 3000l","oil storage, 3000l","2512:Manufacture of tanks, reservoirs and containers of metal",20,0.6
+foam glass factory construction,foam glass factory,4290:Construction of other civil engineering projects,80,0.6
+vegetable oil refinery construction,vegetable oil refinery,4290:Construction of other civil engineering projects,50,0.6
+packaging box factory construction,packaging box factory,4290:Construction of other civil engineering projects,50,0.6
+"Passenger car, diesel hybrid, Medium, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.55
+"deep well drilling, for deep geothermal power","deep well, drilled, for geothermal power",0990:Support activities for other mining and quarrying,30,0.45
+"photovoltaic slanted-roof installation, 3kWp, ribbon-Si, laminated, integrated, on roof","photovoltaic slanted-roof installation, 3kWp, ribbon-Si, laminated, integrated, on roof",3320:Installation of industrial machinery and equipment,30,0.55
+"factory construction and operation, for LiS battery",operating battery factory,4290:Construction of other civil engineering projects,80,0.6
+"Passenger car, diesel, Van, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,14.74,0.7
+"tires and wheels, for lorry","tires and wheels, for lorry",2610:Manufacture of electronic components and boards,4,0.7
+"Passenger car, gasoline, Large, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,14.74,0.5
+"printed wiring board mounting facility construction, through-hole mounting line","printed wiring board mounting facility, through-hole mounting line",4290:Construction of other civil engineering projects,25,0.5
+"Passenger car, diesel, Van, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.55
+"battery production, Li-ion, NMC111, rechargeable","battery, Li-ion, NMC111, rechargeable",2720:Manufacture of batteries and accumulators,10,
+"battery production, Li-ion, NMC955","battery, Li-ion, NMC955",2720:Manufacture of batteries and accumulators,10,
+"Passenger car, diesel, Small, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.7
+"lorry production, with refrigeration machine, carbon dioxide, liquid as refrigerant, 16 metric ton","lorry with refrigeration machine, carbon dioxide, liquid as refrigerant, 16 metric ton",2910:Manufacture of motor vehicles,15,
+railway track construction,railway track,4210:Construction of roads and railways,100,0.8
+"mine construction, open cast, hard coal","mine infrastructure, open cast, hard coal",4290:Construction of other civil engineering projects,30,0.4
+transformers,transformers,0161:Support activities for crop production,50,0.85
+pressure vessel with internals EPR,pressure vessel with internals EPR,4290:Construction of other civil engineering projects,60,0.6
+"wind turbine construction, 4.5MW, onshore","wind turbine, 4.5MW, onshore","2811:Manufacture of engines and turbines, except aircraft, vehicle and cycle eng",20,0.6
+"aircraft production, belly-freight aircraft, short haul","aircraft, belly freight, short haul",3030:Manufacture of air and spacecraft and related machinery,25,0.6
+blast furnace production,blast furnace,"2815:Manufacture of ovens, furnaces and furnace burners",50,0.6
+"system controller production, for home storage system","system controller, for home storage system","2512:Manufacture of tanks, reservoirs and containers of metal",15,0.5
+"furnace production, logs, average storage area, 6kW","furnace, logs, average storage area, 6kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+"Passenger car, gasoline, Large SUV, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,12,0.45
+"Passenger bus, diesel hybrid, 9m midibus, EURO-VI","Passenger bus, EURO-VI",2910:Manufacture of motor vehicles,13,0.6
+"collector field area construction, solar tower power plant, 20 MW","collector field area, solar tower power plant, 20 MW",4220:Construction of utility projects,35,0.6
+"Passenger car, gasoline, Small, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,14.74,0.6
+"expansion vessel production, 25l","expansion vessel, 25l","2512:Manufacture of tanks, reservoirs and containers of metal",15,0.6
+"Passenger bus, compressed gas, 13m double deck coach bus, EURO-III","Passenger bus, EURO-III",2910:Manufacture of motor vehicles,13,0.6
+"Passenger bus, compressed gas, 13m double deck coach bus, EURO-VI","Passenger bus, EURO-VI",2910:Manufacture of motor vehicles,13,0.6
+"Passenger bus, compressed gas, 13m single deck coach bus, EURO-III","Passenger bus, EURO-III",2910:Manufacture of motor vehicles,13,0.6
+"Passenger bus, compressed gas, 13m single deck coach bus, EURO-IV","Passenger bus, EURO-IV",2910:Manufacture of motor vehicles,13,0.6
+"Passenger bus, compressed gas, 13m single deck urban bus, EURO-IV","Passenger bus, EURO-IV",2910:Manufacture of motor vehicles,13,0.6
+"Passenger bus, compressed gas, 9m midibus, EURO-IV","Passenger bus, EURO-IV",2910:Manufacture of motor vehicles,13,0.6
+"Passenger bus, compressed gas, 9m midibus, EURO-V","Passenger bus, EURO-V",2910:Manufacture of motor vehicles,13,0.6
+"Passenger bus, diesel hybrid, 13m double deck urban bus, EURO-VI","Passenger bus, EURO-VI",2910:Manufacture of motor vehicles,13,0.6
+"Passenger bus, diesel hybrid, 13m single deck coach bus, EURO-VI","Passenger bus, EURO-VI",2910:Manufacture of motor vehicles,13,0.6
+"Passenger bus, diesel hybrid, 13m single deck urban bus, EURO-VI","Passenger bus, EURO-VI",2910:Manufacture of motor vehicles,13,0.6
+"Passenger bus, diesel, 13m double deck coach bus, EURO-III","Passenger bus, EURO-III",2910:Manufacture of motor vehicles,13,0.6
+"Passenger bus, diesel, 13m double deck coach bus, EURO-VI","Passenger bus, EURO-VI",2910:Manufacture of motor vehicles,13,0.6
+"Passenger bus, diesel, 13m double deck urban bus, EURO-III","Passenger bus, EURO-III",2910:Manufacture of motor vehicles,13,0.6
+"Passenger bus, diesel, 13m double deck urban bus, EURO-V","Passenger bus, EURO-V",2910:Manufacture of motor vehicles,13,0.6
+"Passenger bus, diesel, 13m single deck coach bus, EURO-III","Passenger bus, EURO-III",2910:Manufacture of motor vehicles,13,0.6
+"Passenger bus, diesel, 13m single deck coach bus, EURO-V","Passenger bus, EURO-V",2910:Manufacture of motor vehicles,13,0.6
+"Passenger bus, diesel, 13m single deck urban bus, EURO-IV","Passenger bus, EURO-IV",2910:Manufacture of motor vehicles,13,0.6
+"Passenger bus, diesel, 9m midibus, EURO-III","Passenger bus, EURO-III",2910:Manufacture of motor vehicles,13,0.6
+"Passenger bus, diesel, 9m midibus, EURO-VI","Passenger bus, EURO-VI",2910:Manufacture of motor vehicles,13,0.6
+"passenger bus, battery electric - overnight charging, 13m double deck urban bus",passenger bus,2910:Manufacture of motor vehicles,13,0.6
+"passenger bus, battery electric - overnight charging, 13m single deck urban bus",passenger bus,2910:Manufacture of motor vehicles,13,0.6
+"passenger bus, battery electric - overnight charging, 18m articulated urban bus",passenger bus,2910:Manufacture of motor vehicles,13,0.6
+"passenger bus, fuel cell electric, 13m double deck coach bus",passenger bus,2910:Manufacture of motor vehicles,13,0.6
+"passenger bus, fuel cell electric, 13m double deck urban bus",passenger bus,2910:Manufacture of motor vehicles,13,0.6
+"passenger bus, fuel cell electric, 9m midibus",passenger bus,2910:Manufacture of motor vehicles,13,0.6
+"building construction, hall","building, hall",4100:Construction of buildings,60,0.7
+"transmission network construction, electricity, high voltage direct current subsea cable","transmission network, electricity, high voltage direct current subsea cable",4220:Construction of utility projects,40,0.5
+"wastewater treatment facility construction, lagoon, capacity 1.0E9l/year","wastewater treatment facility, capacity 1E9l/year",4220:Construction of utility projects,40,0.5
+"storage building construction, chemicals, solid","storage building, chemicals, solid",4100:Construction of buildings,50,0.5
+"Passenger car, compressed gas, Lower medium, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,14.74,0.5
+uranium mill construction,uranium mill,4100:Construction of buildings,35,0.7
+"Passenger car, gasoline, Large SUV, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,12,0.6
+"Passenger car, gasoline hybrid, Van, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+catenary system,catenary system,2720:Manufacture of batteries and accumulators,50,0.7
+photovoltaic panel factory construction,photovoltaic panel factory,4290:Construction of other civil engineering projects,25,0.6
+"manual treatment facility construction, waste electric and electronic equipment","manual treatment facility, waste electric and electronic equipment",4290:Construction of other civil engineering projects,25,0.5
+"furnace production, logs, softwood storage area, 100kW","furnace, logs, softwood storage area, 100kW","2815:Manufacture of ovens, furnaces and furnace burners",15,0.6
+"heat distribution equipment production, hydronic radiant floor heating, 150m2","heat distribution equipment, hydronic radiant floor heating, 150m2","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+"heat pump production, heat and power co-generation unit, 160kW electrical","heat pump, heat and power co-generation unit, 160kW electrical","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+"furnace production, logs, 6kW","furnace, logs, 6kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+"water works construction, capacity 1.1E10l/year, direct filtration treatment","water works, capacity 1.1E10l/year",4220:Construction of utility projects,60,0.6
+"train production, passenger, long-distance","train, passenger, long-distance",3020:Manufacture of railway locomotives and rolling stock,40,0.7
+"current collector production, for VRFB system","current collector, for VRFB system","2710:Manufacture of electric motors, generators, transformers and electricity di",20,0.7
+airport construction,airport,4210:Construction of roads and railways,100,0.8
+"lorry production, diesel hybrid, 26 metric ton",truck,2910:Manufacture of motor vehicles,16,0.6
+"furnace production, wood chips, hardwood storage area, 300kW","furnace, wood chips, hardwood storage area, 300kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+"Moped, gasoline, <4kW, EURO-3","Moped, gasoline, <4kW, EURO-3",4922:Other passenger land transport,12,0.5
+"wind turbine network connection construction, 4.5MW, onshore","wind turbine network connection, 4.5MW, onshore","2811:Manufacture of engines and turbines, except aircraft, vehicle and cycle eng",20,0.75
+agricultural trailer production,agricultural trailer,2821:Manufacture of agricultural and forestry machinery,20,0.5
+"wind turbine construction, 2MW, onshore, direct drive","wind turbine, 2MW, onshore",4220:Construction of utility projects,20,0.75
+power generation subsystem for thermochemical water splitting,power generation subsystem,4220:Construction of utility projects,30,0.6
+ventilation components factory construction,ventilation components factory,4290:Construction of other civil engineering projects,50,0.7
+"Passenger car, diesel, Medium, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.55
+support primary EPR,support primary EPR,4290:Construction of other civil engineering projects,60,0.5
+"thermal storage system construction, solar tower power plant, 20 MW","used nitrate salts, for solar power application",4220:Construction of utility projects,35,0.7
+conveyor belt production,conveyor belt,2816:Manufacture of lifting and handling equipment,10,0.7
+lignite dust factory construction,lignite dust factory,4290:Construction of other civil engineering projects,80,0.6
+"refrigeration machine production, carbon dioxide, liquid as refrigerant","refrigeration machine, carbon dioxide, liquid as refrigerant",2920:Manufacture of bodies (coachwork) for motor vehicles; manufacture of traile,25,0.6
+"wind turbine construction, 4.5MW, onshore, direct drive","wind turbine, 4.5MW, onshore",4220:Construction of utility projects,20,0.6
+"pipes, valves TI EPR","pipes, valves TI EPR",4290:Construction of other civil engineering projects,40,0.7
+"Passenger car, plugin gasoline hybrid, Lower medium, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.55
+"valve, average, NI EPR","valve, average, NI EPR",4290:Construction of other civil engineering projects,30,0.55
+"battery production, Li-ion, LiMn2O4, rechargeable","battery, Li-ion, LiMn2O4, rechargeable",2720:Manufacture of batteries and accumulators,10,
+"battery production, Na-NiCl, rechargeable","battery, Na-NiCl, rechargeable",2720:Manufacture of batteries and accumulators,10,
+"battery production, NiMH, rechargeable","battery, NiMH, rechargeable",2720:Manufacture of batteries and accumulators,10,
+gluing mill construction,gluing mill,4290:Construction of other civil engineering projects,40,0.65
+liquid manure storage and processing facility construction,liquid manure storage and processing facility,4290:Construction of other civil engineering projects,40,0.7
+"Passenger car, plugin diesel hybrid, Lower medium, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.65
+"fuel cell system assembly, 1 kWe, proton exchange membrane (PEM)","fuel cell system, 1 kWe, proton exchange membrane (PEM)","4322:Plumbing, heat and air-conditioning installation",10,0.45
+"Passenger car, compressed gas, Large, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, compressed gas, Lower medium, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, compressed gas, Mini, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, compressed gas, Van, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, compressed gas, Van, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, diesel hybrid, Large, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, diesel hybrid, Small, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, diesel, Lower medium, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, diesel, Mini, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, diesel, Van, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, gasoline, Mini, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, plugin diesel hybrid, Small, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, plugin diesel hybrid, Van, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, plugin diesel hybrid, Van, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+"passenger car production, diesel","passenger car, diesel",2910:Manufacture of motor vehicles,14.74,0.6
+"passenger car, battery electric, Micro",passenger car,2910:Manufacture of motor vehicles,14.74,0.6
+"building construction, hall, wood construction","building, hall, wood construction",4100:Construction of buildings,50,0.7
+"Passenger car, plugin gasoline hybrid, Large SUV, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,12,0.55
+"photovoltaic slanted-roof installation, 3kWp, a-Si, laminated, integrated, on roof","photovoltaic slanted-roof installation, 3kWp, a-Si, laminated, integrated, on roof",3320:Installation of industrial machinery and equipment,30,0.55
+"production of locomotive, diesel-electric",locomotive diesel-electric,2011:Manufacture of basic chemicals,35,0.7
+"Passenger car, diesel, Small, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,14.74,0.7
+pump primary EPR,pump primary EPR,4290:Construction of other civil engineering projects,20,0.7
+gas-to-liquid plant construction,gas-to-liquid plant,4290:Construction of other civil engineering projects,35,0.6
+"lorry production, diesel, 60 metric ton",truck,2910:Manufacture of motor vehicles,16,0.5
+"Passenger car, compressed gas, Lower medium, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.7
+"heat pump production, for mini CHP plant","heat pump, for mini CHP plant","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+"deep well drilling, for geothermal power, onshore, 6000m","deep well, for geothermal power, onshore, 6000m",0990:Support activities for other mining and quarrying,30,0.45
+distribution sheds,distribution sheds,0161:Support activities for crop production,50,0.8
+"absorption chiller production, 100kW","absorption chiller, 100kW",2819:Manufacture of other general-purpose machinery,20,0.6
+limestone quarry construction,limestone quarry infrastructure,4290:Construction of other civil engineering projects,50,0.7
+pressurizer primary EPR,pressurizer primary EPR,4290:Construction of other civil engineering projects,60,0.6
+"heat transport fluid system construction, solar thermal parabolic trough, 50 MW","heat transport fluid system, solar thermal parabolic trough, 50 MW",4220:Construction of utility projects,35,0.6
+ceramic factory construction,ceramic factory,4290:Construction of other civil engineering projects,50,0.6
+"mine infrastructure construction, treatment of sulfidic tailing, off-site, high gold content","mine infrastructure, treatment of sulfidic tailing, off-site, high gold content",4290:Construction of other civil engineering projects,50,0.4
+"photovoltaic panel installation, 0.5kWp, perovskite","photovoltaic panel, perovskite",2610:Manufacture of electronic components and boards,30,0.4
+"furnace production, logs, 30kW","furnace, logs, 30kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.5
+"heat and power co-generation unit construction, 160kW electrical, components for heat only","heat and power co-generation unit, 160kW electrical, components for heat only",4220:Construction of utility projects,25,0.6
+"construction work, heat and power co-generation unit, 160kW electrical","construction work, heat and power co-generation unit, 160kW electrical","2811:Manufacture of engines and turbines, except aircraft, vehicle and cycle eng",25,0.5
+"purse seiner construction, steel","purse seiner, steel",0311:Marine fishing,30,0.6
+condenser EPR,condenser EPR,4290:Construction of other civil engineering projects,60,0.6
+"furnace production, pellets, 25kW","furnace, pellets, 25kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+"inverter, 20 kW, average, at plant","inverter, 20 kW, average, at plant",4220:Construction of utility projects,15,0.7
+"Passenger car, gasoline, Van, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+"seawater reverse osmosis module production, 8-inch spiral wound, baseline",seawater reverse osmosis module,"3600:Water collection, treatment and supply",5,0.6
+"heat and power co-generation unit construction, 200kW electrical, components for electricity only","heat and power co-generation unit, 200kW electrical, components for electricity only",4220:Construction of utility projects,25,0.7
+"heat storage production, 2000l","heat storage, 2000l","2512:Manufacture of tanks, reservoirs and containers of metal",25,0.6
+sawmill construction,sawmill,4290:Construction of other civil engineering projects,50,0.7
+"geothermal power plant construction, undefined type","geothermal power plant, undefined type",4220:Construction of utility projects,20,0.6
+water storage construction,water storage,4220:Construction of utility projects,70,0.8
+SNG production plant,SNG production plant,2011:Manufacture of basic chemicals,37.5,0.6
+"mine construction, gold-silver-zinc-lead-copper","mine infrastructure, gold-silver-zinc-lead-copper",4290:Construction of other civil engineering projects,50,0.6
+"residential sewer grid construction, 0.087 km","residential sewer grid, 0.087 km",4220:Construction of utility projects,100,0.5
+marine engine construction,marine engine,"2811:Manufacture of engines and turbines, except aircraft, vehicle and cycle eng",20,0.5
+"furnace production, wood chips, with silo, 300kW","furnace, wood chips, with silo, 300kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+"chipper production, stationary, electric","chipper, stationary, electric",2821:Manufacture of agricultural and forestry machinery,20,0.4
+"Passenger car, diesel, Mini, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,14.74,0.5
+"Passenger car, diesel hybrid, Medium SUV, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,12,0.7
+"nuclear power plant construction, boiling water reactor 1000MW","nuclear power plant, boiling water reactor 1000MW",4220:Construction of utility projects,60,0.9
+"ultrafiltration module production, hollow fiber",ultrafiltration module,"3600:Water collection, treatment and supply",7,0.6
+"power block installation, solar tower power plant, 20 MW","power block, solar tower power plant, 20 MW",4220:Construction of utility projects,30,0.6
+"Passenger car, diesel, Van, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.6
+"passenger car, battery electric, Large",passenger car,2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, plugin diesel hybrid, Medium SUV, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,12,0.75
+barge tanker production,barge tanker,3011:Building of ships and floating structures,30,0.7
+"Passenger car, compressed gas, Mini, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,14.74,0.65
+"chemical factory construction, organics","chemical factory, organics",4290:Construction of other civil engineering projects,50,0.6
+"dust collector production, electrostatic precipitator, for industrial use","dust collector, electrostatic precipitator, for industrial use",2819:Manufacture of other general-purpose machinery,30,0.6
+piping NI EPR,piping NI EPR,4290:Construction of other civil engineering projects,50,0.6
+"micro gas turbine production, 100kW electrical","micro gas turbine, 100kW electrical","2811:Manufacture of engines and turbines, except aircraft, vehicle and cycle eng",20,0.5
+"Passenger car, diesel, Medium SUV, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,12,0.5
+"infrastructure construction, for regional distribution of oil product","infrastructure, for regional distribution of oil product",4290:Construction of other civil engineering projects,80,0.6
+"Passenger car, gasoline hybrid, Small, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.75
+fish canning plant construction and maintenance,fish canning plant,4290:Construction of other civil engineering projects,30,0.6
+"Passenger car, gasoline hybrid, Mini, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.7
+"passenger car, battery electric, Mini",passenger car,2910:Manufacture of motor vehicles,14.74,0.6
+"cladding production, crossbar-pole, aluminium","cladding, crossbar-pole, aluminium",2511:Manufacture of structural metal products,40,0.6
+precious metal refinery construction,precious metal refinery,4100:Construction of buildings,25,0.6
+"photovoltaic flat-roof installation, 324 kWp, multi-Si, on roof","photovoltaic flat-roof installation, 324 kWp, multi-Si, on roof",3320:Installation of industrial machinery and equipment,30,0.8
+"hydropower plant construction, reservoir, non-alpine regions","hydropower plant, reservoir, non-alpine regions",4220:Construction of utility projects,150,0.8
+hot water tank factory construction,hot water tank factory,4100:Construction of buildings,50,0.7
+"aircraft production, belly-freight aircraft, very short haul","aircraft, belly freight, very short haul",3030:Manufacture of air and spacecraft and related machinery,25,0.5
+"Passenger car, compressed gas, Medium, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.7
+synthetic gas factory construction,synthetic gas factory,4290:Construction of other civil engineering projects,50,0.5
+"Passenger bus, compressed gas, 13m single deck urban bus, EURO-V","Passenger bus, EURO-V",2910:Manufacture of motor vehicles,13,0.7
+"dust collector production, multicyclone","dust collector, multicyclone",2819:Manufacture of other general-purpose machinery,20,0.6
+"Passenger car, diesel hybrid, Mini, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.7
+"concentrated solar power plant construction, solar tower power plant, 20 MW","concentrated solar power plant, solar tower, 20 MW",4220:Construction of utility projects,35,0.6
+"photovoltaic facade installation, 3kWp, multi-Si, laminated, integrated, at building","photovoltaic facade installation, 3kWp, multi-Si, laminated, integrated, at building",4390:Other specialized construction activities,30,0.6
+"photovoltaic facade installation, 3kWp, multi-Si, panel, mounted, at building","photovoltaic facade installation, 3kWp, multi-Si, panel, mounted, at building",4390:Other specialized construction activities,30,0.6
+"photovoltaic facade installation, 3kWp, single-Si, laminated, integrated, at building","photovoltaic facade installation, 3kWp, single-Si, laminated, integrated, at building",4390:Other specialized construction activities,30,0.6
+"photovoltaic facade installation, 3kWp, single-Si, panel, mounted, at building","photovoltaic facade installation, 3kWp, single-Si, panel, mounted, at building",4390:Other specialized construction activities,30,0.6
+"Passenger car, plugin gasoline hybrid, Large SUV, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,12,0.6
+housing assembly for home storage system,housing for home storage system,4220:Construction of utility projects,20,0.6
+"blower and heat exchange unit production, central, 600-1200 m3/h","blower and heat exchange unit, central, 600-1200 m3/h",2819:Manufacture of other general-purpose machinery,20,0.75
+"housing system construction, pig, fully-slatted floor","housing system, pig, fully-slatted floor, per pig place",4100:Construction of buildings,50,0.5
+gravel/sand quarry construction,gravel/sand quarry infrastructure,4290:Construction of other civil engineering projects,50,0.7
+residual material landfill construction,residual material landfill,4290:Construction of other civil engineering projects,80,
+glass tube factory construction,glass tube factory,4100:Construction of buildings,50,0.6
+solder factory construction,solder factory,4100:Construction of buildings,50,0.6
+"refrigeration machine production, R134a as refrigerant","refrigeration machine, R134a as refrigerant",2920:Manufacture of bodies (coachwork) for motor vehicles; manufacture of traile,25,0.6
+chemical factory construction,chemical factory,4290:Construction of other civil engineering projects,80,0.6
+"anaerobic digestion plant construction, for sewage sludge","anaerobic digestion plant, for sewage sludge",4290:Construction of other civil engineering projects,30,0.6
+slag landfill construction,slag landfill,4290:Construction of other civil engineering projects,80,
+"battery production, lead acid, rechargeable, stationary","battery, lead acid, rechargeable, stationary",2720:Manufacture of batteries and accumulators,10,
+"retarder, for lorry","retarder, for lorry",4923:Freight transport by road,12,0.6
+"Passenger bus, compressed gas, 13m double deck urban bus, EURO-V","Passenger bus, EURO-V",2910:Manufacture of motor vehicles,13,0.7
+"wastewater treatment facility construction, lagoon, capacity 1.6E8l/year","wastewater treatment facility, capacity 1.6E8l/year",4220:Construction of utility projects,40,0.45
+"stack monitoring interface assembly, for VRFB system","stack monitoring interface, for VRFB system",2011:Manufacture of basic chemicals,15,0.6
+"Passenger car, compressed gas, Mini, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,14.74,0.6
+aluminium electrolysis facility construction,aluminium electrolysis facility,4100:Construction of buildings,50,0.6
+"wind power plant construction, 800kW, moving parts","wind power plant, 800kW, moving parts",4220:Construction of utility projects,20,0.7
+syngas production plant,syngas production plant,2011:Manufacture of basic chemicals,37.5,0.6
+"heat and power co-generation unit construction, 200kW electrical, diesel SCR, components for heat only","heat and power co-generation unit, 200kW electrical, diesel SCR, components for heat only",4220:Construction of utility projects,25,0.5
+milking parlour construction,milking parlour,4100:Construction of buildings,50,0.5
+"lorry production, fuel cell electric, 40 metric ton",truck,2910:Manufacture of motor vehicles,16,0.6
+"current collector housing production, for RFB",current collector housing,2011:Manufacture of basic chemicals,20,0.7
+"open ground construction, on ground","open ground construction, on ground",4290:Construction of other civil engineering projects,30,0.6
+"printed wiring board mounting facility construction, surface mounting line","printed wiring board mounting facility, surface mounting line",4290:Construction of other civil engineering projects,25,0.5
+"passenger car, fuel cell electric, Large SUV",passenger car,2910:Manufacture of motor vehicles,12,0.6
+"electric installation, 324 kWp photovoltaic plant, at plant","electric installation, 324 kWp photovoltaic plant, at plant",3320:Installation of industrial machinery and equipment,30,0.75
+"transformer production, 315kVA, 11kV2","transformer, 315kVA, 11kV2",2011:Manufacture of basic chemicals,40,0.7
+"lorry production, compressed gas, 40 metric ton",truck,2910:Manufacture of motor vehicles,16,0.6
+packaging glass factory construction,packaging glass factory,4290:Construction of other civil engineering projects,50,0.6
+photovoltaic panel factory CdTe,photovoltaic panel factory CdTe,4290:Construction of other civil engineering projects,25,0.5
+"furnace production, wood chips, with silo, 50kW","furnace, wood chips, with silo, 50kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+natural gas processing plant production,natural gas processing plant,0620:Extraction of natural gas,60,0.7
+"Passenger car, compressed gas, Van, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,14.74,0.5
+"Passenger car, plugin diesel hybrid, Medium, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.8
+"industrial furnace production, coal, 1-10MW","industrial furnace, coal, 1-10MW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.5
+"home electricity storage system, 14.4 kWh, LFP battery",home electricity storage system,2720:Manufacture of batteries and accumulators,15,0.65
+"lorry production, compressed gas, 3.5 metric ton",truck,2910:Manufacture of motor vehicles,14,
+"storage production, 10'000 l","storage, 10'000 l","2512:Manufacture of tanks, reservoirs and containers of metal",20,0.6
+aluminium melting furnace production,aluminium melting furnace,"2815:Manufacture of ovens, furnaces and furnace burners",50,0.6
+"Passenger bus, compressed gas, 18m articulated urban bus, EURO-IV","Passenger bus, EURO-IV",2910:Manufacture of motor vehicles,13,0.7
+"heat and power co-generation unit construction, organic Rankine cycle, 1400kW thermal, common components, heat+el","heat and power co-generation unit, organic Rankine cycle, 1400kW thermal, common components, heat+electricity",4220:Construction of utility projects,20,0.6
+printed wiring board mounting facility construction,printed wiring board mounting facility,4290:Construction of other civil engineering projects,25,0.55
+"wind turbine construction, 750kW, onshore, direct drive","wind turbine, 750kW, onshore",4220:Construction of utility projects,20,0.7
+"Passenger car, compressed gas, Medium, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,14.74,0.5
+"wind turbine construction, small-scale, 6kW, onshore, direct drive","wind turbine, small-scale, 6kW, onshore",4220:Construction of utility projects,20,0.65
+cable yarder with sled winch production,cable yarder with sled winch,2821:Manufacture of agricultural and forestry machinery,20,0.4
+"Passenger car, compressed gas, Medium SUV, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,12,0.6
+"Passenger car, compressed gas, Medium SUV, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,12,0.6
+"Passenger car, diesel hybrid, Large SUV, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,12,0.6
+"Passenger car, diesel, Large SUV, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,12,0.6
+"Passenger car, diesel, Large SUV, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,12,0.6
+"Passenger car, diesel, Large SUV, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,12,0.6
+"Passenger car, diesel, Large SUV, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,12,0.6
+"seawater reverse osmosis module production, 8-inch spiral wound, enhanced",seawater reverse osmosis module,"3600:Water collection, treatment and supply",5,0.6
+"pipes assembly, for VRFB system","pipes, for VRFB system",4220:Construction of utility projects,20,0.6
+"water works construction, capacity 1.1E10l/year, microstrainer treatment","water works, capacity 1.1E10l/year",4220:Construction of utility projects,60,0.6
+"furnace production, logs, hardwood storage area, 6kW","furnace, logs, hardwood storage area, 6kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+"heat and power co-generation unit construction, 6400kW thermal, components for electricity only","heat and power co-generation unit, 6400kW thermal, components for electricity only",4220:Construction of utility projects,20,0.7
+"furnace production, pellets, with silo, 300kW","furnace, pellets, with silo, 300kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+"lorry production, diesel hybrid, 60 metric ton",truck,2910:Manufacture of motor vehicles,16,0.5
+"lorry production, diesel, 18 metric ton",truck,2910:Manufacture of motor vehicles,16,0.55
+"water works construction, capacity 6.23E10l/year, seawater reverse osmosis, ultrafiltration pretreatment","water works, capacity 6.23E10l/year",4220:Construction of utility projects,30,0.6
+HDPE tank liner,HDPE tank liner,0161:Support activities for crop production,15,0.7
+"Passenger bus, compressed gas, 13m double deck urban bus, EURO-III","Passenger bus, EURO-III",2910:Manufacture of motor vehicles,13,0.5
+"lorry production, battery electric, 40 metric ton",truck,2910:Manufacture of motor vehicles,15,
+"lorry production, battery electric, 60 metric ton",truck,2910:Manufacture of motor vehicles,15,
+"lorry production, plugin diesel hybrid, 3.5 metric ton",truck,2910:Manufacture of motor vehicles,15,
+air separation facility construction,air separation facility,4290:Construction of other civil engineering projects,20,0.6
+"Passenger car, gasoline, Medium SUV, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,12,0.7
+"wind turbine construction, 750kW, onshore","wind turbine, 750kW, onshore","2811:Manufacture of engines and turbines, except aircraft, vehicle and cycle eng",20,0.75
+"mine construction, potash salt","mine infrastructure, potash salt",4290:Construction of other civil engineering projects,50,0.4
+"installation production, for LiS battery",installation,2720:Manufacture of batteries and accumulators,30,0.5
+"nuclear waste storage construction, interim, for high level radioactive waste before final repository","nuclear waste storage, interim, for high level radioactive waste before final repository",4290:Construction of other civil engineering projects,60,0.5
+"furnace production, wood chips, average storage area, 1000kW","furnace, wood chips, average storage area, 1000kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+"photovoltaic flat-roof installation, 156 kWp, multi-Si, on roof","photovoltaic flat-roof installation, 156 kWp, multi-Si, on roof",3320:Installation of industrial machinery and equipment,30,0.8
+"Passenger bus, diesel, 9m midibus, EURO-IV","Passenger bus, EURO-IV",2910:Manufacture of motor vehicles,13,0.6
+natural gas service station construction,natural gas service station,4290:Construction of other civil engineering projects,50,0.6
+"pipeline construction, petroleum, offshore","pipeline, petroleum, offshore",4220:Construction of utility projects,30,0.55
+"mine construction, gold and silver","mine infrastructure, gold and silver",4290:Construction of other civil engineering projects,50,0.6
+wave energy converter platform production,wave energy converter platform,2930:Manufacture of parts and accessories for motor vehicles,20,0.5
+"mine construction, open cast, ilmenite from hard-rock ore","mine infrastructure, open cast, ilmenite from hard-rock ore",4290:Construction of other civil engineering projects,30,0.4
+"air distribution terminal panel production, steel, 120 m3/h","air distribution terminal panel, steel, 120 m3/h",2819:Manufacture of other general-purpose machinery,20,0.6
+"solar collector system installation, evacuated tube collector, one-family house, combined system","solar collector system, with evacuated tube collector, one-family house, combined system","4322:Plumbing, heat and air-conditioning installation",25,0.7
+geothermal power plant construction,"geothermal power plant, 5.5MWel",4220:Construction of utility projects,30,0.6
+"Moped, gasoline, <4kW, EURO-5","Moped, gasoline, <4kW, EURO-5",4922:Other passenger land transport,12,0.6
+"auxiliary heating unit production, electric, 5kW","auxiliary heating unit, electric, 5kW","2815:Manufacture of ovens, furnaces and furnace burners",15,0.75
+nuclear Island EPR,nuclear Island EPR,4290:Construction of other civil engineering projects,50,0.7
+pump station construction,pump station,4220:Construction of utility projects,70,0.6
+"purse seiner construction, wood","purse seiner, wood",0311:Marine fishing,25,0.5
+MV switch-disconnector cubicle production,MV switch-disconnector cubicle,2011:Manufacture of basic chemicals,30,0.7
+hard coal IGCC power plant 450MW,hard coal IGCC power plant 450MW,4220:Construction of utility projects,30,0.6
+"sewer grid construction, 1.6E8l/year, 6 km","sewer grid, 1.6E8l/year, 6 km",4220:Construction of utility projects,100,0.6
+"bicycle, battery electric, cargo bike","bicycle, battery electric, cargo bike",2720:Manufacture of batteries and accumulators,10,0.6
+"lorry production, diesel hybrid, 7.5 metric ton",truck,2910:Manufacture of motor vehicles,16,0.7
+"open ground construction, on ground, Mont Soleil","open ground construction, on ground, Mont Soleil",4290:Construction of other civil engineering projects,30,0.7
+"transmission network construction, electricity, high voltage direct current aerial line","transmission network, electricity, high voltage direct current aerial line",4220:Construction of utility projects,40,0.6
+"furnace production, wood chips, average storage area, 50kW","furnace, wood chips, average storage area, 50kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+"Passenger car, plugin gasoline hybrid, Small, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.7
+magnesium factory construction,magnesium factory,4100:Construction of buildings,50,0.6
+"sewer grid construction, 5E9l/year, 110 km","sewer grid, 5E9l/year, 110 km",4220:Construction of utility projects,100,0.5
+solar collector factory construction,solar collector factory,4100:Construction of buildings,50,0.7
+"heat and power co-generation unit construction, 500kW electrical, components for heat only","heat and power co-generation unit, 500kW electrical, components for heat only",4220:Construction of utility projects,25,0.6
+"Passenger car, gasoline, Mini, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger bus, diesel, 18m articulated urban bus, EURO-III","Passenger bus, EURO-III",2910:Manufacture of motor vehicles,13,0.5
+"blower and heat exchange unit production, KWLC 1200","blower and heat exchange unit, KWLC 1200",2819:Manufacture of other general-purpose machinery,20,0.75
+"exhaust air valve production, in-wall housing, plastic/steel, DN 125","exhaust air valve, in-wall housing, plastic/steel, DN 125",2819:Manufacture of other general-purpose machinery,20,0.4
+"Passenger car, gasoline hybrid, Large SUV, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,12,0.7
+shed construction,shed,4100:Construction of buildings,50,0.6
+"heat and power co-generation unit construction, 200kW electrical, diesel SCR, components for electricity only","heat and power co-generation unit, 200kW electrical, diesel SCR, components for electricity only",4220:Construction of utility projects,20,0.6
+turbine EPR,turbine EPR,4290:Construction of other civil engineering projects,35,0.6
+"Passenger car, plugin gasoline hybrid, Medium, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+"concentrating solar power plant construction, 110 MW","concentrating power plant, 110 MW",4220:Construction of utility projects,30,0.6
+solar tower subsystem contruction for thermochemical water splitting,solar tower subsystem,2011:Manufacture of basic chemicals,30,0.4
+"flat plate solar collector production, Cu absorber","flat plate solar collector, Cu absorber","2815:Manufacture of ovens, furnaces and furnace burners",30,0.8
+water supply network construction,water supply network,4220:Construction of utility projects,70,0.6
+"stack frame assembly, for VRFB system","stack frame, for VRFB system",4220:Construction of utility projects,20,0.6
+"cable yarder production, trailer-mounted","mobile cable yarder, trailer-mounted",2821:Manufacture of agricultural and forestry machinery,20,0.4
+"battery production, Li-ion, LFP, rechargeable","battery, Li-ion, LFP, rechargeable",2720:Manufacture of batteries and accumulators,10,0.65
+"coal stove production, 5-15kW","coal stove, 5-15kW","2815:Manufacture of ovens, furnaces and furnace burners",30,0.5
+"train production, passenger, high speed","train, passenger, high speed",3020:Manufacture of railway locomotives and rolling stock,25,0.7
+"dried roughage store construction, cold-air dried, conventional","dried roughage store, cold-air dried, conventional",4100:Construction of buildings,50,0.6
+"Passenger car, compressed gas, Large SUV, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,12,0.65
+"Passenger car, gasoline hybrid, Large, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.5
+"Passenger car, gasoline hybrid, Large, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.5
+"Passenger car, gasoline hybrid, Medium, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.5
+"Passenger car, gasoline hybrid, Medium, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.5
+"Passenger car, gasoline hybrid, Mini, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.5
+"Passenger car, gasoline hybrid, Small, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.5
+"Passenger car, gasoline hybrid, Van, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.5
+"Passenger car, gasoline, Large, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,14.74,0.5
+"Passenger car, gasoline, Large, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,14.74,0.5
+"Passenger car, gasoline, Lower medium, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,14.74,0.5
+"Passenger car, gasoline, Medium, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,14.74,0.5
+"Passenger car, gasoline, Mini, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,14.74,0.5
+"Passenger car, gasoline, Mini, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.5
+"Passenger car, gasoline, Small, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,14.74,0.5
+"Passenger car, gasoline, Small, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,14.74,0.5
+"Passenger car, gasoline, Van, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,14.74,0.5
+"Passenger car, compressed gas, Lower medium, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, compressed gas, Mini, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, compressed gas, Small, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,14.74,0.6
+plastic tunnel construction,plastic tunnel,4100:Construction of buildings,25,0.6
+"wind power plant construction, 800kW, fixed parts, direct drive","wind power plant, 800kW, fixed parts",4220:Construction of utility projects,40,0.6
+"passenger bus, battery electric - opportunity charging, LTO battery, 18m articulated urban bus",passenger bus,2910:Manufacture of motor vehicles,13,0.6
+"heat and power co-generation unit construction, 160kW electrical, common components for heat+electricity","heat and power co-generation unit, 160kW electrical, common components for heat+electricity",4220:Construction of utility projects,25,0.5
+"thermal storage system construction, solar thermal parabolic trough, 50 MW","thermal storage system, solar thermal parabolic trough, 50 MW",4220:Construction of utility projects,30,0.6
+"Passenger bus, diesel, 13m single deck coach bus, EURO-IV","Passenger bus, EURO-IV",2910:Manufacture of motor vehicles,13,0.6
+"production of locomotive, fuel cell, hydrogen","locomotive fuel cell, hydrogen",2011:Manufacture of basic chemicals,30,0.5
+"tanks, pumps, vessels NI EPR","tanks, pumps, vessels NI EPR",4290:Construction of other civil engineering projects,40,0.6
+"lorry production, fuel cell electric, 60 metric ton",truck,2910:Manufacture of motor vehicles,16,0.5
+"furnace production, wood chips, with silo, 5000kW","furnace, wood chips, with silo, 5000kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.7
+"transmission network construction, electricity, medium voltage","transmission network, electricity, medium voltage",4220:Construction of utility projects,40,0.5
+compressor assembly for transmission hydrogen pipeline,"compressor, for hydrogen transmission",2011:Manufacture of basic chemicals,25,0.5
+"offshore platform production, natural gas","offshore platform, natural gas",3011:Building of ships and floating structures,30,0.6
+"Passenger car, compressed gas, Large SUV, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,12,0.6
+uranium enrichment centrifuge facility construction,uranium enrichment centrifuge facility,4290:Construction of other civil engineering projects,50,0.7
+"lorry production, plugin diesel hybrid, 32 metric ton",truck,2910:Manufacture of motor vehicles,16,0.5
+EPR construction,EPR construction,4290:Construction of other civil engineering projects,60,0.5
+harvester production,harvester,2821:Manufacture of agricultural and forestry machinery,25,0.5
+"Passenger car, compressed gas, Small, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.75
+"Passenger car, compressed gas, Large SUV, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,12,0.6
+"mine construction, gold","mine infrastructure, gold",4290:Construction of other civil engineering projects,50,0.6
+"Passenger car, compressed gas, Large SUV, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,12,0.7
+"air filter production, central unit, 600 m3/h","air filter, central unit, 600 m3/h",2819:Manufacture of other general-purpose machinery,2,0.6
+"Passenger car, diesel, Mini, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.7
+"greenhouse construction, plastic walls and roof, metal tubes","greenhouse, plastic walls and roof",4100:Construction of buildings,25,0.5
+"lorry production, battery electric, 3.5 metric ton",truck,2910:Manufacture of motor vehicles,8,0.7
+forestry harvester production,forestry harvester,2821:Manufacture of agricultural and forestry machinery,25,0.5
+sabatier reaction methanation unit construction,sabatier reaction methanation unit,4290:Construction of other civil engineering projects,25,0.4
+container ship production,container ship,3011:Building of ships and floating structures,25,0.8
+"auto-thermal reforming-hydrogen GT power plant, 400MWe","auto-thermal reforming-hydrogen GT power plant, 400MWe",4220:Construction of utility projects,35,0.6
+"transmission network construction, electricity, high voltage direct current land cable","transmission network, electricity, high voltage direct current land cable",4220:Construction of utility projects,40,0.55
+"lorry production, fuel cell electric, 7.5 metric ton",truck,2910:Manufacture of motor vehicles,16,0.35
+HVAC fire damper,HVAC fire damper,0161:Support activities for crop production,25,0.7
+"furnace production, wood chips, softwood storage area, 1000kW","furnace, wood chips, softwood storage area, 1000kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+cables,cables,0161:Support activities for crop production,40,0.7
+"thermal storage system construction, solar tower power plant, 20 MW","thermal storage system, solar tower power plant, 20 MW",4220:Construction of utility projects,35,0.6
+"photovoltaics, electric installation for 570kWp module, open ground","photovoltaics, electric installation for 570kWp module, open ground",4390:Other specialized construction activities,30,0.7
+integrated cement plant construction,integrated cement plant,4290:Construction of other civil engineering projects,100,0.7
+"Passenger car, diesel, Large, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,14.74,0.6
+"blower and heat exchange unit production, GE 250 RH","blower and heat exchange unit, GE 250 RH",2819:Manufacture of other general-purpose machinery,20,0.75
+"building construction, budget hotel","building, budget hotel",4100:Construction of buildings,35,0.7
+"Passenger car, gasoline, Medium, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,14.74,0.6
+"wastewater treatment facility construction, capacity 1.6E8l/year","wastewater treatment facility, capacity 1.6E8l/year",4220:Construction of utility projects,30,0.5
+primary EPR,primary EPR,4290:Construction of other civil engineering projects,60,0.6
+"Passenger car, diesel, Small, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.7
+"passenger car, fuel cell electric, Medium SUV",passenger car,2910:Manufacture of motor vehicles,12,0.35
+"furnace production, pellet, 50kW","furnace, pellet, 50kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+"Passenger bus, diesel, 13m single deck coach bus, EURO-VI","Passenger bus, EURO-VI",2910:Manufacture of motor vehicles,13,0.7
+overhead lines,overhead lines,0161:Support activities for crop production,60,0.7
+canal construction,canal,4290:Construction of other civil engineering projects,118,0.45
+"Passenger bus, diesel, 13m double deck coach bus, EURO-V","Passenger bus, EURO-V",2910:Manufacture of motor vehicles,13,0.7
+"mine construction, underground, hard coal","mine infrastructure, underground, hard coal",4290:Construction of other civil engineering projects,30,0.4
+"hydropower plant construction, reservoir, alpine region","hydropower plant, reservoir, alpine region",4220:Construction of utility projects,150,0.8
+"Passenger car, compressed gas, Medium SUV, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,12,0.6
+"gas turbine construction, 80MW electrical, for compressed air energy storage","gas turbine, 80MW, for compressed air energy storage","2811:Manufacture of engines and turbines, except aircraft, vehicle and cycle eng",30,0.5
+onshore natural gas field infrastructure production,onshore natural gas field infrastructure,0620:Extraction of natural gas,20,0.6
+"lorry production, compressed gas, 7.5 metric ton",truck,2910:Manufacture of motor vehicles,16,
+cable Trays TI EPR,cable Trays TI EPR,4290:Construction of other civil engineering projects,40,0.75
+"solar collector system installation, Cu flat plate collector, one-family house, hot water","solar collector system, Cu flat plate collector, one-family house, hot water","4322:Plumbing, heat and air-conditioning installation",25,0.7
+"mine construction, vermiculite","mine infrastructure, vermiculite",4290:Construction of other civil engineering projects,40,0.4
+"heat and power co-generation unit construction, organic Rankine cycle, 1400kW thermal, building","heat and power co-generation unit, organic Rankine cycle, 1400kW thermal, building",4220:Construction of utility projects,20,0.6
+"home electricity storage system, 19.5 kWh, NMC811 battery",home electricity storage system,2720:Manufacture of batteries and accumulators,12,0.6
+"photovoltaic slanted-roof installation, 1.3 MWp, multi-Si, panel, mounted, on roof","photovoltaic slanted-roof installation, 1.3 MWp, multi-Si, panel, mounted, on roof",3320:Installation of industrial machinery and equipment,30,0.8
+"agricultural machinery production, tillage","agricultural machinery, tillage",2821:Manufacture of agricultural and forestry machinery,15,0.4
+"hard coal power plant construction, 500MW",hard coal power plant,4220:Construction of utility projects,40,0.8
+"heat and power co-generation unit construction, 1MWel","heat and power co-generation unit, organic Rankine cycle, 1MWe, 6.4 MWth",4220:Construction of utility projects,25,0.6
+"housing system construction, cattle, loose","housing system, cattle, loose, per animal unit",4100:Construction of buildings,50,0.5
+"furnace production, wood chips, softwood storage area, 50kW","furnace, wood chips, softwood storage area, 50kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+metal coating facility construction,metal coating facility,4100:Construction of buildings,30,0.6
+diesel generator 10MW,diesel generator 10MW,0161:Support activities for crop production,30,0.6
+"heat and power co-generation unit construction, 160kW electrical, components for electricity only","heat and power co-generation unit, 160kW electrical, components for electricity only",4220:Construction of utility projects,25,0.7
+"wind turbine construction, 2.3MW, precast concrete tower, onshore","wind turbine, 2.3MW, onshore","2811:Manufacture of engines and turbines, except aircraft, vehicle and cycle eng",20,0.7
+"passenger bus, fuel cell electric, 18m articulated urban bus",passenger bus,2910:Manufacture of motor vehicles,13,0.6
+moisture separator-reheater HTP-LPT EPR,moisture separator-reheater HTP-LPT EPR,4290:Construction of other civil engineering projects,40,0.5
+"Passenger car, diesel, Medium SUV, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,12,0.55
+locomotive production,locomotive,3020:Manufacture of railway locomotives and rolling stock,40,0.7
+"heat and power co-generation unit construction, 6400kW thermal, building","heat and power co-generation unit, 6400kW thermal, building",4220:Construction of utility projects,20,0.7
+"geothermal power plant construction, Hot-Dry-Rock","geothermal power plant, Hot-Dry-Rock",4220:Construction of utility projects,20,0.6
+"wind power plant construction, 800kW, moving parts, direct drive","wind power plant, 800kW, moving parts",4220:Construction of utility projects,20,0.65
+flat glass factory construction,flat glass factory,4290:Construction of other civil engineering projects,40,0.6
+"lorry production, fuel cell electric, 32 metric ton",truck,2910:Manufacture of motor vehicles,16,0.4
+dairy construction,dairy,4100:Construction of buildings,75,0.7
+"Passenger car, gasoline, Medium, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+"pipeline construction, natural gas, long distance, high capacity, offshore","pipeline, natural gas, long distance, high capacity, offshore",4220:Construction of utility projects,45,0.6
+"Passenger car, plugin diesel hybrid, Medium SUV, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,12,0.55
+"garage construction, wood, non-insulated, fire-protected","garage, wood, non-insulated, fire-protected",4100:Construction of buildings,50,0.7
+cross over pipes & pipes HPT to separator-reheater EPR,cross over pipes & pipes HPT to separator-reheater EPR,4290:Construction of other civil engineering projects,60,0.6
+"fuel tank, compressed hydrogen gas, 700bar, with aluminium liner",hydrogen tank,"2512:Manufacture of tanks, reservoirs and containers of metal",15,0.5
+"passenger bus, battery electric - opportunity charging, LTO battery, 13m double deck urban bus",passenger bus,2910:Manufacture of motor vehicles,13,0.6
+"lorry production, fuel cell electric, 26 metric ton",truck,2910:Manufacture of motor vehicles,16,0.65
+waste preparation facility construction,waste preparation facility,4290:Construction of other civil engineering projects,40,0.6
+"photovoltaic slanted-roof installation, 3kWp, CIS, panel, mounted, on roof","photovoltaic slanted-roof installation, 3kWp, CIS, panel, mounted, on roof",4390:Other specialized construction activities,30,0.7
+"Passenger car, diesel, Large, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.8
+"building construction, multi-storey","building, multi-storey",4100:Construction of buildings,80,0.7
+"Moped, gasoline, <4kW, EURO-4","Moped, gasoline, <4kW, EURO-4",4922:Other passenger land transport,12,0.6
+"water works construction, capacity 6.23E10l/year, seawater reverse osmosis, conventional pretreatment","water works, capacity 6.23E10l/year",4220:Construction of utility projects,30,0.6
+"wind power plant construction, 2MW, offshore, fixed parts, direct drive","wind power plant, 2MW, offshore, fixed parts",4220:Construction of utility projects,20,0.7
+"steam generation system construction, solar tower power plant, 20 MW","steam generation system, solar tower power plant, 20 MW",4220:Construction of utility projects,35,0.65
+"Passenger bus, compressed gas, 13m double deck coach bus, EURO-V","Passenger bus, EURO-V",2910:Manufacture of motor vehicles,13,0.6
+"aircraft production, dedicated freight aircraft, long haul","aircraft, dedicated freight, long haul",3030:Manufacture of air and spacecraft and related machinery,25,0.7
+"Passenger car, diesel, Van, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,14.74,0.6
+"passenger car, battery electric, Small",passenger car,2910:Manufacture of motor vehicles,14.74,0.7
+"passenger car production, petrol/natural gas","passenger car, petrol/natural gas",2910:Manufacture of motor vehicles,14.74,0.5
+"heat and power co-generation unit construction, 200kW electrical, common components for heat+electricity","heat and power co-generation unit, 200kW electrical, common components for heat+electricity",4220:Construction of utility projects,20,0.6
+"battery production, Li-ion, NMC811, rechargeable","battery, Li-ion, NMC811, rechargeable",2720:Manufacture of batteries and accumulators,10,0.6
+HVAC ventilator,HVAC ventilator,0161:Support activities for crop production,20,0.7
+"industrial furnace production, 1MW, oil","industrial furnace, 1MW, oil","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+"Passenger car, diesel, Medium SUV, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,12,0.5
+diesel generator 2MW,diesel generator 2MW,0161:Support activities for crop production,25,0.6
+"Passenger bus, diesel hybrid, 18m articulated urban bus, EURO-VI","Passenger bus, EURO-VI",2910:Manufacture of motor vehicles,13,0.7
+floating hexagonal metal cage for aquaculture 6 m construction and maintenance,floating hexagonal metal cage,032:Aquaculture,12,0.5
+"furnace production, wood chips, hardwood storage area, 50kW","furnace, wood chips, hardwood storage area, 50kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+"Passenger car, diesel, Lower medium, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+"lorry production, battery electric, 32 metric ton",truck,2910:Manufacture of motor vehicles,15,0.5
+"copper current collector production, for RFB","copper current collector, for RFB",2011:Manufacture of basic chemicals,20,0.7
+switchgear HV,switchgear HV,0161:Support activities for crop production,30,0.7
+"charging station, 3kW","charging station, 3kW",2720:Manufacture of batteries and accumulators,15,0.6
+storage battery,storage battery,"2512:Manufacture of tanks, reservoirs and containers of metal",10,0.6
+"passenger bus, battery electric - overnight charging, 9m midibus",passenger bus,2910:Manufacture of motor vehicles,13,0.6
+"Passenger car, diesel, Mini, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,14.74,0.5
+"sewer grid construction, rural","sewer grid, rural",4220:Construction of utility projects,100,0.5
+"procurement civil, partial, TI EPR","procurement civil, partial, TI EPR",4290:Construction of other civil engineering projects,60,0.5
+"photovoltaic open ground installation, 570 kWp, CdTe, on open ground","photovoltaic open ground installation, 570 kWp, CdTe, on open ground",3320:Installation of industrial machinery and equipment,30,0.55
+"fuel tank assembly, compressed natural gas, 200 bar","fuel tank, compressed natural gas, 200 bar","2512:Manufacture of tanks, reservoirs and containers of metal",15,0.5
+"gas power plant construction, 300MW electrical","gas power plant, 300MW electrical",4220:Construction of utility projects,30,0.8
+hydrogen distribution pipeline construction,"pipeline, for hydrogen distribution",4930:Transport via pipeline,50,0.7
+fish curing plant construction and maintenance,fish curing plant,4290:Construction of other civil engineering projects,30,0.6
+"inverter, 10 kW, average, at plant","inverter, 10 kW, average, at plant",4220:Construction of utility projects,15,0.65
+"Passenger car, gasoline hybrid, Large SUV, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,12,0.5
+"Passenger car, gasoline, Large SUV, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,12,0.5
+"lorry production, plugin diesel hybrid, 18 metric ton",truck,2910:Manufacture of motor vehicles,16,0.6
+"heat and power co-generation unit construction, 50kW electrical, common components for heat+electricity","heat and power co-generation unit, 50kW electrical, common components for heat+electricity",4220:Construction of utility projects,20,0.5
+silicone factory construction,silicone factory,4290:Construction of other civil engineering projects,100,0.5
+anode refinery construction,anode refinery,4100:Construction of buildings,30,0.6
+"housing system construction, cattle, tied","housing system, cattle, tied, per animal unit",4100:Construction of buildings,50,0.5
+"oil boiler production, 100kW","oil boiler, 100kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+"mine infrastructure construction, open cast, uranium","mine infrastructure, open cast, uranium",0721:Mining of uranium and thorium ores,40,0.6
+"thermal energy storage construction, for adiabatic compressed air energy storage","thermal energy storage, for adiabatic compressed air energy storage",4220:Construction of utility projects,40,0.6
+semi-rigid roadside barriers,semi-rigid roadside barriers,0161:Support activities for crop production,25,0.7
+HVAC equipment,HVAC equipment,0161:Support activities for crop production,20,0.6
+"heat and power co-generation unit construction, organic Rankine cycle, 1000kW electrical","heat and power co-generation unit, organic Rankine cycle, 1000kW electrical",4220:Construction of utility projects,20,0.6
+"wood preservation facility construction, hot/cold dipping tank","wood preservation facility, hot/cold dipping tank",4290:Construction of other civil engineering projects,75,0.6
+"pump production, 500W, for RFB","pump, 500W",2011:Manufacture of basic chemicals,15,0.5
+"Passenger car, compressed gas, Small, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,14.74,0.6
+"air compressor production, screw-type compressor, 4kW","air compressor, screw-type compressor, 4kW","2813:Manufacture of other pumps, compressors, taps and valves",15,0.5
+"pipeline construction, natural gas, high pressure distribution network","pipeline, natural gas, high pressure distribution network",4220:Construction of utility projects,40,0.6
+"Passenger car, diesel hybrid, Van, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.6
+"distribution network construction, electricity, low voltage","distribution network, electricity, low voltage",4220:Construction of utility projects,40,0.5
+"Passenger bus, diesel, 13m double deck urban bus, EURO-VI","Passenger bus, EURO-VI",2910:Manufacture of motor vehicles,13,0.6
+"photovoltaic slanted-roof installation, 3kWp, ribbon-Si, panel, mounted, on roof","photovoltaic slanted-roof installation, 3kWp, ribbon-Si, panel, mounted, on roof",3320:Installation of industrial machinery and equipment,30,0.55
+polar crane NI EPR,polar crane NI EPR,4290:Construction of other civil engineering projects,50,0.5
+"pipeline construction, natural gas, low pressure distribution network","pipeline, natural gas, low pressure distribution network",4220:Construction of utility projects,40,0.55
+"Passenger bus, diesel, 18m articulated urban bus, EURO-VI","Passenger bus, EURO-VI",2910:Manufacture of motor vehicles,13,0.7
+"Passenger car, gasoline, Van, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,14.74,0.65
+"battery production, Li-ion, NMC532, rechargeable","battery, Li-ion, NMC532, rechargeable",2720:Manufacture of batteries and accumulators,10,0.6
+floating collar net cage for aquaculture 25 m construction and maintenance,floating collar cage,032:Aquaculture,10,0.5
+"heat and power co-generation unit construction, 1MW electrical, common components for heat+electricity","heat and power co-generation unit, 1MW electrical, common components for heat+electricity",4220:Construction of utility projects,30,0.7
+lignite IGCC power plant 450MW,lignite IGCC power plant 450MW,4220:Construction of utility projects,30,0.6
+"Passenger car, plugin diesel hybrid, Lower medium, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.75
+"battery production, Li-O2","battery, Li-O2",2720:Manufacture of batteries and accumulators,10,0.5
+"Passenger car, gasoline, Lower medium, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,14.74,0.5
+"air filter production, decentralized unit, 180-250 m3/h","air filter, decentralized unit, 180-250 m3/h",2819:Manufacture of other general-purpose machinery,2,0.6
+"Passenger bus, compressed gas, 18m articulated urban bus, EURO-III","Passenger bus, EURO-III",2910:Manufacture of motor vehicles,13,0.65
+"heating and sanitary equipment production, heat and power co-generation unit, 160kW electrical","heating and sanitary equipment, heat and power co-generation unit, 160kW electrical",4220:Construction of utility projects,25,0.6
+"Passenger car, gasoline hybrid, Lower medium, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.75
+high pressure hydrogen storage tank,high pressure hydrogen storage tank,"2512:Manufacture of tanks, reservoirs and containers of metal",20,0.5
+"aircraft production, dedicated freight aircraft, short haul","aircraft, dedicated freight, short haul",3030:Manufacture of air and spacecraft and related machinery,25,0.6
+hazardous waste incineration facility construction,hazardous waste incineration facility,4290:Construction of other civil engineering projects,40,
+"Passenger car, plugin gasoline hybrid, Large, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+dung slab construction,dung slab,4100:Construction of buildings,40,0.6
+"blower and heat exchange unit production, Avent E 97","blower and heat exchange unit, Avent E 97",2819:Manufacture of other general-purpose machinery,20,0.75
+"blower and heat exchange unit production, Storkair G 90","blower and heat exchange unit, Storkair G 90",2819:Manufacture of other general-purpose machinery,20,0.75
+"blower and heat exchange unit production, Twl-700","blower and heat exchange unit, Twl-700",2819:Manufacture of other general-purpose machinery,20,0.75
+"wastewater treatment facility construction, lagoon, capacity 1.1E10l/year","wastewater treatment facility, capacity 1.1E10l/year",4220:Construction of utility projects,40,0.5
+"passenger bus, battery electric - battery-equipped trolleybus, LTO battery, 13m single deck urban bus",passenger bus,2910:Manufacture of motor vehicles,13,0.6
+"pipeline, supercritical carbon dioxide","pipeline, supercritical carbon dioxide",2011:Manufacture of basic chemicals,50,0.75
+hard coal preparation plant construction,hard coal preparation plant,4290:Construction of other civil engineering projects,30,0.6
+electric arc furnace construction,electric arc furnace,"2815:Manufacture of ovens, furnaces and furnace burners",50,0.5
+"Passenger car, compressed gas, Mini, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.7
+"photovoltaic flat-roof installation, 280 kWp, multi-Si, on roof","photovoltaic flat-roof installation, 280 kWp, multi-Si, on roof",3320:Installation of industrial machinery and equipment,30,0.6
+tube insulation factory construction,tube insulation factory,4100:Construction of buildings,50,0.6
+"trellis system construction, wooden poles, soft wood, tar impregnated","trellis system, wooden poles, soft wood, tar impregnated",4100:Construction of buildings,25,0.5
+municipal waste incineration facility construction,municipal waste incineration facility,4290:Construction of other civil engineering projects,40,
+"paper mill construction, integrated","paper mill, integrated",4290:Construction of other civil engineering projects,50,0.6
+"railway track construction, for high-speed train","railway track, for high-speed train",4210:Construction of roads and railways,100,0.8
+"nuclear waste storage construction, final repository for low level radioactive waste","nuclear waste storage, final repository for low level radioactive waste",4290:Construction of other civil engineering projects,100,0.5
+"lorry production, plugin diesel hybrid, 60 metric ton",truck,2910:Manufacture of motor vehicles,16,0.5
+"air filter production, decentralized unit, 250 m3/h","air filter, decentralized unit, 250 m3/h",2819:Manufacture of other general-purpose machinery,2,0.6
+"greenhouse construction, glass walls and roof, plastic tubes","greenhouse, glass walls and roof",4100:Construction of buildings,25,0.5
+"direct air capture system, sorbent-based, 100ktCO2",direct air capture system,2819:Manufacture of other general-purpose machinery,20,0.4
+geothermal heat plant construction,geothermal heat plant,4290:Construction of other civil engineering projects,30,0.6
+"solar collector system installation, Cu flat plate collector, multiple dwelling, hot water","solar collector system, Cu flat plate collector, multiple dwelling, hot water","4322:Plumbing, heat and air-conditioning installation",25,0.7
+"Passenger car, plugin gasoline hybrid, Medium SUV, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,12,0.7
+"battery production, Li-ion, NCA, rechargeable","battery, Li-ion, NCA, rechargeable",2720:Manufacture of batteries and accumulators,10,
+"battery production, Li-ion, NMC622, rechargeable","battery, Li-ion, NMC622, rechargeable",2720:Manufacture of batteries and accumulators,10,
+"sewer grid construction, 1.1E10l/year, 242 km","sewer grid, 1.1E10l/year, 242 km",4220:Construction of utility projects,100,0.6
+"passenger car, battery electric, Medium",passenger car,2910:Manufacture of motor vehicles,14.74,0.8
+"exhaust air outlet production, steel/aluminium, 85x365 mm","exhaust air outlet, steel/aluminium, 85x365 mm",2819:Manufacture of other general-purpose machinery,20,0.4
+"machine construction, for treatment of waste electric and electronic equipment","machine, for treatment of waste electric and electronic equipment",4290:Construction of other civil engineering projects,16.75,0.5
+"Passenger bus, diesel, 13m single deck urban bus, EURO-VI","Passenger bus, EURO-VI",2910:Manufacture of motor vehicles,13,0.7
+vegetable oil esterification facility construction,vegetable oil esterification facility,4290:Construction of other civil engineering projects,50,0.5
+blast oxygen furnace converter production,blast oxygen furnace converter,"2815:Manufacture of ovens, furnaces and furnace burners",50,0.6
+"furnace production, logs, hardwood storage area, 100kW","furnace, logs, hardwood storage area, 100kW","2815:Manufacture of ovens, furnaces and furnace burners",15,0.7
+"stirling heat and power co-generation unit construction, 3kW electrical, wood pellet, future","stirling heat and power co-generation unit, 3kW electrical, wood pellet, future",4220:Construction of utility projects,15,0.3
+"electric installation, 156 kWp photovoltaic plant, at plant","electric installation, 156 kWp photovoltaic plant, at plant",3320:Installation of industrial machinery and equipment,30,0.6
+"electric installation, 450 kWp photovoltaic plant, at plant","electric installation, 450 kWp photovoltaic plant, at plant",3320:Installation of industrial machinery and equipment,30,0.6
+"electric installation, 560 kWp photovoltaic plant, at plant","electric installation, 560 kWp photovoltaic plant, at plant",3320:Installation of industrial machinery and equipment,30,0.6
+"electric installation, 570 kWp photovoltaic plant, at plant","electric installation, 570 kWp photovoltaic plant, at plant",3320:Installation of industrial machinery and equipment,30,0.6
+"electric installation, 93 kWp photovoltaic plant, at plant","electric installation, 93 kWp photovoltaic plant, at plant",3320:Installation of industrial machinery and equipment,30,0.6
+"photovoltaic flat-roof installation, 450 kWp, single-Si, on roof","photovoltaic flat-roof installation, 450 kWp, single-Si, on roof",3320:Installation of industrial machinery and equipment,30,0.6
+"photovoltaic open ground installation, 569 kWp, multi-Si, on open ground","photovoltaic open ground installation, 569 kWp, multi-Si, on open ground",3320:Installation of industrial machinery and equipment,30,0.6
+"photovoltaic open ground installation, 570 kWp, CIS, on open ground","photovoltaic open ground installation, 570 kWp, CIS, on open ground",3320:Installation of industrial machinery and equipment,30,0.6
+"photovoltaic open ground installation, 570 kWp, multi-Si, on open ground","photovoltaic open ground installation, 570 kWp, multi-Si, on open ground",3320:Installation of industrial machinery and equipment,30,0.6
+"photovoltaic open ground installation, 570 kWp, single-Si, on open ground","photovoltaic open ground installation, 570 kWp, single-Si, on open ground",3320:Installation of industrial machinery and equipment,30,0.6
+"photovoltaic slanted-roof installation, 3 kWp, CIS, laminated, integrated, on roof","photovoltaic slanted-roof installation, 3 kWp, CIS, laminated, integrated, on roof",3320:Installation of industrial machinery and equipment,30,0.6
+"photovoltaic slanted-roof installation, 3 kWp, CdTe, panel, mounted, on roof","photovoltaic slanted-roof installation, 3 kWp, CdTe, panel, mounted, on roof",3320:Installation of industrial machinery and equipment,30,0.6
+"photovoltaic slanted-roof installation, 3 kWp, micro-Si, laminated, integrated, on roof","photovoltaic slanted-roof installation, 3 kWp, micro-Si, laminated, integrated, on roof",3320:Installation of industrial machinery and equipment,30,0.6
+"photovoltaic slanted-roof installation, 3 kWp, micro-Si, panel, mounted, on roof","photovoltaic slanted-roof installation, 3 kWp, micro-Si, panel, mounted, on roof",3320:Installation of industrial machinery and equipment,30,0.6
+"photovoltaic slanted-roof installation, 93 kWp, single-Si, laminated, integrated, on roof","photovoltaic slanted-roof installation, 93 kWp, single-Si, laminated, integrated, on roof",3320:Installation of industrial machinery and equipment,30,0.6
+gas boiler production,gas boiler,"2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+transformer 500MV,transformer 500MV,0161:Support activities for crop production,50,0.85
+"cable yarder production, truck-mounted","mobile cable yarder, truck-mounted, incl. processor",2821:Manufacture of agricultural and forestry machinery,20,0.4
+"heat and power co-generation unit construction, 1MW electrical, components for electricity only","heat and power co-generation unit, 1MW electrical, components for electricity only",4220:Construction of utility projects,30,0.7
+"Passenger car, diesel, Medium SUV, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,12,0.6
+"exhaust air roof hood production, steel, DN 400","exhaust air roof hood, steel, DN 400",2819:Manufacture of other general-purpose machinery,20,0.4
+"Passenger bus, compressed gas, 13m double deck coach bus, EURO-IV","Passenger bus, EURO-IV",2910:Manufacture of motor vehicles,13,0.6
+"wind turbine network connection construction, 750kW, onshore","wind turbine network connection, 750kW, onshore","2811:Manufacture of engines and turbines, except aircraft, vehicle and cycle eng",20,0.75
+"sorting facility construction, for construction waste","sorting facility, for construction waste",4290:Construction of other civil engineering projects,50,0.6
+tram track construction,tram track,4210:Construction of roads and railways,40,0.7
+"lorry production, compressed gas, 32 metric ton",truck,2910:Manufacture of motor vehicles,16,0.55
+"dust collector production, electrostatic precipitator, for domestic use","dust collector, electrostatic precipitator, for domestic use",2819:Manufacture of other general-purpose machinery,19.3,0.6
+"aircraft production, passenger aircraft, long haul","aircraft, passenger, long haul",3030:Manufacture of air and spacecraft and related machinery,25,0.7
+"lorry production, battery electric, 26 metric ton",truck,2910:Manufacture of motor vehicles,15,0.6
+"industrial furnace production, natural gas","industrial furnace, natural gas","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+hydrothermal treatment facility construction,hydrothermal treatment facility,4290:Construction of other civil engineering projects,25,0.6
+"ultraviolet lamp production, for water desinfection",ultraviolet lamp,2740:Manufacture of electric lighting equipment,1.5,0.6
+"liquid storage tank production, chemicals, organics","liquid storage tank, chemicals, organics","2512:Manufacture of tanks, reservoirs and containers of metal",50,0.6
+"lorry production, compressed gas, 18 metric ton",truck,2910:Manufacture of motor vehicles,16,0.7
+"power block installation, solar thermal parabolic trough, 50 MW","power block, solar thermal parabolic trough, 50 MW",4220:Construction of utility projects,25,0.6
+charging stand,charging stand,2720:Manufacture of batteries and accumulators,15,0.6
+electronic component factory construction,electronic component factory,4290:Construction of other civil engineering projects,25,0.6
+hydrogen refuelling station,hydrogen refuelling station,4220:Construction of utility projects,40,0.4
+"wood preservation facility construction, vacuum pressure vessel","wood preservation facility, vacuum pressure method",4290:Construction of other civil engineering projects,75,0.6
+metal working factory construction,metal working factory,4100:Construction of buildings,80,0.6
+"fuel tank, compressed hydrogen gas, 700bar, with HDPE liner",hydrogen tank,"2512:Manufacture of tanks, reservoirs and containers of metal",15,0.5
+"gas motor production, 206kW","gas motor, 206kW","2710:Manufacture of electric motors, generators, transformers and electricity di",20,0.6
+copper smelting facility construction,copper smelting facility,4100:Construction of buildings,50,0.6
+"anaerobic digestion plant construction, agricultural","anaerobic digestion plant, agricultural",4290:Construction of other civil engineering projects,20,0.6
+"outside air intake production, stainless steel, DN 370","outside air intake, stainless steel, DN 370",2819:Manufacture of other general-purpose machinery,20,0.4
+"control cabinet production, heat and power co-generation unit, 160kW electrical","control cabinet, heat and power co-generation unit, 160kW electrical","2811:Manufacture of engines and turbines, except aircraft, vehicle and cycle eng",15,0.8
+"furnace production, wood chips, hardwood storage area, 1000kW","furnace, wood chips, hardwood storage area, 1000kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+"nuclear waste storage construction, final repository for high level radioactive waste","nuclear waste storage, final repository for high level radioactive waste",4290:Construction of other civil engineering projects,200,0.4
+liquid manure tank trailer production,liquid manure tank trailer,2821:Manufacture of agricultural and forestry machinery,20,0.6
+"heat pump production, brine-water, 10kW","heat pump, brine-water, 10kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.7
+"aircraft production, passenger aircraft, short haul","aircraft, passenger, short haul",3030:Manufacture of air and spacecraft and related machinery,25,0.7
+ferry production,ferry,3011:Building of ships and floating structures,30,0.7
+petroleum refinery construction,petroleum refinery,4290:Construction of other civil engineering projects,30,0.6
+photovoltaic cell factory construction,photovoltaic cell factory,4290:Construction of other civil engineering projects,25,0.6
+"pipeline construction, petroleum","pipeline, petroleum",4220:Construction of utility projects,50,0.6
+"concentrated solar power plant construction, solar thermal parabolic trough, 50 MW","concentrated solar power plant, solar thermal parabolic trough, 50 MW",4220:Construction of utility projects,35,0.6
+"wind turbine network connection construction, small-scale, 6kW, onshore","wind turbine network connection, small-scale, 6kW, onshore","2811:Manufacture of engines and turbines, except aircraft, vehicle and cycle eng",20,0.6
+"hard coal power plant construction, 100MW",hard coal power plant,4220:Construction of utility projects,40,0.7
+"building construction, luxury hotel","building, luxury hotel",4100:Construction of buildings,35,0.7
+"building construction, hall, steel construction","building, hall, steel construction",4100:Construction of buildings,50,0.8
+"Passenger car, diesel, Medium SUV, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,12,0.8
+"photovoltaic open ground installation, 560 kWp, single-Si, on open ground","photovoltaic open ground installation, 560 kWp, single-Si, on open ground",3320:Installation of industrial machinery and equipment,30,0.85
+"greenhouse construction, plastic walls and roof, plastic tubes","greenhouse, plastic walls and roof",4100:Construction of buildings,25,0.5
+"lorry production, fuel cell electric, 18 metric ton",truck,2910:Manufacture of motor vehicles,16,0.5
+fish freezing plant construction and maintenance,fish freezing plant,4290:Construction of other civil engineering projects,30,0.6
+"mine construction, underground, non-ferrous metal","mine infrastructure, underground, non-ferrous metal",4290:Construction of other civil engineering projects,50,0.6
+"inverter, Mont Soleil installation, at plant","inverter, Mont Soleil installation, at plant",4390:Other specialized construction activities,15,0.6
+oil mill construction,oil mill,4290:Construction of other civil engineering projects,50,0.6
+"Passenger car, diesel hybrid, Mini, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.8
+"furnace production, wood chips, average storage area, 300kW","furnace, wood chips, average storage area, 300kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+"cooling tower, hybrid, EPR","cooling tower, hybrid, EPR",4290:Construction of other civil engineering projects,60,0.6
+"aircraft production, passenger aircraft, very short haul","aircraft, passenger, very short haul",3030:Manufacture of air and spacecraft and related machinery,25,0.6
+"Passenger car, diesel hybrid, Medium, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.8
+"lorry production, battery electric, 7.5 metric ton",truck,2910:Manufacture of motor vehicles,12,0.6
+"furnace production, pellet, 15kW","furnace, pellet, 15kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.75
+"aircraft production, dedicated freight aircraft, medium haul","aircraft, dedicated freight, medium haul",3030:Manufacture of air and spacecraft and related machinery,25,0.6
+"transmission network construction, electricity, high voltage","transmission network, electricity, high voltage",4220:Construction of utility projects,40,0.55
+"heat and power co-generation unit construction, 1MWel, 6.4 MWth","heat and power co-generation unit, 1MWel, 6.4MWth",4220:Construction of utility projects,25,0.7
+"wooden board factory construction, organic bonded boards","wooden board factory, organic bonded boards",4290:Construction of other civil engineering projects,50,0.6
+"photovoltaic flat-roof installation, 156 kWp, single-Si, on roof","photovoltaic flat-roof installation, 156 kWp, single-Si, on roof",3320:Installation of industrial machinery and equipment,30,0.8
+"passenger car, fuel cell electric, Small",passenger car,2910:Manufacture of motor vehicles,14.74,0.6
+"passenger car, battery electric, Van",passenger car,2910:Manufacture of motor vehicles,14.74,0.7
+"Passenger car, gasoline, Medium SUV, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,12,0.6
+stone wool factory construction,stone wool factory,4290:Construction of other civil engineering projects,80,0.7
+"pipeline, hydrogen, high pressure transmission network","pipeline, for hydrogen transmission",4220:Construction of utility projects,50,0.75
+"Passenger car, plugin gasoline hybrid, Mini, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.7
+"heat and power co-generation unit construction, 50kW electrical, components for heat only","heat and power co-generation unit, 50kW electrical, components for heat only",4220:Construction of utility projects,20,0.5
+"tractor production, 4-wheel, agricultural","tractor, 4-wheel, agricultural",2821:Manufacture of agricultural and forestry machinery,20,0.6
+"hydropower plant construction, reservoir","hydropower plant, reservoir",4220:Construction of utility projects,100,0.7
+"Passenger car, compressed gas, Small, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.6
+"road construction, company, internal","road, company, internal",4210:Construction of roads and railways,40,0.7
+"paper mill construction, non-integrated","paper mill, non-integrated",4290:Construction of other civil engineering projects,50,0.6
+bentonite quarry construction,bentonite quarry infrastructure,4290:Construction of other civil engineering projects,50,0.7
+"Passenger bus, diesel, 13m single deck urban bus, EURO-III","Passenger bus, EURO-III",2910:Manufacture of motor vehicles,13,0.5
+"deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat",0990:Support activities for other mining and quarrying,30,0.8
+"Passenger car, diesel, Large, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, diesel, Large, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,14.74,0.6
+"nuclear power plant construction, pressure water reactor 650MW","nuclear power plant, pressure water reactor, 650MW",4220:Construction of utility projects,60,0.7
+"furnace production, logs, softwood storage area, 6kW","furnace, logs, softwood storage area, 6kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+"photovoltaic open ground installation, 570 kWp, micro-Si, on open ground","photovoltaic open ground installation, 570 kWp, micro-Si, on open ground",3320:Installation of industrial machinery and equipment,30,0.85
+"heat pump production, 30kW","heat pump, 30kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.7
+"mine infrastructure construction, open cast, peat","mine infrastructure, open cast, peat",0892:Extraction of peat,20,0.4
+"Passenger car, diesel, Medium, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,14.74,0.7
+"passenger bus, fuel cell electric, 13m single deck urban bus",passenger bus,2910:Manufacture of motor vehicles,13,0.6
+generator EPR,generator EPR,4290:Construction of other civil engineering projects,60,0.6
+"heating and sanitary equipment production, mini CHP plant","heating and sanitary equipment, mini CHP plant",4220:Construction of utility projects,25,0.5
+uranium conversion facility construction,uranium conversion facility,4290:Construction of other civil engineering projects,40,0.7
+"heat and power co-generation unit construction, organic Rankine cycle, 3MW electrical","heat and power co-generation unit, organic Rankine cycle, 3MW electrical",4220:Construction of utility projects,20,0.65
+onshore petroleum field infrastructure construction,onshore petroleum field infrastructure,0910:Support activities for petroleum and natural gas extraction,20,0.4
+scrap preparation facility construction,scrap preparation facility,4290:Construction of other civil engineering projects,50,0.6
+"Passenger car, gasoline, Large, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.7
+pulp factory construction,pulp factory,4290:Construction of other civil engineering projects,50,0.7
+"electric installation, 280 kWp photovoltaic plant, at plant","electric installation, 280 kWp photovoltaic plant, at plant",3320:Installation of industrial machinery and equipment,30,0.75
+"photovoltaic flat-roof installation, 3kWp, multi-Si, on roof","photovoltaic flat-roof installation, 3kWp, multi-Si, on roof",4390:Other specialized construction activities,30,0.6
+"photovoltaic slanted-roof installation, 3kWp, multi-Si, laminated, integrated, on roof","photovoltaic slanted-roof installation, 3kWp, multi-Si, laminated, integrated, on roof",4390:Other specialized construction activities,30,0.6
+"photovoltaic slanted-roof installation, 3kWp, multi-Si, panel, mounted, on roof","photovoltaic slanted-roof installation, 3kWp, multi-Si, panel, mounted, on roof",4390:Other specialized construction activities,30,0.6
+"photovoltaic slanted-roof installation, 3kWp, single-Si, laminated, integrated, on roof","photovoltaic slanted-roof installation, 3kWp, single-Si, laminated, integrated, on roof",4390:Other specialized construction activities,30,0.6
+"photovoltaic slanted-roof installation, 3kWp, single-Si, panel, mounted, on roof","photovoltaic slanted-roof installation, 3kWp, single-Si, panel, mounted, on roof",4390:Other specialized construction activities,30,0.6
+"wood preservation facility construction, dipping/immersion tank","wood preservation facility, dipping/immersion tank",4290:Construction of other civil engineering projects,75,0.6
+"wind turbine network connection construction, 2MW, onshore","wind turbine network connection, 2MW, onshore","2811:Manufacture of engines and turbines, except aircraft, vehicle and cycle eng",20,0.75
+"Passenger car, gasoline, Lower medium, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+"flexible duct production, aluminium/PET, DN of 125","flexible duct, aluminium/PET, DN of 125",2819:Manufacture of other general-purpose machinery,15,0.6
+"dried roughage store construction, air dried, solar","dried roughage store, air dried, solar",4100:Construction of buildings,50,0.6
+"gas power plant construction, 100MW electrical","gas power plant, 100MW electrical",4220:Construction of utility projects,30,0.8
+"Passenger car, gasoline, Large, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, diesel, Medium, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,14.74,0.6
+"air compressor production, screw-type compressor, 300kW","air compressor, screw-type compressor, 300kW","2813:Manufacture of other pumps, compressors, taps and valves",18,0.6
+"Passenger bus, compressed gas, 13m double deck urban bus, EURO-IV","Passenger bus, EURO-IV",2910:Manufacture of motor vehicles,13,0.7
+"wood preservation facility construction, oscillating pressure vessel","wood preservation facility, oscillating pressure method",4290:Construction of other civil engineering projects,75,0.6
+"air filter production, in exhaust air valve","air filter, in exhaust air valve",2819:Manufacture of other general-purpose machinery,2,0.6
+steam generator primary EPR,steam generator primary EPR,4290:Construction of other civil engineering projects,40,0.7
+piping primary EPR,piping primary EPR,4290:Construction of other civil engineering projects,50,0.6
+"composting facility construction, open","composting facility, open",4290:Construction of other civil engineering projects,25,0.6
+"pipeline construction, natural gas, long distance, low capacity, onshore","pipeline, natural gas, long distance, low capacity, onshore",4220:Construction of utility projects,40,0.55
+"water pump production, 22kW","water pump, 22kW",2812:Manufacture of fluid power equipment,15,0.6
+"fuel tank assembly, compressed hydrogen gas, 700bar","fuel tank, compressed hydrogen gas, 700bar","2512:Manufacture of tanks, reservoirs and containers of metal",15,0.5
+"mine construction, phosphate rock","mine infrastructure, phosphate rock",4290:Construction of other civil engineering projects,50,0.4
+"photovoltaic slanted-roof installation, 3kWp, a-Si, panel, mounted, on roof","photovoltaic slanted-roof installation, 3kWp, a-Si, panel, mounted, on roof",3320:Installation of industrial machinery and equipment,30,0.6
+"Passenger car, gasoline, Small, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+"wood preservation facility construction, flow coating equipment","wood preservation facility, flow coating equipment",4290:Construction of other civil engineering projects,20,0.6
+explosives factory construction,explosives factory,4290:Construction of other civil engineering projects,40,0.6
+"Passenger car, gasoline, Medium SUV, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,12,0.8
+"EV charger, level 3, with pantograph, 450 kW","EV charger, level 3, with pantograph, 450 kW",0161:Support activities for crop production,15,0.6
+"Passenger bus, compressed gas, 9m midibus, EURO-VI","Passenger bus, EURO-VI",2910:Manufacture of motor vehicles,13,0.6
+"chipper production, mobile, diesel","chipper, mobile, diesel",2821:Manufacture of agricultural and forestry machinery,18,0.4
+"Passenger car, gasoline, Medium SUV, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,12,0.5
+plastic processing factory construction,plastic processing factory,4290:Construction of other civil engineering projects,50,0.7
+"Passenger bus, diesel, 13m double deck coach bus, EURO-IV","Passenger bus, EURO-IV",2910:Manufacture of motor vehicles,13,0.6
+"Passenger bus, diesel hybrid, 13m double deck coach bus, EURO-VI","Passenger bus, EURO-VI",2910:Manufacture of motor vehicles,13,0.6
+"sewer grid construction, 4.7E10l/year, 583 km","sewer grid, 4.7E10l/year, 583 km",4220:Construction of utility projects,100,0.6
+goods wagon production,goods wagon,3020:Manufacture of railway locomotives and rolling stock,40,0.6
+"Passenger car, gasoline, Van, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,14.74,0.5
+"Passenger car, compressed gas, Large SUV, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,12,0.6
+"Passenger car, diesel, Large SUV, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,12,0.6
+"Passenger car, gasoline hybrid, Medium SUV, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,12,0.6
+"Passenger car, gasoline hybrid, Medium SUV, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,12,0.6
+"Passenger car, gasoline, Large SUV, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,12,0.6
+"Passenger car, gasoline, Large SUV, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,12,0.6
+"Passenger car, gasoline, Medium SUV, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,12,0.6
+lignite power plant construction,lignite power plant,4220:Construction of utility projects,35,0.7
+"Passenger car, gasoline, Small, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger bus, compressed gas, 18m articulated urban bus, EURO-V","Passenger bus, EURO-V",2910:Manufacture of motor vehicles,13,0.6
+tram production,tram,3020:Manufacture of railway locomotives and rolling stock,30,0.7
+road vehicle factory construction,road vehicle factory,4100:Construction of buildings,50,0.7
+"furnace production, pellets, 9kW","furnace, pellets, 9kW","2815:Manufacture of ovens, furnaces and furnace burners",15,0.6
+photovoltaic cell factory,photovoltaic cell factory,4290:Construction of other civil engineering projects,25,0.6
+"charging station, 100W","charging station, 100W",2720:Manufacture of batteries and accumulators,15,0.6
+"lorry production, diesel hybrid, 40 metric ton",truck,2910:Manufacture of motor vehicles,16,0.6
+energy wood harvester production,energy wood harvester,2821:Manufacture of agricultural and forestry machinery,25,0.4
+lignite briquettes factory construction,lignite briquettes factory,4290:Construction of other civil engineering projects,80,0.6
+"expansion vessel production, 80l","expansion vessel, 80l","2512:Manufacture of tanks, reservoirs and containers of metal",15,0.6
+"Passenger car, plugin gasoline hybrid, Medium SUV, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,12,0.6
+"sound insulation construction, heat and power co-generation unit, 160kW electrical","sound insulation, heat and power co-generation unit, 160kW electrical",4220:Construction of utility projects,20,0.6
+"blower and heat exchange unit production, KWL 250","blower and heat exchange unit, KWL 250",2819:Manufacture of other general-purpose machinery,20,0.75
+"Passenger bus, diesel, 13m double deck urban bus, EURO-IV","Passenger bus, EURO-IV",2910:Manufacture of motor vehicles,13,0.6
+"oil power plant construction, 500MW","oil power plant, 500MW",4220:Construction of utility projects,30,0.7
+"lorry production, plugin diesel hybrid, 40 metric ton",truck,2910:Manufacture of motor vehicles,16,0.6
+ethanol fermentation plant construction,ethanol fermentation plant,4290:Construction of other civil engineering projects,20,0.5
+"Passenger car, diesel, Lower medium, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,14.74,0.6
+"sewer grid construction, 1E9l/year, 30 km","sewer grid, 1E9l/year, 30 km",4220:Construction of utility projects,100,0.6
+waste paper sorting facility construction,waste paper sorting facility,4290:Construction of other civil engineering projects,50,0.6
+"trawler construction, steel","trawler, steel",0311:Marine fishing,30,0.6
+"Passenger car, gasoline hybrid, Lower medium, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.7
+buffer tank,buffer tank,0161:Support activities for crop production,25,0.6
+"slanted-roof construction, mounted, on roof, Stade de Suisse","slanted-roof construction, mounted, on roof, Stade de Suisse",4100:Construction of buildings,30,0.5
+"heat and power co-generation unit construction, 1MW electrical, components for heat only","heat and power co-generation unit, 1MW electrical, components for heat only",4220:Construction of utility projects,25,0.6
+"building construction, hostel","building, hostel",4100:Construction of buildings,35,0.6
+"long liner construction, steel","long liner, steel",0311:Marine fishing,30,0.6
+"Passenger car, diesel hybrid, Medium SUV, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,12,0.55
+"oil boiler production, 10kW","oil boiler, 10kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.5
+"Passenger car, plugin gasoline hybrid, Large, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.55
+"heat and power co-generation unit construction, 200kW electrical, diesel SCR, common components for heat+electricity","heat and power co-generation unit, 200kW electrical, diesel SCR, common components for heat+electricity",4220:Construction of utility projects,25,0.5
+"mine construction, open cast, steatite","mine infrastructure, steatite",4290:Construction of other civil engineering projects,50,0.5
+"gas turbine construction, 10MW electrical","gas turbine, 10MW electrical","2811:Manufacture of engines and turbines, except aircraft, vehicle and cycle eng",25,0.6
+"pipeline, hydrogen, low pressure distribution network","pipeline, for hydrogen distribution",4220:Construction of utility projects,50,0.45
+"Passenger bus, compressed gas, 9m midibus, EURO-III","Passenger bus, EURO-III",2910:Manufacture of motor vehicles,13,0.65
+"heat and power co-generation unit construction, organic Rankine cycle, 200kW electrical","heat and power co-generation unit, organic Rankine cycle, 200kW electrical",4220:Construction of utility projects,20,0.5
+"Passenger car, gasoline, Medium, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,14.74,0.5
+"furnace production, logs, average storage area, 30kW","furnace, logs, average storage area, 30kW","2815:Manufacture of ovens, furnaces and furnace burners",15,0.6
+"aircraft production, passenger aircraft, medium haul","aircraft, passenger, medium haul",3030:Manufacture of air and spacecraft and related machinery,25,0.7
+"heat and power co-generation unit construction, 200kW electrical, components for heat only","heat and power co-generation unit, 200kW electrical, components for heat only",4220:Construction of utility projects,20,0.6
+"suspension, for lorry","suspension, for lorry",4923:Freight transport by road,12,0.6
+"Passenger bus, diesel, 18m articulated urban bus, EURO-IV","Passenger bus, EURO-IV",2910:Manufacture of motor vehicles,13,0.7
+"aircraft production, dedicated freight aircraft, very short haul","aircraft, dedicated freight, very short haul",3030:Manufacture of air and spacecraft and related machinery,25,0.5
+methanol factory construction,methanol factory,4100:Construction of buildings,30,0.5
+"Passenger bus, compressed gas, 18m articulated urban bus, EURO-VI","Passenger bus, EURO-VI",2910:Manufacture of motor vehicles,13,0.6
+"furnace production, logs, average storage area, 100kW","furnace, logs, average storage area, 100kW","2815:Manufacture of ovens, furnaces and furnace burners",15,0.7
+"furnace production, wood chips, with silo, 1000kW","furnace, wood chips, with silo, 1000kW","2815:Manufacture of ovens, furnaces and furnace burners",25,0.6
+fishmeal and fish oil plant construction and maintenance,fishmeal plant,4290:Construction of other civil engineering projects,30,0.6
+sugar refinery construction,sugar refinery,4290:Construction of other civil engineering projects,50,0.6
+"mine construction, open cast, non-ferrous metal","mine infrastructure, open cast, non-ferrous metal",4290:Construction of other civil engineering projects,50,0.6
+wafer factory construction,wafer factory,4290:Construction of other civil engineering projects,25,0.6
+"cooling tower, wet, EPR","cooling tower, wet, EPR",4290:Construction of other civil engineering projects,50,0.7
+"passenger car, battery electric, Large SUV",passenger car,2910:Manufacture of motor vehicles,12,0.6
+"passenger bus, battery electric - opportunity charging, LTO battery, 13m single deck urban bus",passenger bus,2910:Manufacture of motor vehicles,13,0.6
+sanitary landfill facility construction,sanitary landfill facility,4290:Construction of other civil engineering projects,80,
+"passenger bus, battery electric - opportunity charging, LTO battery, 9m midibus",passenger bus,2910:Manufacture of motor vehicles,13,0.6
+"pumps assembly, for VRFB system","pumps, for VRFB system",4220:Construction of utility projects,15,0.6
+"forwarder production, with terrain chipper",terrain chipper on forwarder,2821:Manufacture of agricultural and forestry machinery,20,0.4
+"building construction, upmarket hotel","building, upmarket hotel",4100:Construction of buildings,35,0.7
+"mine construction, bauxite","mine infrastructure, bauxite",4290:Construction of other civil engineering projects,50,0.7
+"furnace production, wood chips, softwood storage area, 300kW","furnace, wood chips, softwood storage area, 300kW","2815:Manufacture of ovens, furnaces and furnace burners",20,0.6
+SF6 MV circuit breaker production,SF6 MV circuit breaker,2011:Manufacture of basic chemicals,30,0.65
+packaging glass sorting facility construction,packaging glass sorting facility,4290:Construction of other civil engineering projects,50,0.6
+procurement electrical & I&C equipment TI EPR,procurement electrical & I&C equipment TI EPR,4290:Construction of other civil engineering projects,35,0.6
+"Passenger car, compressed gas, Medium, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,14.74,0.7
+"wind power plant construction, 800kW, fixed parts","wind power plant, 800kW, fixed parts",4220:Construction of utility projects,40,0.7
+"photovoltaic slanted-roof installation, 93 kWp, single-Si, panel, mounted, on roof","photovoltaic slanted-roof installation, 93 kWp, single-Si, panel, mounted, on roof",3320:Installation of industrial machinery and equipment,30,0.8
+battery 50kW,battery 50kW,2720:Manufacture of batteries and accumulators,15,0.6
+"Passenger car, plugin gasoline hybrid, Medium, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.75
+"dried roughage store construction, non ventilated","dried roughage store, non ventilated",4100:Construction of buildings,50,0.6
+"water works construction, capacity 1.1E10l/year, ultrafiltration treatment","water works, capacity 1.1E10l/year",4220:Construction of utility projects,60,0.6
+"passenger car, battery electric, Medium SUV",passenger car,2910:Manufacture of motor vehicles,12,0.6
+port facilities construction,port facilities,4290:Construction of other civil engineering projects,100,0.5
+hydrogen plant assembly for thermochemical water splitting,hydrogen production subsystem,2011:Manufacture of basic chemicals,30,0.45
+"Passenger car, plugin gasoline hybrid, Van, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.7
+"furnace production, logs, softwood storage area, 30kW","furnace, logs, softwood storage area, 30kW","2815:Manufacture of ovens, furnaces and furnace burners",15,0.6
+"electric installation production, utility scale, open ground","electric installation, utility scale, open ground",3320:Installation of industrial machinery and equipment,30,0.7
+"greenhouse construction, glass walls and roof, metal tubes","greenhouse, glass walls and roof",4100:Construction of buildings,25,0.6
+"Passenger bus, compressed gas, 13m double deck urban bus, EURO-VI","Passenger bus, EURO-VI",2910:Manufacture of motor vehicles,13,0.6
+"Passenger bus, compressed gas, 13m single deck urban bus, EURO-VI","Passenger bus, EURO-VI",2910:Manufacture of motor vehicles,13,0.6
+"Passenger car, diesel, Small, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,14.74,0.6
+"aircraft production, belly-freight aircraft, long haul","aircraft, belly freight, long haul",3030:Manufacture of air and spacecraft and related machinery,25,0.6
+uranium enrichment diffusion facility construction,uranium enrichment diffusion facility,4290:Construction of other civil engineering projects,50,0.7
+"solar collector system installation, Cu flat plate collector, one-family house, combined system","solar collector system, Cu flat plate collector, one-family house, combined system","4322:Plumbing, heat and air-conditioning installation",25,0.7
+"gas power plant construction, combined cycle, 400MW electrical","gas power plant, combined cycle, 400MW electrical",4220:Construction of utility projects,30,0.8
+"compressed air energy storage plant construction, 200 MW electrical","compressed air energy storage plant, 200 MW electrical",4220:Construction of utility projects,100,0.6
+pipes HPT to reheater stage 2 EPR,pipes HPT to reheater stage 2 EPR,4290:Construction of other civil engineering projects,50,0.7
+"wastewater treatment facility construction, lagoon, capacity 5.0E9l/year","wastewater treatment facility, capacity 5E9l/year",4220:Construction of utility projects,40,0.5
+"electrolyte storage tank production, for RFB",electrolyte storage tank,2720:Manufacture of batteries and accumulators,30,0.6
+"photovoltaic slanted-roof installation, 93 kWp, multi-Si, panel, mounted, on roof","photovoltaic slanted-roof installation, 93 kWp, multi-Si, panel, mounted, on roof",3320:Installation of industrial machinery and equipment,30,0.8
+"construction, lignite IGCC power plant 450MW","construction, lignite IGCC power plant 450MW",4220:Construction of utility projects,30,0.6
+"receiver system construction, solar tower power plant, 20 MW","receiver system, solar tower power plant, 20 MW",4220:Construction of utility projects,25,0.6
+"lorry production, compressed gas, 26 metric ton",truck,2910:Manufacture of motor vehicles,16,
+"lorry production, diesel hybrid, 18 metric ton",truck,2910:Manufacture of motor vehicles,16,
+"lorry production, diesel hybrid, 32 metric ton",truck,2910:Manufacture of motor vehicles,16,
+"lorry production, diesel, 26 metric ton",truck,2910:Manufacture of motor vehicles,16,
+"lorry production, diesel, 40 metric ton",truck,2910:Manufacture of motor vehicles,16,
+"lorry production, diesel, 7.5 metric ton",truck,2910:Manufacture of motor vehicles,16,
+"lorry production, plugin diesel hybrid, 26 metric ton",truck,2910:Manufacture of motor vehicles,16,
+"lorry production, plugin diesel hybrid, 7.5 metric ton",truck,2910:Manufacture of motor vehicles,16,
+"lorry production, diesel hybrid, 3.5 metric ton",truck,2910:Manufacture of motor vehicles,16,0.6
+inert material landfill construction,inert material landfill,4290:Construction of other civil engineering projects,80,
+nuclear spent fuel conditioning facility construction,nuclear spent fuel conditioning facility,4290:Construction of other civil engineering projects,50,0.5
+"air input/output unit production, heat and power co-generation unit, 160kW electrical","air input/output unit, heat and power co-generation unit, 160kW electrical","2813:Manufacture of other pumps, compressors, taps and valves",18,0.6
+geological hydrogen storage,hydrogen storage,"2512:Manufacture of tanks, reservoirs and containers of metal",40,0.4
+"mine construction, open cast, lignite","mine infrastructure, open cast, lignite",4290:Construction of other civil engineering projects,30,0.4
+"wind power plant construction, 2MW, offshore, fixed parts","wind power plant, 2MW, offshore, fixed parts",4220:Construction of utility projects,20,0.6
+wood combustion power plant 20 MW,wood combustion power plant 20 MW,4220:Construction of utility projects,35,0.6
+evacuated tube collector production,evacuated tube collector,"2815:Manufacture of ovens, furnaces and furnace burners",25,0.8
+"wind turbine construction, 2MW, onshore","wind turbine, 2MW, onshore","2811:Manufacture of engines and turbines, except aircraft, vehicle and cycle eng",20,0.75
+"passenger bus, battery electric - battery-equipped trolleybus, LTO battery, 18m articulated urban bus",passenger bus,2910:Manufacture of motor vehicles,13,0.6
+supports NI EPR,supports NI EPR,4290:Construction of other civil engineering projects,60,0.7
+"aircraft production, belly-freight aircraft, medium haul","aircraft, belly freight, medium haul",3030:Manufacture of air and spacecraft and related machinery,25,0.6
+"wind turbine construction, small-scale, 6kW, onshore","wind turbine, small-scale, 6kW, onshore","2811:Manufacture of engines and turbines, except aircraft, vehicle and cycle eng",20,0.7
+"compressed air energy storage plant construction, adiabatic, 150 MW electrical","compressed air energy storage plant, adiabatic, 150 MW electrical",4220:Construction of utility projects,100,0.55
+"Passenger car, plugin diesel hybrid, Medium, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+hydrogen production subsystem for thermochemical water splitting,hydrogen production subsystem,2011:Manufacture of basic chemicals,20,0.4
+"construction, hard coal IGCC power plant 450MW","construction, hard coal IGCC power plant 450MW",4220:Construction of utility projects,40,0.7
+"direct air capture system, solvent-based, 1MtCO2",direct air capture system,2819:Manufacture of other general-purpose machinery,20,0.4
+"Passenger car, gasoline, Medium, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.7
+"lorry production, diesel, 3.5 metric ton",truck,2910:Manufacture of motor vehicles,16,0.6
+clay pit construction,clay pit infrastructure,4290:Construction of other civil engineering projects,40,0.7
+skidder production,skidder,2821:Manufacture of agricultural and forestry machinery,15,0.4
+"photovoltaic slanted-roof installation, 3kWp, CdTe, laminated, integrated, on roof","photovoltaic slanted-roof installation, 3kWp, CdTe, laminated, integrated, on roof",4390:Other specialized construction activities,30,0.65
+nuclear fuel factory construction,nuclear fuel factory,4100:Construction of buildings,75,0.7
+"Passenger car, compressed gas, Medium, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.55
+hydrogen distribution pipeline installation,"pipeline, for hydrogen distribution",4930:Transport via pipeline,50,0.7
+catenary masts,catenary masts,2720:Manufacture of batteries and accumulators,50,0.75
+"shed construction, large, wood, non-insulated, fire-unprotected","shed, large, wood, non-insulated, fire-unprotected",4100:Construction of buildings,50,0.6
+"Passenger bus, diesel, 18m articulated urban bus, EURO-V","Passenger bus, EURO-V",2910:Manufacture of motor vehicles,13,0.6
+glass etching factory construction,glass etching factory,4100:Construction of buildings,50,0.6
+"Passenger bus, diesel, 9m midibus, EURO-V","Passenger bus, EURO-V",2910:Manufacture of motor vehicles,13,0.6
+procurement mechanical TI EPR,procurement mechanical TI EPR,4290:Construction of other civil engineering projects,40,0.65
+"gearbox, for lorry","gearbox, for lorry",4923:Freight transport by road,12,0.6
+"lorry production, compressed gas, 60 metric ton",truck,2910:Manufacture of motor vehicles,16,0.7
+"blower and heat exchange unit production, decentralized, 180-250 m3/h","blower and heat exchange unit, decentralized, 180-250 m3/h",2819:Manufacture of other general-purpose machinery,20,0.75
+"Passenger car, gasoline, Mini, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,14.74,0.5
+"borehole heat exchanger production, 150m","borehole heat exchanger, 150m",2819:Manufacture of other general-purpose machinery,50,0.8
+"Passenger car, compressed gas, Large, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, compressed gas, Large, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, compressed gas, Large, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, compressed gas, Lower medium, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, compressed gas, Van, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, compressed gas, Van, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, diesel hybrid, Large, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, diesel hybrid, Lower medium, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, diesel hybrid, Lower medium, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, diesel hybrid, Small, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, diesel, Large, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, diesel, Lower medium, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, diesel, Lower medium, EURO-3","Passenger car, EURO-3",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, diesel, Medium, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, diesel, Medium, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, diesel, Small, EURO-4","Passenger car, EURO-4",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, plugin diesel hybrid, Large, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, plugin diesel hybrid, Mini, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, plugin diesel hybrid, Mini, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, plugin diesel hybrid, Small, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, plugin gasoline hybrid, Mini, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, plugin gasoline hybrid, Small, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger car, plugin gasoline hybrid, Van, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.6
+"passenger car, battery electric, Lower medium",passenger car,2910:Manufacture of motor vehicles,14.74,0.6
+"passenger car, fuel cell electric, Large",passenger car,2910:Manufacture of motor vehicles,14.74,0.6
+"passenger car, fuel cell electric, Lower medium",passenger car,2910:Manufacture of motor vehicles,14.74,0.6
+"passenger car, fuel cell electric, Medium",passenger car,2910:Manufacture of motor vehicles,14.74,0.6
+"passenger car, fuel cell electric, Mini",passenger car,2910:Manufacture of motor vehicles,14.74,0.6
+"passenger car, fuel cell electric, Van",passenger car,2910:Manufacture of motor vehicles,14.74,0.6
+"heat and power co-generation unit construction, 500kW electrical, components for electricity only","heat and power co-generation unit, 500kW electrical, components for electricity only",4220:Construction of utility projects,30,0.7
+"anaerobic digestion plant construction, for biowaste","anaerobic digestion plant, for biowaste",4290:Construction of other civil engineering projects,25,0.6
+forwarder production,forwarder,2821:Manufacture of agricultural and forestry machinery,20,0.5
+road construction,road,4210:Construction of roads and railways,40,0.8
+"heat and power co-generation unit construction, 500kW electrical, common components for heat+electricity","heat and power co-generation unit, 500kW electrical, common components for heat+electricity",4220:Construction of utility projects,25,0.6
+"mine infrastructure construction, underground, uranium","mine infrastructure, underground, uranium",0721:Mining of uranium and thorium ores,40,0.7
+"photovoltaic slanted-roof installation, 93 kWp, multi-Si, laminated, integrated, on roof","photovoltaic slanted-roof installation, 93 kWp, multi-Si, laminated, integrated, on roof",3320:Installation of industrial machinery and equipment,30,0.6
+"mini CHP plant construction, common components for heat+electricity","mini CHP plant, common components for heat+electricity",4220:Construction of utility projects,25,0.5
+cement factory construction,cement factory,4290:Construction of other civil engineering projects,50,0.7
+liner containment NI EPR,liner containment NI EPR,4290:Construction of other civil engineering projects,60,0.7
+"lorry production, diesel, 32 metric ton",truck,2910:Manufacture of motor vehicles,16,0.7
+"photovoltaic flat-roof installation, 3kWp, single-Si, on roof","photovoltaic flat-roof installation, 3kWp, single-Si, on roof",4390:Other specialized construction activities,30,0.6
+"supply air inlet production, steel/SS, DN 75","supply air inlet, steel/SS, DN 75",2819:Manufacture of other general-purpose machinery,20,0.4
+"phosphoric acid factory construction, fertiliser grade","phosphoric acid factory, fertiliser grade",4100:Construction of buildings,50,0.5
+"tram, electric","tram, electric",0161:Support activities for crop production,40,0.7
+"wind turbine construction, 2.3MW, precast concrete tower, onshore, direct drive","wind turbine, 2.3MW, onshore",4220:Construction of utility projects,20,0.6
+"bulk carrier production, for dry goods","bulk carrier, for dry goods",3011:Building of ships and floating structures,30,0.8
+"nuclear waste storage construction, interim, for low level radioactive waste before final repository","nuclear waste storage, interim, for low level radioactive waste before final repository",4290:Construction of other civil engineering projects,50,0.4
+"heat and power co-generation unit construction, organic Rankine cycle, 1400kW thermal, components for electricity only","heat and power co-generation unit, organic Rankine cycle, 1400kW thermal, components for electricity only",4220:Construction of utility projects,20,0.65
+"EV charger, level 3, plugin, 200 kW","EV charger, level 3, plugin, 200 kW",0161:Support activities for crop production,15,0.6
+"agricultural machinery production, unspecified","agricultural machinery, unspecified",2821:Manufacture of agricultural and forestry machinery,20,0.3
+"housing system construction, pig, electricity from renewable energy products","housing system, pig, per pig place, electricity from renewable energy products",4100:Construction of buildings,50,0.5
+"SNG from wood, production plant","SNG from wood, production plant",3821:Treatment and disposal of non-hazardous waste,37.5,0.55
+"mechanical treatment facility construction, waste electric and electronic equipment","mechanical treatment facility, waste electric and electronic equipment",4290:Construction of other civil engineering projects,25,
+"train production, passenger, regional","train, passenger, regional",3020:Manufacture of railway locomotives and rolling stock,40,0.7
+"lorry production, fuel cell electric, 3.5 metric ton",truck,2910:Manufacture of motor vehicles,16,0.6
+"water works construction, capacity 1.1E10l/year, conventional treatment","water works, capacity 1.1E10l/year",4220:Construction of utility projects,60,0.6
+fixed bed reactor for RWGS,fixed bed reactor,2011:Manufacture of basic chemicals,30,0.7
+helicopter production,helicopter,3030:Manufacture of air and spacecraft and related machinery,25,0.6
+"lorry production, battery electric, 18 metric ton",truck,2910:Manufacture of motor vehicles,12,0.6
+embeded parts NI EPR,embeded parts NI EPR,4290:Construction of other civil engineering projects,60,0.5
+"wastewater treatment facility construction, capacity 5E9l/year","wastewater treatment facility, capacity 5E9l/year",4220:Construction of utility projects,30,0.55
+"Passenger car, compressed gas, Medium SUV, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,12,0.6
+"Passenger car, compressed gas, Medium SUV, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,12,0.5
+technical wood drying facility construction,technical wood drying facility,4290:Construction of other civil engineering projects,50,0.7
+"collector field area construction, solar thermal parabolic trough, 50 MW","collector field area, solar thermal parabolic trough, 50 MW",4220:Construction of utility projects,35,0.6
+"photovoltaics, electric installation for 3kWp module, at building","photovoltaics, electric installation for 3kWp module, at building",4390:Other specialized construction activities,30,0.8
+switchgear LV,switchgear LV,0161:Support activities for crop production,20,0.8
+"Passenger car, compressed gas, Large, EURO-2","Passenger car, EURO-2",2910:Manufacture of motor vehicles,14.74,0.7
+dolomite quarry construction,dolomite quarry infrastructure,4290:Construction of other civil engineering projects,40,0.7
+aluminium casting facility construction,aluminium casting facility,4100:Construction of buildings,50,0.6
+aluminium hydroxide factory construction,aluminium hydroxide factory,4100:Construction of buildings,50,0.6
+aluminium oxide factory construction,aluminium oxide factory,4100:Construction of buildings,50,0.6
+anode factory construction,anode factory,4100:Construction of buildings,50,0.6
+"construction, BIGCC power plant 450MW","construction, BIGCC power plant 450MW",4220:Construction of utility projects,30,0.7
+"heat pump production, diffusion absorption, 4kW, future","heat pump, diffusion absorption, 4kW, future","2815:Manufacture of ovens, furnaces and furnace burners",20,0.4
+"fuel tank, for diesel vehicle",fuel tank,"2512:Manufacture of tanks, reservoirs and containers of metal",15,0.6
+"pipeline construction, liquid manure","pipeline, liquid manure",4290:Construction of other civil engineering projects,50,0.6
+"Passenger car, diesel, Mini, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,14.74,0.8
+"nuclear power plant construction, pressure water reactor, 1000MW","nuclear power plant, pressure water reactor, 1000MW",4220:Construction of utility projects,60,0.9
+"Passenger car, plugin diesel hybrid, Large, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,14.74,0.6
+"Passenger bus, compressed gas, 13m single deck coach bus, EURO-V","Passenger bus, EURO-V",2910:Manufacture of motor vehicles,13,0.7
+"Passenger bus, compressed gas, 13m single deck coach bus, EURO-VI","Passenger bus, EURO-VI",2910:Manufacture of motor vehicles,13,0.7
+"offshore platform production, petroleum","offshore platform, petroleum",3011:Building of ships and floating structures,30,0.6
+"fuel tank, for diesel vehicle, adapted to locomotives",fuel tank,"2512:Manufacture of tanks, reservoirs and containers of metal",30,0.5
+"sewer grid construction, urban","sewer grid, urban",4220:Construction of utility projects,100,0.6
+brick production facility construction,brick production facility,4290:Construction of other civil engineering projects,75,0.6
+"photovoltaic flat-roof installation, 280 kWp, single-Si, on roof","photovoltaic flat-roof installation, 280 kWp, single-Si, on roof",3320:Installation of industrial machinery and equipment,30,0.8
+RWGS tank construction,RWGS tank construction,4290:Construction of other civil engineering projects,30,0.6
+bus production,bus,2910:Manufacture of motor vehicles,13,0.6
+nuclear spent fuel reprocessing facility construction,nuclear spent fuel reprocessing facility,4290:Construction of other civil engineering projects,50,0.6
+"Passenger car, plugin diesel hybrid, Large SUV, EURO-6ab","Passenger car, EURO-6ab",2910:Manufacture of motor vehicles,12,0.6
+"Passenger car, plugin diesel hybrid, Large SUV, EURO-6d","Passenger car, EURO-6d",2910:Manufacture of motor vehicles,12,0.6
+"mine construction, iron","mine infrastructure, iron",4290:Construction of other civil engineering projects,30,0.7
+containment penetration EPR,containment penetration EPR,4290:Construction of other civil engineering projects,60,0.4
+concrete mixing factory construction,concrete mixing factory,4290:Construction of other civil engineering projects,40,0.6

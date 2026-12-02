@@ -24,6 +24,7 @@ _RUNTIME_FIELDS = frozenset({
     "inventories metadata cache filepath", "mapping", "por supplier linking", "metal steel policy",
     "itom steel market aggregation",
     "por carbon emissions",
+    "lifetime extension",
     "unmatched category flows", "additional valid regions",
 })
 

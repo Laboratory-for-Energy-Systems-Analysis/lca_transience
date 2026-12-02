@@ -85,11 +85,13 @@ tests/*
 /tmp/notebook_scope_controls/
 /tmp/forecast_steel/
 !tests/test_forecast_steel_conversion.py
+!tests/test_lifetime_extension.py
 !inventories/lci-forecast_steel.xlsx
 !docs/
 docs/*
 !docs/forecast_steel.md
 !docs/por_carbon_emissions.md
+!docs/lifetime_extension.md
 # Prepared FORECAST steel input is part of its independent integration.
 !scenario_data/
 scenario_data/*

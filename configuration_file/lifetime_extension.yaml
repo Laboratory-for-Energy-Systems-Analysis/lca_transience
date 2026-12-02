@@ -1,0 +1,208 @@
+# Sensitivity assumptions, not empirically established limits.
+version: 1
+source: data/trails_asset_lifetimes.csv
+schedule:
+  start_year: 2025
+  target_year: 2050
+eligible_lifetime_years:
+  minimum: 3
+  maximum: 100
+# Only these reviewed asset-use relationships are enabled. Asset production,
+# asset markets, time-normalized infrastructure and unreviewed uses are not changed.
+relationships:
+  - name: passenger_car_use
+    class: vehicles
+    max_change: 0.30
+    consumer_pattern: '^transport, passenger, car,'
+    consumer_unit: kilometer
+    product_pattern: '^passenger car, (diesel|petrol/natural gas)$'
+    input_unit: kilogram
+  - name: wind_electricity
+    class: wind turbines
+    max_change: 0.25
+    consumer_pattern: '^electricity production, wind,'
+    consumer_unit: kilowatt hour
+    product_pattern: '^(wind turbine,|wind power plant, .*moving parts)'
+    input_unit: unit
+  - name: photovoltaic_electricity
+    class: photovoltaics
+    max_change: 0.30
+    consumer_pattern: '^electricity production, photovoltaic,'
+    consumer_unit: kilowatt hour
+    product_pattern: '^photovoltaic (slanted-roof installation,|flat-roof installation,|facade installation,|plant,|panel, perovskite$)'
+    input_unit: unit
+  - name: concentrated_solar_electricity
+    class: power plants
+    max_change: 0.10
+    consumer_pattern: '^electricity production, solar (thermal parabolic trough|tower power plant),'
+    consumer_unit: kilowatt hour
+    product_pattern: '^concentrated solar power plant,'
+    input_unit: unit
+  - name: hydropower_electricity
+    class: power plants
+    max_change: 0.10
+    consumer_pattern: '^electricity production, hydro,'
+    consumer_unit: kilowatt hour
+    product_pattern: '^hydropower plant,'
+    input_unit: unit
+  - name: thermal_power_electricity
+    class: power plants
+    max_change: 0.10
+    consumer_pattern: '^electricity production, (natural gas|oil|hard coal|lignite|nuclear)(,|$)'
+    consumer_unit: kilowatt hour
+    product_pattern: '^(gas power plant,|oil power plant,|hard coal power plant$|lignite power plant$|nuclear power plant,)'
+    input_unit: unit
+  - name: biomass_electricity_equipment
+    class: heat and power equipment
+    max_change: 0.25
+    consumer_pattern: '^electricity production, wood,'
+    consumer_unit: kilowatt hour
+    product_pattern: '^(furnace, wood chips, with silo,|dust collector, electrostatic precipitator, for industrial use$)'
+    input_unit: unit
+  - name: cogeneration_electricity_equipment
+    class: heat and power equipment
+    max_change: 0.25
+    consumer_pattern: '^heat and power co-generation,'
+    consumer_unit: kilowatt hour
+    product_pattern: '^(heat and power co-generation unit, (?!.*building)|furnace, wood chips, with silo,|dust collector, electrostatic precipitator, for industrial use$)'
+    input_unit: unit
+  - name: cogeneration_heat_equipment
+    class: heat and power equipment
+    max_change: 0.25
+    consumer_pattern: '^(heat and power co-generation,|heat production,)'
+    consumer_unit: megajoule
+    product_pattern: '^(heat and power co-generation unit, (?!.*building)|furnace, wood chips, with silo,|dust collector, electrostatic precipitator, for industrial use$)'
+    input_unit: unit
+  - name: cogeneration_electricity_plant
+    class: power plants
+    max_change: 0.10
+    consumer_pattern: '^heat and power co-generation,'
+    consumer_unit: kilowatt hour
+    product_pattern: '^(gas power plant,|oil power plant,|hard coal power plant$|lignite power plant$)'
+    input_unit: unit
+  - name: cogeneration_heat_plant
+    class: power plants
+    max_change: 0.10
+    consumer_pattern: '^(heat and power co-generation,|heat production,)'
+    consumer_unit: megajoule
+    product_pattern: '^(gas power plant,|oil power plant,|hard coal power plant$|lignite power plant$)'
+    input_unit: unit
+  - name: heating_equipment
+    class: heating equipment
+    max_change: 0.25
+    consumer_pattern: '^heat production,'
+    consumer_unit: megajoule
+    product_pattern: '^(gas boiler$|oil boiler,|industrial furnace,|coal stove,|furnace, (pellets|logs),|heat pump, brine-water,)'
+    input_unit: unit
+  - name: electricity_network_service
+    class: electricity networks
+    max_change: 0.10
+    consumer_pattern: '^market for electricity, (low|medium|high) voltage(,|$)'
+    consumer_unit: kilowatt hour
+    product_pattern: '^(transmission|distribution) network, electricity,'
+    input_unit: kilometer
+  - name: stationary_battery_electricity
+    class: batteries
+    max_change: 0.30
+    consumer_pattern: '^electricity supply, from stationary (14\.4 kWh LFP|19\.5 kWh NMC) battery$'
+    consumer_unit: kilowatt hour
+    product_pattern: '^home electricity storage system$'
+    input_unit: unit
+  - name: cement_clinker_production
+    class: industrial plants
+    max_change: 0.10
+    consumer_pattern: '^(cement|clinker) production(,|$)'
+    consumer_unit: kilogram
+    product_pattern: '^(cement factory|integrated cement plant)$'
+    input_unit: unit
+  - name: steel_furnace_production
+    class: industrial equipment
+    max_change: 0.25
+    consumer_pattern: '^steel production,'
+    consumer_unit: kilogram
+    product_pattern: '^(electric arc furnace|blast oxygen furnace converter)$'
+    input_unit: unit
+  - name: chemicals_factory_use
+    class: industrial plants
+    max_change: 0.10
+    consumer_pattern: '^(unsaturated hydrocarbons production,|natural gas liquids fractionation$|acrylic acid production,|acetic acid production,|styrene production,|ammonia production,|ethylene oxide production,|ethylene dichloride production,|ethylene glycols production,|propylene production,|propylene oxide production,|hydrogen production,|polyether polyols production,|polyethylene production,|polyethylene terephthalate production,|polypropylene production,|polyvinyl chloride production,|vinyl chloride production(,|$)|purified terephthalic acid production(,|$))'
+    consumer_unit: kilogram
+    product_pattern: '^chemical factory, organics$'
+    input_unit: unit
+  - name: wastewater_treatment_facility
+    class: treatment facilities
+    max_change: 0.10
+    consumer_pattern: '^treatment of effluent from nitrogen trifluoride production, wastewater treatment,'
+    consumer_unit: cubic meter
+    product_pattern: '^wastewater treatment facility,'
+    input_unit: unit
+  - name: passenger_bus_use
+    class: vehicles
+    max_change: 0.30
+    consumer_pattern: '^transport, passenger, (bus|coach|trolleybus),'
+    consumer_unit: person kilometer
+    product_pattern: '^bus$'
+    input_unit: unit
+  - name: freight_lorry_use
+    class: vehicles
+    max_change: 0.30
+    consumer_pattern: '^transport, freight, lorry(,| with refrigeration machine,)'
+    consumer_unit: ton kilometer
+    product_pattern: '^(truck|lorry with refrigeration machine, carbon dioxide, liquid as refrigerant, 16 metric ton)$'
+    input_unit: unit
+  - name: passenger_rail_use
+    class: vehicles
+    max_change: 0.30
+    consumer_pattern: '^transport, passenger, (train|tram),'
+    consumer_unit: person kilometer
+    product_pattern: '^(train, passenger, (long-distance|regional|high speed)|tram)$'
+    input_unit: unit
+  - name: freight_rail_use
+    class: vehicles
+    max_change: 0.30
+    consumer_pattern: '^transport, freight, train,'
+    consumer_unit: ton kilometer
+    product_pattern: '^(goods wagon|locomotive)$'
+    input_unit: unit
+  - name: freight_ship_use
+    class: vehicles
+    max_change: 0.30
+    consumer_pattern: '^transport, freight, (sea|inland waterways),'
+    consumer_unit: ton kilometer
+    product_pattern: '^(container ship|barge tanker|bulk carrier, for dry goods|ferry)$'
+    input_unit: unit
+  - name: freight_port_use
+    class: transport facilities
+    max_change: 0.10
+    consumer_pattern: '^transport, freight, (sea|inland waterways),'
+    consumer_unit: ton kilometer
+    product_pattern: '^port facilities$'
+    input_unit: unit
+  - name: passenger_aircraft_use
+    class: vehicles
+    max_change: 0.30
+    consumer_pattern: '^transport, passenger, aircraft,'
+    consumer_unit: person kilometer
+    product_pattern: '^aircraft, passenger,'
+    input_unit: unit
+  - name: freight_aircraft_use
+    class: vehicles
+    max_change: 0.30
+    consumer_pattern: '^transport, freight, aircraft,'
+    consumer_unit: ton kilometer
+    product_pattern: '^aircraft, (belly freight|dedicated freight),'
+    input_unit: unit
+  - name: passenger_airport_use
+    class: transport facilities
+    max_change: 0.10
+    consumer_pattern: '^transport, passenger, aircraft,'
+    consumer_unit: person kilometer
+    product_pattern: '^airport$'
+    input_unit: unit
+  - name: freight_airport_use
+    class: transport facilities
+    max_change: 0.10
+    consumer_pattern: '^transport, freight, aircraft,'
+    consumer_unit: ton kilometer
+    product_pattern: '^airport$'
+    input_unit: unit

@@ -165,7 +165,7 @@ class MetalsNotebookTest(unittest.TestCase):
             native = MetalSteelPolicy.from_file(policy_path)
             self.assertEqual(plan_database(database, native, scenario={"year": 2050}).changes, ())
 
-    def run_export(self, *, nonbaseline=False, fail=False):
+    def run_export(self, *, nonbaseline=False, fail=False, lifetime_change=None):
         events = []
         suffix = "__metals-high_recycling" if nonbaseline else ""
         policy = SimpleNamespace(case_suffix=suffix)
@@ -199,6 +199,7 @@ class MetalsNotebookTest(unittest.TestCase):
                 events.append(("package", options["name"]))
 
         namespace = dict(create_dbs=True, create_db_package=True, scenarios=definitions,
+                         LIFETIME_CHANGE_2050=lifetime_change, ASSESSMENT_SCOPE="por_polymers",
                          BRIGHTWAY_YEARS=[2050], BRIGHTWAY_SCENARIO_INDICES=[0], PACKAGE_YEARS=[2025, 2050],
                          scenario_names=["target_OCE", "target_CL"],
                          pr=SimpleNamespace(NewDatabase=Builder, PathwaysDataPackage=Package),
@@ -223,6 +224,10 @@ class MetalsNotebookTest(unittest.TestCase):
             self.assertEqual(events[-1], ("package", name))
             return ROOT / "results/datapackages" / (name + ".zip")
 
+        def attach_lifetime(builder, policy, **options):
+            events.append(("lifetime", options["stage"]))
+            builder.lifetime_extension_reports = []
+
         with contextlib.ExitStack() as stack:
             stack.enter_context(patch("importlib.reload", side_effect=lambda module: module))
             stack.enter_context(patch("por_supplier_linking.configure_por_export_support"))
@@ -230,10 +235,13 @@ class MetalsNotebookTest(unittest.TestCase):
             stack.enter_context(patch("metals_scenario_policy.attach_metal_steel_package_provenance",
                                       side_effect=lambda *args, **options: events.append(("provenance",))))
             stack.enter_context(patch("por_supplier_linking.attach_por_supplier_linking",
-                                      side_effect=lambda *args, **options: events.append(("por", "brightway"))))
+                                      side_effect=lambda *args, **options: events.append(("por", options.get("stage")))))
             stack.enter_context(patch("por_supplier_linking.preflight_por_brightway_export", return_value=[]))
             stack.enter_context(patch("por_supplier_linking.attach_por_pathways_export",
                                       side_effect=lambda *args, **options: events.append(("por", "pathways"))))
+            stack.enter_context(patch("por_carbon_emissions.attach_por_carbon_emissions"))
+            stack.enter_context(patch("por_carbon_emissions.attach_carbon_package_provenance"))
+            stack.enter_context(patch("lifetime_extension.attach_lifetime_extension", side_effect=attach_lifetime))
             stack.enter_context(patch("config.store_generated_package",
                                       side_effect=store_package))
             stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
@@ -245,11 +253,20 @@ class MetalsNotebookTest(unittest.TestCase):
                 exec(compile(package, "metal_package", "exec"), namespace)
         return events, registry, definitions
 
+    def test_optional_lifetime_is_attached_to_both_named_exports(self):
+        events, _, _ = self.run_export(lifetime_change=.2)
+        self.assertEqual([event for event in events if event[0] == "lifetime"],
+                         [("lifetime", "brightway"), ("lifetime", "pathways")])
+        brightway = next(event[1] for event in events if event[0] == "brightway")
+        package = next(event[1] for event in events if event[0] == "package")
+        self.assertEqual(brightway, ["target_OCE_lifetime_plus20pct_2050"])
+        self.assertEqual(package, "remind-transience_por_lifetime_plus20pct_2050")
+
     def test_both_export_paths_use_same_policy_before_supplier_linking(self):
         events, _, original = self.run_export()
         labels = [entry[0] for entry in events]
         self.assertEqual(labels, ["construct", "metals", "por", "update", "brightway",
-                                  "construct", "metals", "provenance", "por", "update", "package"])
+                                  "construct", "metals", "provenance", "por", "por", "update", "package"])
         self.assertEqual(events[4][1], ["target_OCE"])
         self.assertEqual(events[-1][1], "remind-transience_por")
         for _, scenarios in [event for event in events if event[0] == "construct"]:

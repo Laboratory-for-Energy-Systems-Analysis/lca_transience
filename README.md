@@ -15,6 +15,8 @@ Developed within the **TRANSIENCE Horizon Europe project**, the main case study 
 
 The same approach can be adapted to another industrial cluster, a smaller group of plants or a different product system. The current PoR inventories and geographic rules are a worked case, not universal defaults for those new applications.
 
+An optional [product lifetime extension sensitivity](docs/lifetime_extension.md) scales reviewed transport, energy, industrial and other infrastructure inputs per service, linearly from 2025 to a selected change in 2050. Set `LIFETIME_CHANGE_2050 = None` to disable it; it is not a dynamic fleet or stock model.
+
 > [!IMPORTANT]
 > This repository is a research workflow, not a turnkey LCA model. Reproducing a result requires a compatible ecoinvent database, valid `premise` access, the relevant scenario input files, and consistency among the scenario CSV, YAML mapping, inventory workbook, datapackage descriptor, and ecoinvent version.
 
