@@ -1,0 +1,64 @@
+# Optional analyst sensitivity, disabled in notebook 1 unless explicitly selected.
+# Review: ecoinvent-3.12-cutoff, cut-off system
+# Caps are sensitivity bounds, not validated engineering design potentials.
+schema_version: 2
+# Quantity baselines come only from the user's local licensed source inventory.
+# Do not add absolute inventory amounts or inventory-derived material shares.
+schedule:
+  start_year: 2025
+  target_year: 2050
+balance_relative_tolerance: 0.000001
+rules:
+  - name: wind_2mw_onshore_metals
+    activity:
+      name: wind turbine construction, 2MW, onshore
+      reference product: wind turbine, 2MW, onshore
+      location: GLO
+      unit: unit
+    evidence: >-
+      Reviewed against the user's local licensed source inventory.
+      Matched material inputs and embedded end-of-life outputs are checked locally.
+      Direct material-processing services scale with the selected material reduction.
+      Electricity, land, foundations, steel, polymers and assembly stay fixed.
+      Equal material/EOL totals are an inventory accounting assumption, not a
+      demonstrated recovery yield. These are post-use flows, not manufacturing scrap.
+    materials:
+      - name: aluminium
+        reduction_2050: null  # null uses notebook target; an explicit fraction overrides it when enabled
+        maximum_reduction: 0.20
+        carbon_fraction: 0
+        water_fraction: 0
+        inputs:
+          - product: aluminium, cast alloy
+            unit: kilogram
+            supplier_names: ["market for aluminium, cast alloy"]
+          - product: aluminium, wrought alloy
+            unit: kilogram
+            supplier_names: ["market for aluminium, wrought alloy"]
+        manufacturing_scrap: []
+        end_of_life:
+          - product: aluminium scrap, post-consumer
+            unit: kilogram
+            supplier_names: ["aluminium scrap, post-consumer, Recycled Content cut-off"]
+        processing:
+          - product: sheet rolling, aluminium
+            unit: kilogram
+            supplier_names: ["market for sheet rolling, aluminium"]
+      - name: copper
+        reduction_2050: null
+        maximum_reduction: 0.20
+        carbon_fraction: 0
+        water_fraction: 0
+        inputs:
+          - product: copper, cathode
+            unit: kilogram
+            supplier_names: ["market for copper, cathode"]
+        manufacturing_scrap: []
+        end_of_life:
+          - product: waste copper
+            unit: kilogram
+            supplier_names: ["market for waste copper"]
+        processing:
+          - product: wire drawing, copper
+            unit: kilogram
+            supplier_names: ["market for wire drawing, copper"]

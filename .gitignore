@@ -84,14 +84,18 @@ tests/*
 /tmp/biogenic_climate_qa/
 /tmp/notebook_scope_controls/
 /tmp/forecast_steel/
+/tmp/material_efficiency_tests/
+/tmp/material_efficiency_debug/
 !tests/test_forecast_steel_conversion.py
 !tests/test_lifetime_extension.py
+!tests/test_material_efficiency.py
 !inventories/lci-forecast_steel.xlsx
 !docs/
 docs/*
 !docs/forecast_steel.md
 !docs/por_carbon_emissions.md
 !docs/lifetime_extension.md
+!docs/material_efficiency.md
 # Prepared FORECAST steel input is part of its independent integration.
 !scenario_data/
 scenario_data/*

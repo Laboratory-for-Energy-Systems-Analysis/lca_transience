@@ -15,7 +15,7 @@ Developed within the **TRANSIENCE Horizon Europe project**, the main case study 
 
 The same approach can be adapted to another industrial cluster, a smaller group of plants or a different product system. The current PoR inventories and geographic rules are a worked case, not universal defaults for those new applications.
 
-An optional [product lifetime extension sensitivity](docs/lifetime_extension.md) scales reviewed transport, energy, industrial and other infrastructure inputs per service, linearly from 2025 to a selected change in 2050. Set `LIFETIME_CHANGE_2050 = None` to disable it; it is not a dynamic fleet or stock model.
+Circular-economy measures are an explicit part of the framework. Waste-derived feedstocks enter the industrial chemical network, while optional recycled-metal supply, equipment lifetime and material-efficient design sensitivities change relevant upstream inventories. Their effects propagate to every assessed product that uses those supply chains. The [CE options below](#circular-economy-options) explain what each measure changes and how to keep the comparisons separate.
 
 > [!IMPORTANT]
 > This repository is a research workflow, not a turnkey LCA model. Reproducing a result requires a compatible ecoinvent database, valid `premise` access, the relevant scenario input files, and consistency among the scenario CSV, YAML mapping, inventory workbook, datapackage descriptor, and ecoinvent version.
@@ -27,6 +27,7 @@ An optional [product lifetime extension sensitivity](docs/lifetime_extension.md)
 
 - [What the framework does](#what-the-framework-does)
 - [What this adds to premise and Pathways](#what-this-adds-to-premise-and-pathways)
+- [Circular-economy options](#circular-economy-options)
 - [Where to start](#where-to-start)
 - [Audience, scope, and conceptual model](#audience-scope-and-conceptual-model)
 - [Workflow at a glance](#workflow-at-a-glance)
@@ -112,6 +113,68 @@ The material scenarios change the recycled-input share of selected **non-ferrous
 This is not a model of local plastic collection or polymer recycling, and it does not solve global scrap availability. The supported options include a version-native `baseline`, a fixed reference case and alternative recycling sensitivities. Existing recovery inventories and their burdens are retained. More ambitious shares are conditional modelling assumptions, not proof that the required scrap quantity and quality will be available.
 
 The distinction between a configured target and an applied market share is central. An absent or differently graded market may not be changed by a rule that looks relevant by name. The lithium example is documented in the [metals policy guide](docs/metals_scenario_policy.md): generic GLO carbonate is supported, but battery-grade GLO markets remain native, and the inspected RELICS lithium definition does not cover `Spodumene`. A small indicator change must not be presented as evidence that lithium recycling offers little benefit.
+
+## Circular-economy options
+
+The framework can test circularity at several points in the supply chain.
+An industrial scenario can change its carbon feedstocks, a background market
+can buy more secondary material, and equipment can require less material per
+unit of service. Keeping these mechanisms separate makes it possible to
+explain which intervention changes the result. This is an important part of
+the repository's contribution: the underlying premise and Pathways tools
+provide the transformation and calculation machinery, while this repository
+supplies reviewed CE rules, connections, scenario controls and audits.
+
+| CE option | What changes | How to select it and current scope |
+| --- | --- | --- |
+| Waste-derived chemical feedstocks | Selected waste gasification and pyrolysis routes supply the PoR syngas and methanol network. | Follows the selected ITOM CL/OCE data, mappings and inventories. This is scenario content, not an additional blanket recycling switch. Some downstream connections remain incomplete. |
+| Recycled non-ferrous input | Selected metal markets change their primary/secondary supplier shares, retaining recovery burdens. | Choose the metals case in notebook 1. The native `baseline` does not override those markets. See [material-supply scenarios](#primary-and-secondary-materials-in-context). Steel remains controlled by the selected IAM or industrial model. |
+| Equipment lifetime extension | Reviewed services use less equipment per unit of output when lifetime service increases. | Disabled by default: `LIFETIME_CHANGE_2050 = None` disables it; `0.20` requests +20% by 2050, subject to the reviewed relationship caps. See [lifetime assumptions and coverage](docs/lifetime_extension.md). |
+| Material-efficient equipment design | Reviewed equipment manufacture uses less material and corresponding processing, with matched embedded disposal flows. | Disabled by default: `MATERIAL_EFFICIENCY_2050 = None`. Setting `0.10` requests −10% by 2050. The initial pilot covers aluminium and copper in the GLO 2 MW onshore turbine. See [material-efficiency workflow and balances](docs/material_efficiency.md). |
+
+Both equipment options have zero change through 2025 and interpolate to their
+2050 targets. They can affect any assessed sector that uses the eligible
+upstream equipment, including steel or chemical production. They do not
+automatically change every activity in the database. The actual coverage is
+recorded in the audits. A change to turbine manufacture propagates through its
+electricity suppliers to their downstream consumers, without changing the
+industrial model's reported polymer or steel production volumes.
+
+For a comparison without the optional equipment sensitivities, use:
+
+```python
+LIFETIME_CHANGE_2050 = None
+MATERIAL_EFFICIENCY_2050 = None
+```
+
+To compare material-efficient design alone, set only
+`MATERIAL_EFFICIENCY_2050 = 0.10`; rebuild and select the suffixed package in
+the calculation notebook. A combined −10% material and +20% lifetime case
+requires `0.90 / 1.20 = 0.75` of the baseline eligible material per service,
+under unchanged performance and utilisation. This is not a 25% reduction in
+the whole footprint. Market recycled content can also change the burdens of
+the remaining material. Package/database name suffixes keep these cases
+separate from the baseline.
+
+**Physical checks follow the boundary of the intervention.** The material
+adapter checks purchased material, any separately modelled manufacturing
+scrap, material retained in equipment and embedded end-of-life outputs. It
+changes their amounts consistently and preserves all other direct flows,
+including carbon, water, energy and service output. The initial pilot accepts
+only reviewed dry, carbon-free material accounts, and stops if a required
+flow, quantity or composition no longer matches. It does not force closure by
+adding a balancing exchange. These checks preserve the edited accounts;
+they do not certify the elemental balances of every pre-existing allocated
+inventory. Carbon-bearing plastics and wet materials require additional
+physical ledgers before they can enter the design adapter.
+
+The material-efficiency YAML publishes matching rules and analyst-selected
+reduction fractions, without licensed exchange quantities or inventory-derived
+material shares. Its checks read baseline quantities locally from the user's
+licensed source database. Detailed audits and local quantity references stay
+under the Git-ignored export directory. This does not make the resulting
+inventory databases or matrix packages freely redistributable; see the
+[data-sharing boundary](docs/material_efficiency.md#audit-and-extension).
 
 ## Where to start
 

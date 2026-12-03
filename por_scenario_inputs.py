@@ -25,6 +25,7 @@ _RUNTIME_FIELDS = frozenset({
     "itom steel market aggregation",
     "por carbon emissions",
     "lifetime extension",
+    "material efficiency",
     "unmatched category flows", "additional valid regions",
 })
 
