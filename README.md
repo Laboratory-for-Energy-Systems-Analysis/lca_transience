@@ -176,6 +176,11 @@ under the Git-ignored export directory. This does not make the resulting
 inventory databases or matrix packages freely redistributable; see the
 [data-sharing boundary](docs/material_efficiency.md#audit-and-extension).
 
+The optional [manifest-selected port-input workflow](docs/port_inventory_runtime.md)
+connects external inventory variants to the existing export notebook. It adds
+inventory-basis steam, post-origin flue-gas capture and frozen input provenance.
+The option is disabled by default and retains the existing CE and geographic controls.
+
 ## Where to start
 
 **Notebook scope controls.** Set `ASSESSMENT_SCOPE` to `por_polymers`,
@@ -648,7 +653,7 @@ the repository root, using their actual absolute synced path. For example:
 
 ```json
 {
-  "itom_por": "C:/Users/YOUR_USER/OneDrive - YOUR_ORGANISATION/Shared inventories/lci-itom_por.xlsx"
+  "itom_por": "<absolute path to the shared inventory workbook>"
 }
 ```
 

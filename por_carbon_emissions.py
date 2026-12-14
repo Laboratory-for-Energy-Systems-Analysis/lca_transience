@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent
 POLICY = ROOT / "configuration_file/por_carbon_emissions.yaml"
 MARKER = "por carbon emissions"
 ORIGINS = ("fossil", "biogenic", "dac", "unknown")
-ADAPTER_VERSION = 5
+ADAPTER_VERSION = 6
 # Absolute share tolerance only for a declared provider present on one side of
 # the comparison. xarray's interpolation can return ~1e-18 at a zero endpoint.
 # Never remove or round that exchange in the inventory/origin tracer.
@@ -49,10 +49,103 @@ def _process_rule(dataset, policy):
     if family:
         return family[0], {"basis": "allocated_carbon_inputs", "allowed_carbon_inputs":
                           ["methanol", "syngas, CO component (por)", "syngas, CO2 component (por)"]}
-    matches = [(g, p) for g, p in policy["processes"].items() if p["name_fragment"] in dataset["name"]]
+    matches = [(g, p) for g, p in policy["processes"].items()
+               if (not p.get("location") or dataset.get("location", "NL") == p["location"])
+               and (bool(re.search(p["name_pattern"], dataset["name"])) if p.get("name_pattern")
+                    else p["name_fragment"] in dataset["name"])]
     if len(matches) > 1:
         raise ValueError(f"Ambiguous carbon process rules: {dataset['name']}")
     return matches[0] if matches else (None, None)
+
+
+def _explicit_family(dataset, policy):
+    group, process = _process_rule(dataset, policy)
+    if not process or process.get("basis") not in ("declared_origin", "homogeneous_product_feed"):
+        return None
+    match = re.search(r", (energy|economic) allocation \(por\)$", dataset["name"])
+    return (group, match[1]) if match else None
+
+
+def _origin_family(dataset, policy):
+    return _allocated_family(dataset) or _explicit_family(dataset, policy)
+
+
+def _explicit_origin_shares(dataset, supply, process):
+    if process["basis"] == "declared_origin":
+        return np.eye(4)[ORIGINS.index(process["origin"])], []
+    product = process["feed_product"]
+    inputs = supply.homogeneous_inputs(dataset, product)
+    if not inputs:
+        # Zero-allocation coproducts can have no exchanges; other cases fail.
+        if not any(float(e.get("amount", 0)) for e in dataset.get("exchanges", ())
+                   if e.get("type") == "biosphere" and e.get("name") in
+                   ("Carbon dioxide, fossil", supply.policy["nonfossil_flow"])):
+            return np.array([0., 0., 0., 1.]), []
+        raise ValueError(f"Missing homogeneous carbon feed in {dataset['name']}")
+    other = [(e, c) for e, c in supply.carbon_inputs(dataset)
+             if e.get("product", e.get("reference product")) != product]
+    if other:
+        raise ValueError(f"Unreviewed additional carbon feed in {dataset['name']}")
+    total = sum(q for _, q in inputs)
+    return sum((q * supply.origins(supply.provider(e)) for e, q in inputs), np.zeros(4)) / total, inputs
+
+
+def _plan_explicit_origin(ds, process, group, supply, spec, biosphere_codes, biosphere_name):
+    if ds.get(MARKER):
+        if ds[MARKER]["signature"] != spec["signature"]:
+            raise ValueError("Already adapted inventory has a different carbon-policy/source signature; rebuild it.")
+        return None, dict(ds[MARKER]["audit"], status="already_applied")
+    shares, inputs = _explicit_origin_shares(ds, supply, process)
+    if not np.isfinite(shares).all() or (shares < 0).any() or not np.isclose(shares.sum(), 1.):
+        raise ValueError("Invalid explicit carbon-origin fractions")
+    exchanges = ds.get("exchanges", ())
+    air = [e for e in exchanges if e.get("type") == "biosphere"
+           and e.get("name") in ("Carbon dioxide, fossil", supply.policy["nonfossil_flow"])
+           and tuple(e.get("categories", ("air",)))[0] == "air"]
+    if any(e.get("unit") != "kilogram" or not math.isfinite(float(e["amount"])) or float(e["amount"]) < 0 for e in air):
+        raise ValueError(f"Invalid atmospheric CO2 in {ds['name']}")
+    fossil = [e for e in air if e["name"] == "Carbon dioxide, fossil"]
+    nf = sum(float(e["amount"]) for e in air if e["name"] == supply.policy["nonfossil_flow"])
+    total = sum(float(e["amount"]) for e in air)
+    fraction = float(shares[1] + shares[2])
+    retain = process.get("retain_inventory_labels", False)
+    if retain and sum(float(e["amount"]) for e in fossil) != 0:
+        raise ValueError(f"Biomass no-change rule requires non-fossil inventory CO2: {ds['name']}")
+    if not retain and nf:
+        raise ValueError(f"Unmarked pre-existing non-fossil CO2 in {ds['name']}")
+    row = dict(process=group, status="explicit_no_change" if retain or not fraction else "split",
+               origin_fractions=dict(zip(ORIGINS, map(float, shares))),
+               emission_origin_fractions=dict(zip(ORIGINS, map(float, shares))),
+               process_basis=process["basis"], balance_status="explicit_decision_7_Dec_not_a_reconstructed_carbon_balance",
+               total_CO2=total, fossil_label_CO2=0. if retain else total*(1-fraction),
+               nonfossil_CO2=total if retain else total*fraction,
+               captured_CO2_unchanged=sum(float(e["amount"]) for e in exchanges if e.get("type") == "technosphere"
+                    and e.get("name") == "carbon dioxide compression, transport and storage" and float(e["amount"]) > 0),
+               feed_origin_weight_basis="same-product kg shares; no HFO carbon-content assumption" if inputs else "declared origin")
+    if retain or not fraction or not total:
+        return None, row
+    changed = deepcopy(ds); updated = []
+    for e in exchanges:
+        if e not in fossil:
+            updated.append(deepcopy(e)); continue
+        if fraction < 1:
+            updated.append(_scaled(e, 1-fraction))
+        new = _scaled(e, fraction); cats = tuple(e.get("categories", ("air",)))
+        ck = (supply.policy["nonfossil_flow"], cats[0], cats[1] if len(cats)>1 else "unspecified", "kilogram")
+        bio = biosphere_name or (e.get("input") or (None,))[0]
+        if ck not in biosphere_codes or not bio:
+            raise ValueError(f"Missing linked non-fossil biosphere identity: {ck}")
+        new.update(name=supply.policy["nonfossil_flow"], input=(bio, biosphere_codes[ck]))
+        for stale in ("code", "id", "flow", "flow_id", "output"):
+            new.pop(stale, None)
+        updated.append(new)
+    if not math.isclose(sum(float(e["amount"]) for e in updated if e.get("type") == "biosphere"
+                            and e.get("name") in ("Carbon dioxide, fossil", supply.policy["nonfossil_flow"])
+                            and tuple(e.get("categories", ("air",)))[0] == "air"), total, rel_tol=1e-12, abs_tol=1e-15):
+        raise ValueError("CO2 mass changed during explicit origin split")
+    changed["exchanges"] = updated
+    changed[MARKER] = dict(signature=spec["signature"], audit={k:v for k,v in row.items() if k!="status"})
+    return changed, row
 
 
 def _process_balance(ds, supply, process):
@@ -164,6 +257,11 @@ def load_carbon_spec(scenario, policy_path=POLICY):
     if policy.get("schema_version") != 1 or policy.get("unknown_origin") != "retain_fossil":
         raise ValueError("Unsupported carbon-emissions policy.")
     config = yaml.safe_load(paths["config"].read_text(encoding="utf-8"))
+    # The legacy inventory uses a different HFO proxy. Apply the new pool rule
+    # only where that pool is explicitly declared, preserving older baselines.
+    market_names = {m["name"] for m in config.get("markets", ())}
+    policy["processes"] = {g:p for g,p in policy["processes"].items()
+                           if not p.get("requires_market") or p["requires_market"] in market_names}
     table = pd.read_csv(paths["scenario_data"])
     table = table.loc[table.scenario.eq(entry["scenario"]) & table.region.eq("NL")]
     if table.empty or table.variables.duplicated().any():
@@ -203,7 +301,8 @@ def load_carbon_spec(scenario, policy_path=POLICY):
     expected_markets = {}
     for market in config["markets"]:
         if market["name"] not in ("market for methanol (por)", "market for syngas, CO component (por)",
-                                   "market for syngas, CO2 component (por)", "market for ethylene (por)"):
+                                   "market for syngas, CO2 component (por)", "market for ethylene (por)",
+                                   "market for cracker heavy by-products (por)"):
             continue
         providers = {}
         for alias in market["includes"]:
@@ -254,6 +353,18 @@ class CarbonSupply:
             raise ValueError(f"No unique linked carbon supplier: {_key(exchange)}")
         return self.getter(matches[0])
 
+    def homogeneous_inputs(self, dataset, product):
+        result = []
+        for e in dataset.get("exchanges", ()):
+            if e.get("type") != "technosphere" or e.get("product", e.get("reference product")) != product:
+                continue
+            q = float(e["amount"])
+            if e.get("unit") != "kilogram" or not math.isfinite(q) or q < 0:
+                raise ValueError(f"Invalid same-product origin weight in {dataset['name']}")
+            if q > 0:
+                result.append((e, q))
+        return result
+
     def carbon_inputs(self, dataset):
         return [(e, float(e["amount"]) * self.fractions[e.get("product", e.get("reference product"))])
                 for e in dataset.get("exchanges", ()) if e.get("type") == "technosphere"
@@ -274,13 +385,21 @@ class CarbonSupply:
                 result = np.eye(4)[ORIGINS.index(rule["origin"])]
                 self.cache[key] = result
                 return result.copy()
+        _, explicit = _process_rule(dataset, self.policy)
+        if explicit and explicit.get("basis") in ("declared_origin", "homogeneous_product_feed"):
+            result, _ = _explicit_origin_shares(dataset, self, explicit)
+            if not visiting:
+                self.cache[key] = result
+            return result.copy()
         inputs = self.carbon_inputs(dataset)
         product = dataset["reference product"]
         is_market = dataset["name"].startswith(("market for ", "market group for "))
         # Markets/interfaces pass the same physical product. Synthesis may
         # transform explicitly quantified CO and CO2 carbon into methanol.
         if is_market or "supply placeholder (por)" in dataset["name"] or ", imported from EU (por)" in dataset["name"]:
-            inputs = [(e, c) for e, c in inputs if e.get("product", e.get("reference product")) == product]
+            inputs = (self.homogeneous_inputs(dataset, product)
+                      if product in self.policy.get("homogeneous_origin_products", ()) else
+                      [(e, c) for e, c in inputs if e.get("product", e.get("reference product")) == product])
         else:
             _, process = _process_rule(dataset, self.policy)
             if process:
@@ -327,13 +446,13 @@ def plan_carbon_emissions(identities, getter, spec, biosphere_codes, *, biospher
     missing_targets = set(map(tuple, spec.get("required_targets", ()))) - {_key(d) for d in identities}
     if missing_targets:
         raise ValueError(f"Missing regionalized carbon-correction activities: {sorted(missing_targets)}")
-    declared_families = {_allocated_family(dict(name=name)) for name in spec["declared"]} - {None}
-    active_families = {_allocated_family(dict(name=name)) for name in spec["active"]} - {None}
+    declared_families = {_origin_family(dict(name=name), policy) for name in spec["declared"]} - {None}
+    active_families = {_origin_family(dict(name=name), policy) for name in spec["active"]} - {None}
     def active(dataset):
-        family = _allocated_family(dataset)
+        family = _origin_family(dataset, policy)
         return family in active_families if family else dataset["name"] in spec["active"]
     targets = [d for d in identities if d.get("location") == "NL"
-               and (d.get("name") in spec["declared"] or _allocated_family(d) in declared_families)
+               and (d.get("name") in spec["declared"] or _origin_family(d, policy) in declared_families)
                and (_process_rule(d, policy)[1] is not None or
                     any(x in d["name"].lower() for x in ("mto", "mta", "methanol-to-olefins")))]
     replacements, audit, joint_recipes, allocated_shares = {}, [], {}, {}
@@ -345,7 +464,10 @@ def plan_carbon_emissions(identities, getter, spec, biosphere_codes, *, biospher
         for market_name, expected in markets.items():
             market = supply.provider(dict(name=market_name, product=expected["product"], unit="kilogram", location="NL"))
             actual = {}
-            for e, _ in supply.carbon_inputs(market):
+            market_inputs = (supply.homogeneous_inputs(market, expected["product"])
+                             if expected["product"] in policy.get("homogeneous_origin_products", ())
+                             else supply.carbon_inputs(market))
+            for e, _ in market_inputs:
                 if e.get("product") == expected["product"]:
                     actual[e["name"]] = actual.get(e["name"], 0.) + float(e["amount"])
             total = sum(actual.values())
@@ -361,6 +483,12 @@ def plan_carbon_emissions(identities, getter, spec, biosphere_codes, *, biospher
         if process is None:
             audit.append(dict(row, status="legacy_recipe_review_required",
                               reason="Feedstock/fuel decomposition and complete coproduct yields not reviewed.")); continue
+        if process.get("basis") in ("declared_origin", "homogeneous_product_feed"):
+            changed, explicit_row = _plan_explicit_origin(ds, process, group, supply, spec, biosphere_codes, biosphere_name)
+            audit.append(dict(row, **explicit_row))
+            if changed is not None:
+                replacements[_key(ds)] = changed
+            continue
         if ds.get(MARKER):
             if ds[MARKER]["signature"] != spec["signature"]:
                 raise ValueError("Already adapted inventory has a different carbon-policy/source signature; rebuild it.")

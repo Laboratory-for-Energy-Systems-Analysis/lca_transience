@@ -8,6 +8,7 @@ balance_relative_tolerance: 0.005
 # limit. This is an acceptance bound, not a claim of physical closure.
 maximum_positive_residual_fraction: 0.05
 nonfossil_flow: Carbon dioxide, non-fossil
+homogeneous_origin_products: ["cracker heavy by-products (por)"]
 source_origins:
   - name: methanol, DAC-based, imported outside EU (por)
     product: methanol
@@ -22,6 +23,42 @@ source_origins:
 # Positive syngas CO2 make-up in the actual recipe is an external carbon input.
 # Internal recycle is already embedded and is not added a second time.
 processes:
+  # Explicit rebuilt-block carbon-origin policy. These origin rules
+  # cover all allocated outputs and utility coproducts, including HFO/syngas.
+  CRK_naphtha_retrofit_m2:
+    name_pattern: 'naphtha cracker retrofit, mode 2, ITOM-based, (energy|economic) allocation \(por\)$'
+    location: NL
+    basis: declared_origin
+    origin: dac
+    evidence: Agreed e-FT naphtha from electrolysis and direct air capture.
+  CRK_naphtha_default:
+    name_pattern: 'naphtha cracker default, ITOM-based, (energy|economic) allocation \(por\)$'
+    location: NL
+    basis: declared_origin
+    origin: fossil
+  CRK_naphtha_retrofit_m1:
+    name_pattern: 'naphtha cracker retrofit, mode 1, ITOM-based, (energy|economic) allocation \(por\)$'
+    location: NL
+    basis: declared_origin
+    origin: fossil
+  CRK_gasoil_retrofit:
+    name_pattern: 'gasoil cracker retrofit, ITOM-based, (energy|economic) allocation \(por\)$'
+    location: NL
+    basis: declared_origin
+    origin: fossil
+  BIO:
+    name_pattern: 'biomass gasification, mode (1|4), (ITOM-based|stage-based), (energy|economic) allocation \(por\)$'
+    location: NL
+    basis: declared_origin
+    origin: biogenic
+    retain_inventory_labels: true
+  CRHFO:
+    requires_market: market for cracker heavy by-products (por)
+    name_pattern: 'cracker HFO gasification, mode [12], stage-based, (energy|economic) allocation \(por\)$'
+    location: NL
+    basis: homogeneous_product_feed
+    feed_product: cracker heavy by-products (por)
+    evidence: Same-product supplier origins from linked ITOM annual HFO-market shares.
   ethylene_oxide:
     name_fragment: ethylene oxide production, ethylene oxidation
     activation: regionalized

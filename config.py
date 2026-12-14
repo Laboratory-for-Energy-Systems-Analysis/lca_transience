@@ -53,6 +53,12 @@ ITOM_INVENTORY_PATH = ROOT / "inventories" / "lci-itom_por.xlsx"
 INVENTORY_SOURCES_LOCAL = ROOT / "inventory_sources.local.json"
 
 EI_VERSION = "3.12"
+# LCIA factors are selected independently of the inventory version.
+LCIA_ECOINVENT_VERSION = "3.12"  # "3.11" remains selectable.
+LCIA_SUPPLEMENTARY_METHODS = {
+    f"RELICS - metals extraction - {metal}": "3.11"
+    for metal in ("Copper", "Lithium", "Nickel", "Cobalt", "Iridium", "Dysprosium", "Palladium", "Titanium")
+}
 DB_NAME_INIT = 'ecoinvent-{}-cutoff'.format(EI_VERSION)
 PROJECT_NAME = "por"
 NAME_REF_DB = "ecoinvent_{}_reference".format(EI_VERSION).replace(".","")
