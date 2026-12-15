@@ -1,5 +1,7 @@
 """Public input-preparation tests using only invented temporary fixtures."""
 import importlib.util
+from copy import deepcopy
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -51,6 +53,113 @@ class PreparedInputTests(unittest.TestCase):
     def prepare(self, kwargs, data):
         with patch.object(inputs, "_convert_inputs", return_value=dict(data=data, audit_data={})):
             return inputs.prepare_inventory_inputs(**kwargs)
+
+    def add_bundled_steam(self, kwargs):
+        folder = kwargs["manifest_path"].parent
+        native = folder / "steam_native_reference.json"
+        native.write_text(json.dumps(dict(valid_run_years=[2050])))
+        sidecar = folder / "steam_market_example.json"
+        sidecar.write_text("{}")
+        manifest = json.loads(kwargs["manifest_path"].read_text())
+        manifest["native_steam_reference"] = native.name
+        manifest["checksums"].update({p.name: sha256(p) for p in [native, sidecar]})
+        kwargs["manifest_path"].write_text(json.dumps(manifest))
+        return native.resolve()
+
+    def test_three_settings_use_bundled_reference_and_new_utc_directory(self):
+        with TemporaryDirectory() as directory:
+            kwargs, data = fixture(Path(directory))
+            native = self.add_bundled_steam(kwargs)
+            required = {key: kwargs[key] for key in ["manifest_path", "variant", "scenario_inputs"]}
+            with patch.object(inputs, "_convert_inputs", return_value=dict(data=data, audit_data={})) as convert:
+                first = inputs.prepare_inventory_inputs(**required)
+                second = inputs.prepare_inventory_inputs(**required)
+            self.assertEqual(convert.call_args.args[3], native)
+            self.assertEqual(first.valid_years, (2050,))
+            self.assertEqual(first.directory.parent, kwargs["manifest_path"].parent.resolve() / "prepared")
+            self.assertRegex(first.directory.name, r"^example_\d{8}T\d{12}Z$")
+            self.assertNotEqual(first.directory, second.directory)
+            first.verify()
+
+    def test_three_and_five_settings_freeze_identical_inputs_except_output_paths(self):
+        with TemporaryDirectory() as directory:
+            kwargs, data = fixture(Path(directory))
+            native = self.add_bundled_steam(kwargs)
+            ccs = native.parent / "ccs_flue_gas_example.json"
+            ccs.write_text("{}")
+            manifest = json.loads(kwargs["manifest_path"].read_text())
+            manifest["checksums"][ccs.name] = sha256(ccs)
+            kwargs["manifest_path"].write_text(json.dumps(manifest))
+            audit = dict(steam_market=dict(plan=dict(buyers=[], own_producers=[])), ccs_flue_gas={})
+            required = {key: kwargs[key] for key in ["manifest_path", "variant", "scenario_inputs"]}
+            with patch.object(inputs, "_convert_inputs", side_effect=lambda *args, **kw:
+                              dict(data=data.copy(), audit_data=deepcopy(audit))):
+                automatic = inputs.prepare_inventory_inputs(**required)
+                explicit = inputs.prepare_inventory_inputs(**required, native_steam_reference=native,
+                                                           output_dir=Path(directory) / "explicit")
+            left = {p.relative_to(automatic.directory) for p in automatic.directory.rglob("*") if p.is_file()}
+            right = {p.relative_to(explicit.directory) for p in explicit.directory.rglob("*") if p.is_file()}
+            self.assertEqual(left, right)
+            for name in left:
+                a, b = automatic.directory / name, explicit.directory / name
+                if name.as_posix() == "inputs/ccs_plan.json":
+                    self.assertEqual(a.read_text().replace(str(automatic.directory), "<prepared>"),
+                                     b.read_text().replace(str(explicit.directory), "<prepared>"))
+                elif name.as_posix() == "prepared_inputs.json":
+                    # Provenance stores the path-dependent capture-plan hash.
+                    x, y = json.loads(a.read_text()), json.loads(b.read_text())
+                    x["artifacts"].pop("inputs/ccs_plan.json")
+                    y["artifacts"].pop("inputs/ccs_plan.json")
+                    self.assertEqual(x, y)
+                else:
+                    self.assertEqual(sha256(a), sha256(b), str(name))
+
+    def test_bundled_reference_requires_listing_hash_and_containment(self):
+        for mode in ["unlisted", "missing hash", "changed", "escape"]:
+            with self.subTest(mode=mode), TemporaryDirectory() as directory:
+                kwargs, data = fixture(Path(directory))
+                native = self.add_bundled_steam(kwargs)
+                manifest = json.loads(kwargs["manifest_path"].read_text())
+                if mode == "unlisted":
+                    manifest.pop("native_steam_reference")
+                elif mode == "missing hash":
+                    manifest["checksums"].pop(native.name)
+                elif mode == "changed":
+                    native.write_text('{"valid_run_years": [2035]}')
+                else:
+                    outside = Path(directory) / "outside.json"
+                    outside.write_text(native.read_text())
+                    manifest["native_steam_reference"] = "../outside.json"
+                    manifest["checksums"]["../outside.json"] = sha256(outside)
+                kwargs["manifest_path"].write_text(json.dumps(manifest))
+                kwargs.pop("output_dir")
+                with self.assertRaises(ValueError):
+                    self.prepare(kwargs, data)
+                self.assertFalse((native.parent / "prepared").exists())
+
+    def test_explicit_reference_overrides_a_broken_bundled_copy(self):
+        with TemporaryDirectory() as directory:
+            kwargs, data = fixture(Path(directory))
+            native = self.add_bundled_steam(kwargs)
+            native.write_text("not valid JSON")
+            override = Path(directory) / "override.json"
+            override.write_text(json.dumps(dict(valid_run_years=[2035])))
+            kwargs["native_steam_reference"] = override
+            result = self.prepare(kwargs, data)
+            self.assertEqual(result.valid_years, (2035,))
+
+    def test_default_output_collision_never_overwrites_existing_inputs(self):
+        with TemporaryDirectory() as directory:
+            kwargs, data = fixture(Path(directory))
+            kwargs.pop("output_dir")
+            with patch.object(inputs, "datetime") as clock:
+                clock.now.return_value = datetime(2040, 1, 2, tzinfo=timezone.utc)
+                result = self.prepare(kwargs, data)
+                hashes = dict(result.fingerprints)
+                with self.assertRaises(FileExistsError):
+                    self.prepare(kwargs, data)
+            self.assertEqual(result.fingerprints, hashes)
+            result.verify()
 
     def test_freeze_is_read_only_relative_and_detects_changed_copy(self):
         with TemporaryDirectory() as directory:

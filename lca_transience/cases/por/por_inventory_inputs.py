@@ -1,14 +1,17 @@
 """Prepare optional manifest-selected port inputs without importing Brightway.
 
-All private paths and the fresh output directory are supplied by the caller.
+The manifest, variant and scenario paths are supplied by the caller.
+The native-steam reference and fresh output directory have manifest-based defaults.
 Source workbooks and public descriptors are read only. Generated inputs, plans
 and provenance belong to a private run directory, never to the release source.
 """
 from dataclasses import dataclass
+from datetime import datetime, timezone
 import argparse
 import importlib.util
 import json
 from pathlib import Path
+import re
 import shutil
 
 from lca_transience.core.inventory_validation import check_inventory
@@ -82,13 +85,13 @@ class PreparedInputs:
 
 
 def prepare_inventory_inputs(*, manifest_path, variant, scenario_inputs,
-                             native_steam_reference, output_dir,
+                             native_steam_reference=None, output_dir=None,
                              descriptor_path=ROOT / "datapackages/datapackage_itom_por.json",
                              carbon_policy_path=ROOT / "configuration_file/por_carbon_emissions.yaml"):
     """Validate and freeze one explicitly selected variant in a NEW directory.
 
-    No layout, username, operating-system directory or latest inventory is
-    inferred. Both scenario sources are required. Coefficients are read from
+    Both scenario sources are required. An omitted output directory is a new
+    timestamped child of the manifest's prepared directory. Coefficients are read from
     the supplied inventory and sidecars; no missing value is invented.
     """
     manifest_path = Path(manifest_path).expanduser().resolve(strict=True)
@@ -114,7 +117,10 @@ def prepare_inventory_inputs(*, manifest_path, variant, scenario_inputs,
     if len(names) != len(set(names)) or set(names) != {"config", "inventories", "scenario_data"}:
         raise ValueError("Expected exactly config, inventories and scenario_data resources.")
     if output_dir is None:
-        raise ValueError("Choose a fresh private output directory explicitly.")
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", variant):
+            raise ValueError("Select a filename-safe variant for the default prepared directory.")
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+        output_dir = folder / "prepared" / f"{variant}_{stamp}"
     output = Path(output_dir).expanduser().resolve()
     if output.exists():
         raise FileExistsError("Choose a fresh output directory; existing inputs are never replaced.")
@@ -129,8 +135,15 @@ def prepare_inventory_inputs(*, manifest_path, variant, scenario_inputs,
     native = None
     if "steam" in sidecars:
         if native_steam_reference is None:
-            raise ValueError("Provide the verified native steam reference explicitly.")
-        native = Path(native_steam_reference).expanduser().resolve(strict=True)
+            filename = manifest.get("native_steam_reference")
+            if not isinstance(filename, str) or not filename:
+                raise ValueError("Steam requires a manifest-listed native_steam_reference; "
+                                 "rebuild the inputs or supply native_steam_reference explicitly.")
+            native = _manifest_file(folder, filename)
+            if sha256(native) != manifest["checksums"].get(filename):
+                raise ValueError(f"Input checksum mismatch: {filename}")
+        else:
+            native = Path(native_steam_reference).expanduser().resolve(strict=True)
     for path in [configuration, workbook, *sidecars.values()]:
         if sha256(path) != manifest["checksums"].get(path.name):
             raise ValueError(f"Input checksum mismatch: {path.name}")
@@ -210,7 +223,7 @@ def main():
     parser.add_argument("--scenario-cl", required=True, type=Path)
     parser.add_argument("--scenario-oce", required=True, type=Path)
     parser.add_argument("--native-steam-reference", type=Path)
-    parser.add_argument("--output-dir", required=True, type=Path)
+    parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     result = prepare_inventory_inputs(manifest_path=args.manifest, variant=args.variant,
                                      scenario_inputs={"CL": args.scenario_cl, "OCE": args.scenario_oce},

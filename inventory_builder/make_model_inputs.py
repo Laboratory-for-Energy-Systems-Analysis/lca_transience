@@ -1,28 +1,53 @@
 """Build a new private model-input folder and its source/checksum manifest.
 
-Usage: python inventory_builder/make_model_inputs.py <inventory version> <private output root> --ref <reference workbook> --yaml <reference YAML>
+Usage: python inventory_builder/make_model_inputs.py <inventory version> <private output root> [--ref <reference workbook>] [--yaml <reference YAML>]
 Default variants: itom-rebuild-energy and itom-rebuild-economic.
 Writes <out root>/<inventory version>/: per variant lci_<variant>_standalone.xlsx, lci_<variant>_merged.xlsx, config_<variant>.yaml,
 yaml_changes_<variant>.txt, export_check_<variant>.csv; plus README.txt and manifest.json (read by the model notebook; never edit by hand).
 Generated files contain private inventory data and must not be committed.
 """
-import sys, json, hashlib, subprocess, re
+import sys, json, hashlib, subprocess, re, shutil, os
 from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from mapping import PRIVATE_ROOT  # private inputs root (POR_PRIVATE_INPUTS or the Workspace layout)
+from mapping import PRIVATE_ROOT
+
+
+def reference_paths(options, repo_root):
+    """Resolve defaults and explicit overrides before changing child-process cwd."""
+    defaults = {"--ref": repo_root / "inventories/lci-itom_por.xlsx",
+                "--yaml": repo_root / "configuration_file/config_itom_por.yaml"}
+    return {name: str(Path(options.get(name, default)).expanduser().resolve(strict=True))
+            for name, default in defaults.items()}
+
+
+def copy_steam_reference(private_root, output):
+    """Start a new version folder with an unchanged verified steam reference."""
+    source = private_root / "inventories/reference_inputs/steam_native_reference.json"
+    if not source.is_file():
+        raise FileNotFoundError("Missing native-steam reference: " + str(source))
+    before = hashlib.sha256(source.read_bytes()).hexdigest()
+    output.mkdir(parents=True, exist_ok=False)
+    target = output / "steam_native_reference.json"
+    shutil.copyfile(source, target)
+    if hashlib.sha256(target.read_bytes()).hexdigest() != before or hashlib.sha256(source.read_bytes()).hexdigest() != before:
+        raise ValueError("Native-steam reference changed during the build; prepare a fresh build.")
+    return target
+
+
 opt = {a: sys.argv[i + 2] for i, a in enumerate(sys.argv[1:]) if a.startswith("--")}
 args = [a for a in sys.argv[1:] if not a.startswith("--") and a not in opt.values()]
-INV, ROOT = args[0], Path(args[1])
+opt.update(reference_paths(opt, HERE.parent))
+INV, ROOT = args[0], Path(args[1]).expanduser().resolve()
 assert re.fullmatch(r"inv\d{4}-\d{2}-\d{2}[a-z]?", INV), "inventory version: invYYYY-MM-DD with at most one lowercase suffix letter"
 OUT = ROOT / INV
 assert not OUT.exists(), f"{OUT} exists: completed versions are never overwritten (use a/b suffix)"
-OUT.mkdir(parents=True)
+native_steam = copy_steam_reference(PRIVATE_ROOT, OUT)
 
-LOOP_DIR = Path(opt["--loop-dir"]) if "--loop-dir" in opt else PRIVATE_ROOT / "inventories/loop_results"  # --loop-dir: test builds only
+LOOP_DIR = Path(opt["--loop-dir"]).expanduser().resolve() if "--loop-dir" in opt else PRIVATE_ROOT / "inventories/loop_results"  # --loop-dir: test builds only
 LOOP = {"itom2026": LOOP_DIR / "loop_results_current.xlsx", "greenfeed": LOOP_DIR / "loop_results_greenfeed.xlsx"}
 # 7 Nov (supervisor 6 Nov; author D1-D13): no credits; steam, HT heat and electricity are co-products; two allocation sets (energy, economic)
 REB = "ITOM rebuild inventories: stage-based MTO, MTA and methanol synthesis; FB gasification, pyrolysis and cracker-HFO gasifier as suppliers of the PoR syngas pool (three component markets)."
@@ -53,7 +78,8 @@ def sha(p):
 for var, (data, alloc, xo, _) in VARIANTS.items():
     cmd = [sys.executable, str(HERE / "export_blocks.py"), str(LOOP[data]), data, str(OUT),
            "--ref", opt["--ref"], "--yaml", opt["--yaml"], "--inv", INV, "--variant", var, "--alloc", alloc] + xo
-    r = subprocess.run(cmd, cwd=HERE, capture_output=True, text=True)
+    r = subprocess.run(cmd, cwd=HERE, capture_output=True, text=True,
+                       env={**os.environ, "POR_PRIVATE_INPUTS": str(PRIVATE_ROOT)})
     print(f"--- {var}: exit {r.returncode}")
     if r.returncode:
         print(r.stdout[-2000:], r.stderr[-3000:])
@@ -70,9 +96,10 @@ manifest = {
                        "yaml": f"config_{var}.yaml"} for var, (data, alloc, xo, desc) in VARIANTS.items()},
     "reference_workbook_sha256": sha(opt["--ref"]),
     "reference_yaml_sha256": sha(opt["--yaml"]),
+    "native_steam_reference": native_steam.name,
     "checksums": {f: sha(OUT / f) for f in files},
     "sources": {
-        "reference_workbook": Path(opt["--ref"]).name, "reference_yaml": Path(opt["--yaml"]).name, "reference_origin": "lca_transience repository (reference inventories)",
+        "reference_workbook": opt["--ref"], "reference_yaml": opt["--yaml"], "reference_origin": "lca_transience repository (reference inventories)",
         "loop_results": {k: {"file": v.name, "sha256": sha(v)} for k, v in LOOP.items()},
         "lca_additions": {"file": "inventories/source/lca_additions.xlsx", "sha256": sha(PRIVATE_ROOT / "inventories/source/lca_additions.xlsx")},
         "scripts": {s: (sha(HERE / s) if (HERE / s).exists() else "private (not in the public repository)") for s in ("build_templates.py", "solve_loop.py", "export_blocks.py", "mapping.py", "alloc_data.py", "make_model_inputs.py")},
