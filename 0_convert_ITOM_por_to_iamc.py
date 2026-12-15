@@ -524,7 +524,8 @@ def complete_absent_pathways(iamc, config_path, *, resolved_variables=()):
 
 
 def main(config_path=None, output_tag=None, complete_absent=True, *,
-         output_dir=None, scenario_inputs=None, write=True, port_market_flows=False):
+         output_dir=None, scenario_inputs=None, write=True, port_market_flows=False,
+         steam_market_config=None, steam_native_reference=None, ccs_flue_gas_config=None):
     """Convert ITOM scenarios, retaining the active mapping and legacy defaults.
 
     Optional source paths and an output directory support isolated runs.
@@ -532,6 +533,8 @@ def main(config_path=None, output_tag=None, complete_absent=True, *,
     ``port_market_flows=True`` adds physical directions, membrane attribution
     and review-only utility balances; it never activates a market.
     """
+    if (steam_market_config is not None or ccs_flue_gas_config is not None) and not port_market_flows:
+        raise ValueError("Steam and capture plans require --port-market-flows.")
     # Resolve paths relative to this script.
     base_dir = Path(__file__).resolve().parent
     data_dir = base_dir / "scenario_data"
@@ -671,12 +674,22 @@ def main(config_path=None, output_tag=None, complete_absent=True, *,
     )
 
     market_tables = None
+    steam_audit = None
     resolved_port_variables = set()
     if port_market_flows:
         from por_market_variables import extend_port_market_variables
         original_variables = set(combined['variables'])
         market_tables = extend_port_market_variables(combined, market_sources)
         combined = market_tables.pop('data')
+        if steam_market_config is not None:
+            from por_steam_market import resolve_plan, quantities
+            if steam_native_reference is None:
+                raise ValueError('M2 needs a verified native steam reference.')
+            plan = resolve_plan(steam_market_config, config_path, steam_native_reference)
+            steam = quantities(combined, market_sources, plan)
+            combined = steam.pop('data')
+            steam_audit = dict(plan=plan, **{k: v.to_dict('records') for k, v in steam.items()})
+            market_tables.update({'steam_inventory_' + k: v for k, v in steam.items()})
         # The dedicated export validates source modes and membrane attribution.
         # Generic completion must not manufacture zeros for its new variables.
         resolved_port_variables = set(combined['variables']) - original_variables
@@ -719,6 +732,15 @@ def main(config_path=None, output_tag=None, complete_absent=True, *,
         audit_data['port_market_flows']['balance_review_required'] = True
         audit_data['port_market_flows']['source_files_by_scenario'] = {s: str(p) for s, p in source_paths.items()}
         audit_data['port_market_flows']['membrane_attribution_assumption'] = 'Proportional mixing by annual cracker_H2 production, separately per scenario/year.'
+    if steam_audit is not None:
+        audit_data['steam_market'] = steam_audit
+    if ccs_flue_gas_config is not None:
+        from por_flue_gas_ccs import resolve_plan as resolve_ccs_plan
+        if steam_audit is None:
+            raise ValueError('Flue-gas CCS requires the inventory-basis port steam plan.')
+        ccs_plan = resolve_ccs_plan(ccs_flue_gas_config,config_path,steam_audit,combined,market_sources)
+        audit_data['ccs_flue_gas'] = ccs_plan
+        audit_data['source_sha256'].update(ccs_plan['source_sha256'])
     if not write:
         result = {"data": combined, "audit_data": audit_data, "source_paths": source_paths}
         if market_tables is not None:
@@ -772,9 +794,14 @@ if __name__ == "__main__":
                         help="Add evidenced absent-scenario pathways as zeros (default: enabled).")
     parser.add_argument('--port-market-flows', action='store_true',
                         help='Add hydrogen/methane/utility quantities and review-only balance tables.')
+    parser.add_argument('--steam-market-config', type=Path, help='Optional checksummed M2 sidecar.')
+    parser.add_argument('--steam-native-reference', type=Path, help='Verified native steam coefficients.')
+    parser.add_argument('--ccs-flue-gas-config', type=Path, help='Optional checksummed capture sidecar.')
     if Path(sys.argv[0]).stem == "ipykernel_launcher":
         # VS Code's interactive window inherits the kernel connection option.
         parser.add_argument("-f", "--f", dest="_kernel_connection", help=argparse.SUPPRESS)
     arguments = parser.parse_args()
     main(config_path=arguments.config, output_tag=arguments.output_tag,
-         complete_absent=arguments.complete_absent, port_market_flows=arguments.port_market_flows)
+         complete_absent=arguments.complete_absent, port_market_flows=arguments.port_market_flows,
+         steam_market_config=arguments.steam_market_config, steam_native_reference=arguments.steam_native_reference,
+         ccs_flue_gas_config=arguments.ccs_flue_gas_config)

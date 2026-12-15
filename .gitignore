@@ -120,3 +120,40 @@ primary_vs_secondary_metals/scenario_data/*
 !primary_vs_secondary_metals/scenario_data/share_generation_manifest.json
 /pathways_temp
 remind-transience_por_guide.zip
+
+# Optional port-input runtime: publish code and synthetic tests, not private runs.
+/local_workflows/
+/private_inputs/
+/prepared_port_inputs/
+!docs/port_inventory_runtime.md
+!tests/test_por_steam_market.py
+!tests/test_por_flue_gas_ccs.py
+!tests/test_rebuilt_carbon_origins.py
+!tests/test_outside_steam_route.py
+!tests/test_por_inventory_inputs.py
+!tests/test_port_scenario_validation.py
+
+# Shared LCIA release selection tests use synthetic catalogues only.
+!tests/test_lcia_configuration.py
+
+# Private builder inputs and generated artifacts, wherever they are placed.
+private_inputs/
+prepared_port_inputs/
+inv[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*/
+*.zip
+*.parquet
+*.npz
+*.npy
+*.pickle
+*.sqlite
+*.lcia.json
+lci_*.xlsx
+lci-itom_stage_based_*.xlsx
+lci-itom_por_plus_stage_based_*.xlsx
+steam_market_*.json
+ccs_flue_gas_*.json
+export_check_*.csv
+ref_extension_*.csv
+yaml_changes*.txt
+config_itom_por_stage_based*.yaml
+!tests/test_inventory_builder.py

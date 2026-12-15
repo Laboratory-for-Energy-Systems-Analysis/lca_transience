@@ -32,7 +32,7 @@ from supplier_resolution import (
 )
 
 ROOT = Path(__file__).resolve().parent
-LINKING_POLICY_VERSION = 6  # v6 preserves verified, inherited standard electricity loss self-inputs.
+LINKING_POLICY_VERSION = 7  # v7 optionally links a checksummed, exact PoR steam buyer list.
 Pair = tuple[str, str]
 _POLICIES: dict[str, "PorLinkingPolicy"] = {}
 
@@ -126,6 +126,8 @@ class PorLinkingPolicy:
     inventory_path: Path | None = None
     source_hashes: dict[str, str] = field(default_factory=dict)
     compatibility_rules: object | None = None
+    steam_plan: dict | None = None
+    steam_plan_path: Path | None = None
 
     def __post_init__(self):
         self.domestic_pairs: set[Pair] = set()
@@ -156,11 +158,19 @@ class PorLinkingPolicy:
         for market in self.markets:
             if float(market.get("replacement ratio", 1)) != 1:
                 raise SupplierLinkingError("Post-update linking supports 1:1 replacements only; encode other quantity changes in the LCI.")
+        if self.steam_plan:
+            for buyer in self.steam_plan['buyers']:
+                self.domestic_pairs.add((buyer['activity'], buyer['reference_product']))
+                if buyer['steam_input']['unit'] == 'kilogram':
+                    self.domestic_pairs.add((buyer['steam_input']['name'], buyer['steam_input']['reference_product']))
+            # Preserve the configured outside route; do not infer its geography.
+            self.import_pairs.add((self.steam_plan['outside_supplier']['name'], 'steam (por)'))
 
     @classmethod
     def from_files(cls, config_path=ROOT / "configuration_file/config_itom_por.yaml",
                    inventory_path=ROOT / "inventories/lci-itom_por.xlsx", *,
-                   compatibility_rules_path=ROOT / "configuration_file/inventory_supplier_compatibility.yaml"):
+                   compatibility_rules_path=ROOT / "configuration_file/inventory_supplier_compatibility.yaml",
+                   steam_plan_path=None):
         config_path, inventory_path = Path(config_path).resolve(), Path(inventory_path).resolve()
         hashes = {str(path): _digest(path) for path in (config_path, inventory_path)}
         config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
@@ -169,8 +179,14 @@ class PorLinkingPolicy:
             from inventory_supplier_compat import load_compatibility_rules
             rules = load_compatibility_rules(compatibility_rules_path)
             hashes.update(rules.checksums)
+        steam_plan = None
+        if steam_plan_path is not None:
+            steam_plan_path = Path(steam_plan_path).resolve(strict=True)
+            steam_plan = json.loads(steam_plan_path.read_text())
+            hashes[str(steam_plan_path)] = _digest(steam_plan_path)
         policy = cls(config, config_path=config_path, inventory_path=inventory_path,
-                     source_hashes=hashes, compatibility_rules=rules)
+                     source_hashes=hashes, compatibility_rules=rules,
+                     steam_plan=steam_plan, steam_plan_path=steam_plan_path)
         policy.profiles = read_inventory_profiles(inventory_path, policy.import_pairs)
         policy.verify_sources()
         return policy
@@ -528,6 +544,16 @@ def link_por_database(database: list[dict], policy: PorLinkingPolicy, *, model="
         result[position] = updated
         selected_results[dataset_key(updated)] = updated
 
+    if policy.steam_plan:
+        # Native newly regionalized recipes can still point at World here until
+        # the standard geographic pass above resolves their EUR heat supplier.
+        from por_steam_market import link_buyers
+        result, steam_audit = link_buyers(result, policy.steam_plan)
+        audit.extend(steam_audit)
+        for dataset in result:
+            if dataset_key(dataset) in selected_results:
+                selected_results[dataset_key(dataset)] = dataset
+
     # Do not allow an import provider to consume one of the PoR markets supplying it.
     # Reuse the already-built global resolver index. Only selected consumers
     # have replacement payloads; retain the former last-match lookup semantics
@@ -620,6 +646,7 @@ def _policy_for_marker(marker):
     policy = PorLinkingPolicy.from_files(
         marker["config_path"], marker["inventory_path"],
         compatibility_rules_path=marker.get("compatibility_rules_path"),
+        steam_plan_path=marker.get("steam_plan_path"),
     )
     if policy.source_hashes != marker.get("source_sha256"):
         raise SupplierLinkingError("Prepared scenario sources differ from the current files; recreate the builder.")
@@ -1340,6 +1367,7 @@ def _apply_por_supplier_linking(builder, *, policy=None, report_dir=ROOT / "expo
                     "config_path": str(policy.config_path) if policy.config_path else None,
                     "inventory_path": str(policy.inventory_path) if policy.inventory_path else None,
                     "compatibility_rules_path": str(policy.compatibility_rules.path) if policy.compatibility_rules is not None else None,
+                    "steam_plan_path": str(policy.steam_plan_path) if policy.steam_plan_path else None,
                     "policy": "Explicit PoR replacement and inventory compatibility rules; protected imports/fixed power; quantities and uncertainty retained"}
         csv_path.with_suffix(".json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
         working["por supplier linking"] = metadata

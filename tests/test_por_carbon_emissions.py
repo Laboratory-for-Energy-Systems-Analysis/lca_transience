@@ -53,12 +53,16 @@ def plan(db, spec, codes=CODES):
 
 
 def oxide_activity(ethylene):
-    """Actual carbon-bearing coefficients from the saved NL ecoinvent recipe."""
-    emissions=[('Carbon dioxide, fossil',.49954596161842346),('Carbon monoxide, fossil',.00011000000085914508),
-               ('Ethylene',.0002300000051036477),('Ethylene oxide',.000019999999494757503),
-               ('Methane, fossil',.0006120000034570694),('NMVOC, non-methane volatile organic compounds',.00023999999393709004),
-               ('DOC, Dissolved Organic Carbon',.00019999999494757503),('TOC, Total Organic Carbon',.000022000000171829015)]
-    exchanges=[feed(ethylene,.7959704995155334)]
+    """Invented emissions with an analytically closed carbon balance."""
+    emissions=[('Carbon monoxide, fossil',.0001), ('Ethylene',.0002),
+               ('Ethylene oxide',.0003), ('Methane, fossil',.0004),
+               ('NMVOC, non-methane volatile organic compounds',.0005),
+               ('DOC, Dissolved Organic Carbon',.0006), ('TOC, Total Organic Carbon',.0007)]
+    known = (.0001*fraction('CO') + .0002*fraction('C2H4') +
+             .0003*fraction('C2H4O') + .0004*fraction('CH4') + .0007)
+    co2 = (fraction('C2H4') - fraction('C2H4O') - known) / fraction('CO2')
+    emissions.insert(0, ('Carbon dioxide, fossil', co2))
+    exchanges=[feed(ethylene,1.)]
     for name,amount in emissions:
         exchanges.append(dict(name=name,amount=amount,type='biosphere',unit='kilogram',
                               categories=('water','surface water') if name.startswith(('DOC,','TOC,')) else ('air','urban air close to ground'),
@@ -97,7 +101,7 @@ class EthyleneOxideTests(unittest.TestCase):
         self.assertAlmostEqual(row['origin_fractions']['dac'],.6)
         self.assertAlmostEqual(row['origin_fractions']['biogenic'],.2)
         self.assertAlmostEqual(row['origin_fractions']['unknown'],.2)
-        self.assertAlmostEqual(row['nonfossil_CO2'],.8*.49954596161842346)
+        self.assertAlmostEqual(row['nonfossil_CO2'],.8*original['exchanges'][1]['amount'])
         result=changes[adapter._key(original)]
         for exchange in original['exchanges']:
             if exchange.get('name')!='Carbon dioxide, fossil':
@@ -113,8 +117,8 @@ class EthyleneOxideTests(unittest.TestCase):
     def test_all_carbon_releases_checked_without_double_counting_doc_toc(self):
         db,spec=oxide_fixture();_,report=plan(db,spec)
         row=next(r for r in report['activities'] if r.get('process')=='ethylene_oxide')
-        self.assertAlmostEqual(row['residual_fraction'],-.0014324993296014707)
-        self.assertAlmostEqual(row['uncertain_emitted_carbon_upper_kgC_per_process_basis'],.00023999999393709004+.000022000000171829015)
+        self.assertAlmostEqual(row['residual_fraction'],0.)
+        self.assertAlmostEqual(row['uncertain_emitted_carbon_upper_kgC_per_process_basis'],.0005+.0006)
         self.assertGreater(row['residual_min_kgC_per_process_basis']/row['incoming_kgC_per_process_basis'],-.005)
         self.assertEqual(row['balance_status'],'balanced_within_tolerance')
 
@@ -157,9 +161,9 @@ def syngas_fixture(*, unresolved_balance=False, dac=.6):
     co2=activity('CO2 source, known biogenic fraction','syngas, CO2 component (por)')
     for ds,origin in [(co,'dac'),(co2,'biogenic')]:
         spec['policy']['source_origins'].append(dict(name=ds['name'],product=ds['reference product'],origin=origin))
-    qco,qco2=.979299637743661,.263811330984007
+    qco,qco2=1.,.5
     incoming=qco*fraction('CO')+qco2*fraction('CO2')
-    emitted=.283009708737864 if unresolved_balance else (incoming-fraction('CH4O'))/fraction('CO2')
+    emitted=((.9*incoming if unresolved_balance else incoming)-fraction('CH4O'))/fraction('CO2')
     emission=deepcopy(db[-1]['exchanges'][-1]);emission['amount']=emitted
     methanol=activity('methanol production, from syngas, stage-based (por)','methanol',
                        [feed(co,qco),feed(co2,qco2),emission])
@@ -177,7 +181,7 @@ class SyngasMethanolTests(unittest.TestCase):
         changes,report=plan(db,spec)
         rows={r['process']:r for r in report['activities']}
         upstream=rows['methanol_syngas'];downstream=rows['MTO_test']
-        expected_dac=.979299637743661*fraction('CO')/upstream['incoming_kgC_per_process_basis']
+        expected_dac=1.*fraction('CO')/upstream['incoming_kgC_per_process_basis']
         self.assertAlmostEqual(upstream['origin_fractions']['dac'],expected_dac)
         self.assertAlmostEqual(upstream['origin_fractions']['biogenic'],1-expected_dac)
         self.assertAlmostEqual(downstream['origin_fractions']['dac'],.6+.4*expected_dac)
@@ -187,13 +191,13 @@ class SyngasMethanolTests(unittest.TestCase):
         self.assertEqual(len(changes),2)
         self.assertEqual(db,original)
 
-    def test_current_8_percent_gap_is_not_hidden_or_propagated_as_nonfossil(self):
+    def test_synthetic_large_gap_is_not_hidden_or_propagated_as_nonfossil(self):
         db,spec=syngas_fixture(unresolved_balance=True)
         changes,report=plan(db,spec)
         rows={r['process']:r for r in report['activities']}
         upstream=rows['methanol_syngas'];downstream=rows['MTO_test']
         self.assertEqual(upstream['status'],'balance_review_required')
-        self.assertAlmostEqual(upstream['residual_fraction'],.08099289215728518)
+        self.assertAlmostEqual(upstream['residual_fraction'],.1)
         self.assertEqual(upstream['nonfossil_CO2'],0)
         self.assertEqual(upstream['emission_origin_fractions']['unknown'],1)
         self.assertNotIn(adapter._key(db[-1]),changes)
@@ -228,7 +232,7 @@ class SplitTests(unittest.TestCase):
         db,spec=fixture()
         retired=activity('methanol retired source','methanol')
         market=db[-2]
-        market['exchanges'].append(feed(retired,1.1866339433827806e-18))
+        market['exchanges'].append(feed(retired,1e-18))
         db.append(retired)
         original=deepcopy(market)
         spec['expected_carbon_markets']={'market for methanol (por)':dict(product='methanol',
@@ -236,10 +240,10 @@ class SplitTests(unittest.TestCase):
         changes,_=plan(db,spec)
         self.assertEqual(len(changes),1)
         self.assertEqual(market,original)
-        self.assertEqual(market['exchanges'][-1]['amount'],1.1866339433827806e-18)
+        self.assertEqual(market['exchanges'][-1]['amount'],1e-18)
 
     def test_declared_zero_provider_accepts_xarray_interpolation_residue(self):
-        actual={'operating':1.,'retired':1.1866339433827806e-18}
+        actual={'operating':1.,'retired':1e-18}
         expected=dict(providers={'operating':1.},declared_providers=['operating','retired'])
         original=deepcopy(actual)
         adapter.validate_carbon_market_shares(actual,expected,'syngas CO')
@@ -366,6 +370,29 @@ class SplitTests(unittest.TestCase):
             plan(db,spec)
 
 
+def scenario_sources(folder):
+    """Only metadata and invented annual volumes; no source inventory is opened."""
+    db,spec=fixture()
+    providers=[db[0],db[2],db[-1]]
+    aliases=['dac','unknown','product']
+    config={'production pathways':{alias:{'ecoinvent alias':{'name':d['name'],
+        'reference product':d['reference product']},'production volume':{'variable':alias}}
+        for alias,d in zip(aliases,providers)}, 'markets':[{'name':'market for methanol (por)',
+        'reference product':'methanol','includes':['dac','unknown']}]}
+    config_path=folder/'config.yaml';config_path.write_text(yaml.safe_dump(config))
+    records=[]
+    for case in ('CL','OCE'):
+        values=[(1.,4.),(4.,1.),(1.,1.)] if case=='CL' else [(4.,1.),(1.,4.),(1.,1.)]
+        for alias,(a,b) in zip(aliases,values):
+            records.append(dict(scenario=case,region='NL',variables=alias,**{'2025':a,'2050':b}))
+    data=folder/'annual.csv';pd.DataFrame(records).to_csv(data,index=False)
+    inventory=folder/'inventory.fixture';inventory.write_bytes(b'no licensed inventory data')
+    policy=folder/'policy.yaml';policy.write_text(yaml.safe_dump(spec['policy']))
+    package=SimpleNamespace(base_path=str(folder),descriptor={'name':'itom_por','resources':[
+        dict(name=name,path=p.name) for name,p in [('config',config_path),('scenario_data',data),('inventories',inventory)]]})
+    return package,policy
+
+
 class IntegrationTests(unittest.TestCase):
     def test_native_store_certifies_ethylene_oxide_and_keeps_source_immutable(self):
         from premise.inventory_store import create_inventory_store
@@ -406,105 +433,21 @@ class IntegrationTests(unittest.TestCase):
             again=adapter.apply_por_carbon_emissions(builder,report_dir=directory,biosphere_codes=CODES,verbose=False)[0]
             self.assertEqual(again['changed_activities'],0)
 
-    def test_current_workbook_recipes_for_both_cases_all_export_years(self):
-        """Dry run actual recipes; synthesize only premise's market construction."""
-        import openpyxl
-        from datapackage import Package
-        package=Package(str(ROOT/'datapackages/datapackage_itom_por.json'),base_path=str(ROOT))
-        config=yaml.safe_load((ROOT/'configuration_file/config_itom_por-rebuild.yaml').read_text(encoding='utf-8'))
-        table=pd.read_csv(ROOT/'scenario_data/scenario_data_itom_por.csv')
-        book=openpyxl.load_workbook(ROOT/'inventories/lci-itom_por.xlsx',read_only=True,data_only=True)
-        originals=[]
-        try:
-            for sheet in book:
-                ds=None;headers=None
-                for row in sheet.values:
-                    if row[0]=='Activity':
-                        ds={'name':row[1],'exchanges':[]}; originals.append(ds);headers=None
-                    elif ds and row[0] in ('reference product','unit','location','comment'):
-                        ds[row[0]]=row[1]
-                    elif ds and row[0]=='name' and row[1]=='amount':
-                        headers=list(row)
-                    elif ds and headers and row[0] is not None:
-                        e={k:v for k,v in zip(headers,row) if k is not None and v is not None}
-                        if e.get('type') in ('technosphere','biosphere','production'):
-                            ds['exchanges'].append(e)
-        finally:
-            book.close()
-        for case in ('CL','OCE'):
-            for year in (2025,2030,2035,2040,2045,2050):
-                with self.subTest(case=case,year=year):
-                    spec=adapter.load_carbon_spec(dict(year=year,**{'external scenarios':[dict(scenario=case,data=package)]}))
-                    db=deepcopy(originals)
-                    # premise regionalizes the import interface; the protected
-                    # upstream EU methanol supplier remains outside the PoR pool.
-                    for d in db:
-                        if d['name']=='methanol, imported from EU (por)':
-                            d['location']='NL'
-                    external=activity('market for methanol','methanol')
-                    external['location']='RER w/o RU'
-                    db.append(external)
-                    db.append(oxide_activity(activity('market for ethylene (por)','ethylene')))
-                    frame=table.loc[table.scenario.eq(case)&table.region.eq('NL')].set_index('variables')
-                    for m in config['markets']:
-                        if m['name'] not in ('market for methanol (por)','market for ethylene (por)') and not m['name'].startswith('market for syngas,'):
-                            continue
-                        supplies=[]
-                        for alias in m['includes']:
-                            p=config['production pathways'][alias]
-                            q=float(frame.loc[p['production volume']['variable'],str(year)])
-                            if q>0:
-                                a=p['ecoinvent alias']
-                                supplies.append(dict(name=a['name'],product=a['reference product'],location='NL',
-                                    unit='kilogram',type='technosphere',amount=q))
-                                if not any(d['name']==a['name'] and d.get('location')=='NL' and d.get('reference product')==a['reference product'] for d in db):
-                                    db.append(activity(a['name'],a['reference product']))
-                        total=sum(e['amount'] for e in supplies)
-                        for e in supplies:e['amount']/=total
-                        db.append(activity(m['name'],m['reference product'],supplies))
-                    products={d['name']:d.get('reference product') for d in db}
-                    for d in db:
-                        for e in d['exchanges']:
-                            if e['type']=='biosphere':
-                                e['input']=('biosphere','original-code')
-                            else:
-                                e['product']=e.pop('reference product',None) or products.get(e['name'])
-                                if e['name']=='market for methanol' and d['name']!='methanol, imported from EU (por)':
-                                    e.update(name='market for methanol (por)',product='methanol',location='NL')
-                                if e['name'] in ('syngas, CO component, supply placeholder (por)',
-                                                 'syngas, CO2 component, supply placeholder (por)'):
-                                    component='CO2' if 'CO2' in e['name'] else 'CO'
-                                    e.update(name=f'market for syngas, {component} component (por)',
-                                             product=f'syngas, {component} component (por)',location='NL')
-                    changes,report=plan(db,spec)
-                    if year==2050:
-                        self.assertGreater(len(changes),0)
-                    for row in report['activities']:
-                        if row.get('process')=='methanol_syngas':
-                            self.assertEqual(row['status'],'balance_review_required')
-                            self.assertAlmostEqual(row['residual_fraction'],.08099289215728518)
-                        if row['status']=='split':
-                            self.assertGreater(row['origin_fractions']['dac'],0)
-                            self.assertAlmostEqual(row['total_CO2'],row['fossil_label_CO2']+row['nonfossil_CO2'])
-                            if row['process']=='ethylene_oxide':
-                                self.assertGreaterEqual(row['residual_fraction'],-.005)
-                            else:
-                                self.assertGreaterEqual(row['residual_kgC_per_kg_methanol'],0)
-                    if year==2050:
-                        # Diagnostic only: review even the inactive modes without
-                        # changing their real scenario mapping or production.
-                        diagnostic=deepcopy(spec)
-                        reviewed={d['name'] for d in db if any(p['name_fragment'] in d['name']
-                                  for p in spec['policy']['processes'].values())}
-                        diagnostic['active'].update(reviewed)
-                        diagnostic['declared'].update(reviewed)
-                        _,all_modes=plan(db,diagnostic)
-                        residuals={r['process']:r['residual_fraction'] for r in all_modes['activities']
-                                   if r.get('process') in ('MTO_1','MTO_2','MTA_1','MTA_2')}
-                        self.assertEqual(set(residuals),{'MTO_1','MTO_2','MTA_1','MTA_2'})
-                        for group,residual in [('MTO_1',.016098096997303355),('MTO_2',.011112839986722292),
-                                               ('MTA_1',.030292938000093774),('MTA_2',.02073289782828384)]:
-                            self.assertAlmostEqual(residuals[group],residual,places=8)
+    def test_synthetic_recipes_for_both_cases_all_export_years(self):
+        with tempfile.TemporaryDirectory() as directory:
+            package, policy = scenario_sources(Path(directory))
+            for case in ('CL','OCE'):
+                for year in (2025,2030,2035,2040,2045,2050):
+                    with self.subTest(case=case,year=year):
+                        spec=adapter.load_carbon_spec(dict(year=year, **{'external scenarios':[
+                            dict(scenario=case,data=package)]}), policy_path=policy)
+                        share=spec['expected_methanol']['methanol, DAC-based, imported outside EU (por)']
+                        db,_=fixture(dac=share); original=deepcopy(db)
+                        changes,report=plan(db,spec)
+                        self.assertEqual(len(changes),1)
+                        row=report['activities'][0]
+                        self.assertAlmostEqual(row['nonfossil_CO2'],share*row['total_CO2'])
+                        self.assertEqual(db,original)
 
     def test_real_native_store_fork_certification_and_repeat_run(self):
         from premise.inventory_store import create_inventory_store
@@ -636,15 +579,17 @@ class IntegrationTests(unittest.TestCase):
                 self.assertFalse(adapter.attach_carbon_package_provenance(package))
                 self.assertEqual(package._build_datapackage(),'archive')
 
-    def test_real_case_year_bindings_and_intermediate_year(self):
-        from datapackage import Package
-        p=Package(str(ROOT/'datapackages/datapackage_itom_por.json'),base_path=str(ROOT))
-        specs=[adapter.load_carbon_spec(dict(year=y,**{"external scenarios":[dict(scenario=case,data=p)]}))
-               for case,y in [("CL",2050),("OCE",2050),("CL",2047)]]
-        dac="methanol, DAC-based, imported outside EU (por)"
-        self.assertAlmostEqual(specs[0]["expected_methanol"][dac],.71868297494)
-        self.assertAlmostEqual(specs[1]["expected_methanol"][dac],.92821,places=4)
-        self.assertEqual(len({s["signature"] for s in specs}),3)
+    def test_synthetic_case_year_bindings_and_intermediate_year(self):
+        with tempfile.TemporaryDirectory() as directory:
+            package,policy=scenario_sources(Path(directory))
+            specs=[adapter.load_carbon_spec(dict(year=year, **{'external scenarios':[
+                dict(scenario=case,data=package)]}), policy_path=policy)
+                for case,year in [('CL',2050),('OCE',2050),('CL',2040)]]
+            dac='methanol, DAC-based, imported outside EU (por)'
+            self.assertAlmostEqual(specs[0]['expected_methanol'][dac],.8)
+            self.assertAlmostEqual(specs[1]['expected_methanol'][dac],.2)
+            self.assertAlmostEqual(specs[2]['expected_methanol'][dac],.56)
+            self.assertEqual(len({r['signature'] for r in specs}),3)
 
     def test_notebook_order_keeps_carbon_step_before_pathways_preflight(self):
         nb=json.loads((ROOT/'1_export_packages.ipynb').read_text(encoding='utf-8'))

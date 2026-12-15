@@ -83,7 +83,7 @@ class MetalsNotebookTest(unittest.TestCase):
 
     def test_controls_load_native_baseline_and_allow_configured_cases(self):
         controls = notebook_controls()
-        namespace = {}
+        namespace = {"ASSESSMENT_SCOPE": "por_polymers"}
         with patch("primary_vs_secondary_metals.share_files.prepare_policy_share_data",
                    return_value={"status": "fixture_read_only", "product_count": 104}) as prepare, contextlib.redirect_stdout(io.StringIO()):
             exec(compile(controls, "metals_notebook_controls", "exec"), namespace)
@@ -102,7 +102,9 @@ class MetalsNotebookTest(unittest.TestCase):
 
     def test_no_exogenous_steel_control_or_rules(self):
         import yaml
-        self.assertNotIn("STEEL_SCENARIO", "\n".join(notebook_cells()))
+        assigned = {target.id for source in notebook_cells() for node in ast.walk(ast.parse(source))
+                    if isinstance(node, ast.Assign) for target in node.targets if isinstance(target, ast.Name)}
+        self.assertNotIn("STEEL_SCENARIO", assigned)
         config = yaml.safe_load((ROOT / "configuration_file/metals_scenario_policy.yaml").read_text(encoding="utf-8"))
         self.assertNotIn("steel_cases", config)
         self.assertNotIn("steel", config["share_data"])
@@ -128,7 +130,7 @@ class MetalsNotebookTest(unittest.TestCase):
                 }
             policy_path = directory / "policy.yaml"
             policy_path.write_text(yaml.safe_dump(config), encoding="utf-8")
-            namespace = {}
+            namespace = {"ASSESSMENT_SCOPE": "por_polymers"}
             # Import/validate the notebook's controls without any production-file writes.
             with patch("primary_vs_secondary_metals.share_files.prepare_policy_share_data",
                        return_value={"status": "fixture_read_only", "product_count": 104}), contextlib.redirect_stdout(io.StringIO()):
@@ -199,7 +201,7 @@ class MetalsNotebookTest(unittest.TestCase):
                 events.append(("package", options["name"]))
 
         namespace = dict(create_dbs=True, create_db_package=True, scenarios=definitions,
-                         LIFETIME_CHANGE_2050=lifetime_change, ASSESSMENT_SCOPE="por_polymers",
+                         LIFETIME_CHANGE_2050=lifetime_change, MATERIAL_EFFICIENCY_2050=None, ASSESSMENT_SCOPE="por_polymers",
                          BRIGHTWAY_YEARS=[2050], BRIGHTWAY_SCENARIO_INDICES=[0], PACKAGE_YEARS=[2025, 2050],
                          scenario_names=["target_OCE", "target_CL"],
                          pr=SimpleNamespace(NewDatabase=Builder, PathwaysDataPackage=Package),
