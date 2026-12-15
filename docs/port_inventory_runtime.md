@@ -13,43 +13,55 @@ versioned inputs consumed by this option.
 
 ## Inputs and preparation
 
-Supply the manifest path, an exact variant name, the CL/OCE source workbooks,
-and a fresh private output directory. No Workspace layout, username, operating
-system cache directory or latest inventory is inferred. Steam variants also
-require the explicitly selected native-steam reference and its verified years.
-Do not include these private files in a source-code contribution.
+1. Set a literal `POR_PRIVATE_INPUTS = "/path/to/private_inputs"` in the
+   repository-root `private_keys.py` (or set the environment variable, which
+   takes precedence). The builder reads the path assignment without executing
+   the file or inspecting credential values.
+2. From the repository root, run
+   `python inventory_builder/make_model_inputs.py <version> <private output root>`.
+   Use a version of the form `invYYYY-MM-DD`, optionally followed by one
+   lowercase letter. The builder combines the reference workbook
+   `inventories/lci-itom_por.xlsx` with our rebuilt activities into one merged
+   workbook; `--ref` and `--yaml` remain explicit overrides.
+3. In notebook 1 set `POR_INPUT_MANIFEST`, `POR_INPUT_VARIANT` and
+   `POR_SCENARIO_INPUTS` (a mapping with both `CL` and `OCE` workbook paths).
+   `POR_NATIVE_STEAM_REFERENCE` and `POR_PREPARED_INPUTS_DIR` are optional:
+   leave them as `None` to use the build's reference and a fresh directory.
+
+The native-steam reference records verified steam use by native background
+activities and the years covered by that check. The builder copies it unchanged
+from `inventories/reference_inputs/steam_native_reference.json` under the
+private-input root into the build, and records its SHA-256 in the manifest.
+
+With no explicit steam-reference override, preparation requires that
+manifest-listed copy and verifies its hash. Older builds without it require
+an explicit `POR_NATIVE_STEAM_REFERENCE`; no substitute is inferred. With no
+explicit output override, preparation creates
+`<manifest folder>/prepared/<variant>_<UTC timestamp>`; it never reuses an
+existing folder. Select years within the reference's `valid_run_years`.
 
 The manifest selects the merged workbook and YAML and records their SHA-256
-hashes. Sidecars named `steam_market_<variant>.json` and
-`ccs_flue_gas_<variant>.json` must also be checksummed. The prep function uses
-the supplied files as found. It never edits a source workbook, fills a missing
-quantity, changes the declared outside-steam route or replaces an existing run.
+hashes. Steam and capture sidecars must also be checksummed. Preparation reads
+sources unchanged; it never fills missing quantities, changes the outside-steam
+route or overwrites a prior run. `PreparedInputs.verify()` detects changed
+frozen files, and `require_years()` checks coverage. The FORECAST descriptor and
+module order stay as selected in the notebook. `POR_ENABLE_CAPTURE=False`
+remains the capture-off control. Preparation does not build databases.
 
-In the export notebook set `POR_INPUT_MANIFEST`, `POR_INPUT_VARIANT`,
-`POR_SCENARIO_INPUTS` (`CL` and `OCE` paths), `POR_NATIVE_STEAM_REFERENCE` and
-`POR_PREPARED_INPUTS_DIR`. All default to `None`. Select export years within
-the reference's `valid_run_years`. Prepared inputs replace only the selected
-port descriptor and workbook; the FORECAST descriptor and module order stay
-as defined by the notebook. `POR_ENABLE_CAPTURE=False` is the explicit
-capture-off control. No new build or database export runs during preparation.
-
-The same preparation is available without importing Brightway:
+The same three-setting preparation is available without importing Brightway:
 
 ```sh
 python -m lca_transience.cases.por.por_inventory_inputs \
-  --manifest private_inputs/manifest.json \
-  --variant example \
-  --scenario-cl private_inputs/CL.xlsx \
-  --scenario-oce private_inputs/OCE.xlsx \
-  --native-steam-reference private_inputs/native_steam_reference.json \
-  --output-dir prepared_port_inputs/example
+  --manifest /path/to/private_outputs/inv2030-01-01/manifest.json \
+  --variant itom-rebuild-economic \
+  --scenario-cl /path/to/CL.xlsx \
+  --scenario-oce /path/to/OCE.xlsx
 ```
 
-The paths and variant in this example are placeholders. Existing output
-directories are rejected. `PreparedInputs.verify()` detects modified frozen
-files; `require_years()` rejects years without verified input coverage.
-Generated descriptors use resource paths relative to the new directory.
-Source locations are retained only in private generated provenance.
+Paths and the version/date above are examples. Optional CLI overrides are
+`--native-steam-reference` and `--output-dir`. Keep all private inputs and
+outputs outside the public source contribution. Generated descriptors use
+relative resource paths; source paths stay in private provenance.
 
 ## Transformation order
 
