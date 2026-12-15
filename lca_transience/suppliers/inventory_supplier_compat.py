@@ -19,11 +19,11 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-from supplier_resolution import (
+from lca_transience.suppliers.supplier_resolution import (
     SupplierLinkingError, dataset_key, exchange_key, substitute_supplier,
 )
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_RULES_PATH = ROOT / "configuration_file/inventory_supplier_compatibility.yaml"
 METADATA_KEY = "inventory supplier compatibility"
 SCHEMA_VERSION = 1

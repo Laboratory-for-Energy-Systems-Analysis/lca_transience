@@ -32,8 +32,8 @@ from typing import Any, Iterable
 
 
 # Policy loading, share-data validation, and pure inventory planning.
-ROOT = Path(__file__).resolve().parent
-DEFAULT_POLICY_PATH = Path(__file__).resolve().parent / "configuration_file" / "metals_scenario_policy.yaml"
+ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_POLICY_PATH = Path(__file__).resolve().parents[2] / "configuration_file" / "metals_scenario_policy.yaml"
 IDENTITY_FIELDS = ("name", "reference product", "unit", "location")
 SECONDARY_TERMS = ("treatment of", "used", "recover", "discard", "recycl", "scrap", "waste", "sludge", "secondary")
 
@@ -1192,7 +1192,7 @@ def _has_native_inventory(scenario):
 
 
 def _open_store(scenario, api):
-    from premise_compat import open_inventory_store
+    from lca_transience.integration.premise_compat import open_inventory_store
 
     try:
         return open_inventory_store(scenario, api)
@@ -1229,7 +1229,7 @@ class _LazyActivity(Mapping):
 
 
 def _selected_store_inventory(store, *, policy=None, markets_only=False, diagnostics=None):
-    from premise_compat import iter_activity_metadata
+    from lca_transience.integration.premise_compat import iter_activity_metadata
 
     database, activity_ids = [], []
     scanned = 0
@@ -1308,7 +1308,7 @@ def _certify(builder, scenario, store, database, activity_ids, changes, summary)
     source_store = _open_store(scenario, _inventory_store_api())
     # Reuse the supplier adapter's native baseline/certification machinery; it
     # handles inherited duplicate exchanges explicitly, not blanket suppression.
-    from por_supplier_linking import _graph_baseline, _certify_linked_store, _consumer_edges
+    from lca_transience.cases.por.por_supplier_linking import _graph_baseline, _certify_linked_store, _consumer_edges
     graph_context = _graph_baseline(source_store, validation)
     if graph_context is None:
         fingerprints, cycles = validation.inventory_baseline_snapshot(source_store)
@@ -1559,7 +1559,7 @@ def apply_metal_steel_policy(builder, *, policy, report_dir=ROOT / "export/metal
             if _has_native_inventory(scenario):
                 prepared = (prepared_baselines or {}).get(id(scenario)) if policy.baseline else None
                 if prepared is not None:
-                    from premise_compat import checkpoint_token
+                    from lca_transience.integration.premise_compat import checkpoint_token
                     try:
                         current_token = checkpoint_token(scenario)
                     except (OSError, ValueError, TypeError):
@@ -1658,7 +1658,7 @@ def attach_metal_steel_policy(builder, *, policy, report_dir=ROOT / "export/meta
         prepared = {}
         try:
             if policy.baseline:
-                from premise_compat import capture_updated_stores, checkpoint_token
+                from lca_transience.integration.premise_compat import capture_updated_stores, checkpoint_token
 
                 def prepare_baseline(definition, _published_store):
                     # The shared capture scope binds only the vendor's freshly

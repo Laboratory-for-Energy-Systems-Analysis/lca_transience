@@ -17,10 +17,10 @@ from uuid import uuid4
 
 import yaml
 
-from metals_scenario_policy import _scale_exchange
-from inventory_adapter_support import stage_legacy_inventory, stage_native_inventory
+from lca_transience.circularity.metals_scenario_policy import _scale_exchange
+from lca_transience.circularity.inventory_adapter_support import stage_legacy_inventory, stage_native_inventory
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = ROOT / "configuration_file/material_efficiency.yaml"
 MARKER = "material efficiency"
 
@@ -164,7 +164,7 @@ def capture_local_reference(builder, policy, *, reference_database=None):
     if reference_database is None:
         source = getattr(builder, "_source_inventory_store", None)
         if source is not None:
-            from premise_compat import iter_activity_metadata
+            from lca_transience.integration.premise_compat import iter_activity_metadata
             reference_database = (source.activity(aid).to_dict() for aid, meta in iter_activity_metadata(source)
                                   if _rule(meta, policy) is not None)
         else:
@@ -277,7 +277,7 @@ def apply_material_efficiency(builder, *, policy, report_dir=ROOT / "export/mate
                               stage="export", load_database_func=None, dump_database_func=None, verbose=True,
                               reference_database=None):
     """Publish edits only after every scenario and physical ledger has passed."""
-    import por_supplier_linking as linking
+    from lca_transience.cases.por import por_supplier_linking as linking
     policy.verify_sources()
     if not isinstance(getattr(builder, "scenarios", None), list) or not builder.scenarios:
         raise ValueError("Expected an updated premise builder with scenarios.")
@@ -385,9 +385,9 @@ def verify_material_efficiency_reports(builder, policy, *, verify_inventory=Fals
             raise ValueError("Material-efficiency preflight did not run; call update before export.")
         if not verify_inventory:
             continue
-        import por_supplier_linking as linking
+        from lca_transience.cases.por import por_supplier_linking as linking
         if linking._has_inventory_store(scene):
-            from premise_compat import iter_activity_metadata, open_inventory_store
+            from lca_transience.integration.premise_compat import iter_activity_metadata, open_inventory_store
             store = open_inventory_store(scene, linking._inventory_store_api())
             candidates = [store.activity(aid).to_dict() for aid, meta in iter_activity_metadata(store)
                           if _rule(meta, policy) is not None]

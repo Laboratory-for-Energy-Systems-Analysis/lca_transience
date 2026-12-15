@@ -14,9 +14,9 @@ from uuid import uuid4
 
 import yaml
 
-from metals_scenario_policy import _scale_exchange
+from lca_transience.circularity.metals_scenario_policy import _scale_exchange
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = ROOT / "configuration_file" / "lifetime_extension.yaml"
 MARKER = "lifetime extension"
 VERSION = 1
@@ -268,9 +268,9 @@ def _market_checker(identities, getter, policy):
 
 
 def _stage_native(builder, scenario, policy, directory):
-    from inventory_adapter_support import stage_native_inventory
-    from premise_compat import iter_activity_metadata, open_inventory_store
-    import por_supplier_linking as linking
+    from lca_transience.circularity.inventory_adapter_support import stage_native_inventory
+    from lca_transience.integration.premise_compat import iter_activity_metadata, open_inventory_store
+    from lca_transience.cases.por import por_supplier_linking as linking
 
     source = open_inventory_store(scenario, linking._inventory_store_api())
     if source is None or not all(callable(getattr(source, x, None)) for x in
@@ -289,7 +289,7 @@ def _stage_native(builder, scenario, policy, directory):
 
 
 def _stage_legacy(scenario, policy, loader, dumper):
-    from inventory_adapter_support import stage_legacy_inventory
+    from lca_transience.circularity.inventory_adapter_support import stage_legacy_inventory
 
     def planner_factory(database):
         checker = _market_checker(database, lambda identity: identity, policy)
@@ -300,7 +300,7 @@ def _stage_legacy(scenario, policy, loader, dumper):
 def apply_lifetime_extension(builder, *, policy, report_dir=ROOT / "export" / "lifetime_extension",
                              stage="export", load_database_func=None, dump_database_func=None, verbose=True):
     """Stage all scenario changes and publish only after all plans and reports succeed."""
-    import por_supplier_linking as linking
+    from lca_transience.cases.por import por_supplier_linking as linking
 
     policy.verify_sources()
     if not isinstance(getattr(builder, "scenarios", None), list) or not builder.scenarios:

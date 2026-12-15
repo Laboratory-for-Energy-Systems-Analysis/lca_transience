@@ -6,7 +6,7 @@ import hashlib
 from pathlib import Path
 
 import pandas as pd
-from por_scenario_inputs import (
+from lca_transience.cases.por.por_scenario_inputs import (
     annual_raw_px_use, reconcile_px_terminal_purity, verify_px_extraction_yield,
     validate_px_source_flows,
 )
@@ -677,12 +677,12 @@ def main(config_path=None, output_tag=None, complete_absent=True, *,
     steam_audit = None
     resolved_port_variables = set()
     if port_market_flows:
-        from por_market_variables import extend_port_market_variables
+        from lca_transience.cases.por.por_market_variables import extend_port_market_variables
         original_variables = set(combined['variables'])
         market_tables = extend_port_market_variables(combined, market_sources)
         combined = market_tables.pop('data')
         if steam_market_config is not None:
-            from por_steam_market import resolve_plan, quantities
+            from lca_transience.cases.por.por_steam_market import resolve_plan, quantities
             if steam_native_reference is None:
                 raise ValueError('M2 needs a verified native steam reference.')
             plan = resolve_plan(steam_market_config, config_path, steam_native_reference)
@@ -735,7 +735,7 @@ def main(config_path=None, output_tag=None, complete_absent=True, *,
     if steam_audit is not None:
         audit_data['steam_market'] = steam_audit
     if ccs_flue_gas_config is not None:
-        from por_flue_gas_ccs import resolve_plan as resolve_ccs_plan
+        from lca_transience.cases.por.por_flue_gas_ccs import resolve_plan as resolve_ccs_plan
         if steam_audit is None:
             raise ValueError('Flue-gas CCS requires the inventory-basis port steam plan.')
         ccs_plan = resolve_ccs_plan(ccs_flue_gas_config,config_path,steam_audit,combined,market_sources)

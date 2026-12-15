@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-import por_scenario_inputs as inputs
+from lca_transience.cases.steel import markets
 from config import ASSESSMENT_SCOPES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,7 +83,7 @@ class ForecastSteelTests(unittest.TestCase):
                 steel.convert_frame(frame)
 
     def test_generic_country_contract_interpolates_volumes(self):
-        recipe = inputs.load_itom_steel_country_mix(self.scenario(year=2032))
+        recipe = markets.load_itom_steel_country_mix(self.scenario(year=2032))
         self.assertEqual(recipe["model"], "forecast")
         a = self.shares.loc[self.shares.scenario.eq("forecast_steel_2")].pivot(index="source_country", columns="year", values="country_production_Mt_per_year")
         amounts = a[2030] + .4 * (a[2035] - a[2030])
@@ -91,7 +91,7 @@ class ForecastSteelTests(unittest.TestCase):
             self.assertAlmostEqual(recipe["weights"][country], amount / amounts.sum())
 
     def test_rer_buys_national_markets_and_keeps_national_recipes(self):
-        recipe = inputs.load_itom_steel_country_mix(self.scenario())
+        recipe = markets.load_itom_steel_country_mix(self.scenario())
         database = []
         for market in recipe["markets"]:
             for country in ["RER", *recipe["weights"]]:
@@ -101,7 +101,7 @@ class ForecastSteelTests(unittest.TestCase):
                         unit="kilogram", type="production", amount=1., location=country, **{"production volume": volume}),
                         dict(name="native steel route", product=market["reference product"],
                              unit="kilogram", type="technosphere", amount=1., location=country)]})
-        linked, receipt, changed = inputs.plan_itom_steel_country_markets(database, recipe)
+        linked, receipt, changed = markets.plan_itom_steel_country_markets(database, recipe)
         self.assertEqual(len(changed), 2)
         for original, result in zip(database, linked):
             if result["location"] != "RER":
@@ -155,7 +155,7 @@ class ForecastSteelTests(unittest.TestCase):
         self.assertIn('"data": sps_forecast_steel', source)
         self.assertIn('forecast_steel_converter["transform_forecast_steel"]()', source)
         demand = next("".join(c["source"]) for c in two["cells"] if c.get("id") == "steel-market-demand")
-        self.assertIn('scope.get("market"', demand)
+        self.assertIn("steel_market_demand(", demand)
         self.assertIn('"forecast_steel"', demand)
 
 

@@ -67,6 +67,11 @@ class CustomInputsTest(unittest.TestCase):
         (self.root / "scenario_data").mkdir()
         self.default = self.root / "configuration_file/config_itom_por.yaml"
         self.default.write_text(yaml.safe_dump(configuration([ETHYLENE])))
+        descriptor = self.root / "datapackages/datapackage_itom_por.json"
+        descriptor.parent.mkdir()
+        descriptor.write_text(json.dumps({"resources": [
+            {"name": "config", "path": self.default.relative_to(self.root).as_posix()}
+        ]}), encoding="utf8")
         self.custom = self.root / "selected.yaml"
         self.custom.write_text(yaml.safe_dump(configuration([ETHYLENE, *SYNGAS], absent=True)))
         for filename in converter.SCENARIO_INPUTS.values():
@@ -106,11 +111,12 @@ class CustomInputsTest(unittest.TestCase):
         self.assertIn(ETHYLENE+"|mode1", set(data.variables))
         self.assertNotIn(SYNGAS[0]+"|mode1", set(data.variables))
         audit=json.loads((self.root / "scenario_data/p_xylene_terminal_purity_audit.json").read_text())
-        self.assertEqual(set(audit), {"schema_version", "source_sha256", "records"})
+        self.assertEqual(set(audit), {"schema_version", "source_sha256", "records", "explicit_zero_pathways"})
+        self.assertEqual(audit["explicit_zero_pathways"], [])
         self.assertEqual(set(audit["source_sha256"]), set(converter.SCENARIO_INPUTS.values()))
 
-    def test_invalid_tags_and_untagged_completion_fail_before_reading_sources(self):
-        for options in [dict(complete_absent=True), dict(output_tag="../unsafe")]:
+    def test_invalid_tags_fail_before_reading_sources(self):
+        for options in [dict(output_tag="bad tag"), dict(output_tag="../unsafe")]:
             with self.subTest(options=options), patch.object(converter, "__file__", str(self.root / "converter.py")), \
                  patch.object(converter.pd, "read_excel") as reader:
                 with self.assertRaises(ValueError):converter.main(**options)

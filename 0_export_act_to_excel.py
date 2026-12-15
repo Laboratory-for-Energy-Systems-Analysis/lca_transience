@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 from config import NAME_REF_DB, PROJECT_NAME
-from supplier_resolution import ReferenceSupplierResolver
+from lca_transience.suppliers.supplier_resolution import ReferenceSupplierResolver
 
 
 # =========================

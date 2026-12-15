@@ -27,6 +27,8 @@ def notebook_controls(case="baseline"):
     start = next(index for index, source in enumerate(cells) if "NONFERROUS_METALS_SCENARIO =" in source)
     pieces = []
     for source in cells[start:]:
+        if "itom_inventory_snapshot = None" in source:
+            continue
         pieces.append(source.split("sps_op =", 1)[0])
         if "sps_op =" in source:
             break
@@ -42,7 +44,7 @@ def notebook_controls(case="baseline"):
 
 class MetalsNotebookTest(unittest.TestCase):
     def test_installed_matrix_writer_keeps_policy_supply_coefficients(self):
-        from metals_scenario_policy import MetalSteelPolicy, apply_database, plan_database
+        from lca_transience.circularity.metals_scenario_policy import MetalSteelPolicy, apply_database, plan_database
         spec = find_spec("premise")
         if spec is None:
             self.skipTest("Installed premise source unavailable")
@@ -113,7 +115,7 @@ class MetalsNotebookTest(unittest.TestCase):
 
     def test_notebook_prepares_real_named_files_and_live_edits_change_planned_supply(self):
         import yaml
-        from metals_scenario_policy import MetalSteelPolicy, StaleMetalPolicyError, plan_database
+        from lca_transience.circularity.metals_scenario_policy import MetalSteelPolicy, StaleMetalPolicyError, plan_database
         controls = notebook_controls()
         source_dir = ROOT / "primary_vs_secondary_metals/scenario_data"
         with tempfile.TemporaryDirectory(prefix="connected_metal_shares_") as directory:
@@ -200,7 +202,7 @@ class MetalsNotebookTest(unittest.TestCase):
                 self.datapackage.update()
                 events.append(("package", options["name"]))
 
-        namespace = dict(create_dbs=True, create_db_package=True, scenarios=definitions,
+        namespace = dict(por_prepared_inputs=None, create_dbs=True, create_db_package=True, scenarios=definitions,
                          LIFETIME_CHANGE_2050=lifetime_change, MATERIAL_EFFICIENCY_2050=None, ASSESSMENT_SCOPE="por_polymers",
                          BRIGHTWAY_YEARS=[2050], BRIGHTWAY_SCENARIO_INDICES=[0], PACKAGE_YEARS=[2025, 2050],
                          scenario_names=["target_OCE", "target_CL"],
@@ -215,8 +217,8 @@ class MetalsNotebookTest(unittest.TestCase):
                          pd=SimpleNamespace(DataFrame=lambda rows: SimpleNamespace(head=lambda count: rows)),
                          display=lambda rows: None)
         cells = notebook_cells()
-        brightway = next(text for text in cells if "if create_dbs:" in text)
-        package = next(text for text in cells if "if create_db_package:" in text)
+        brightway = "\n".join(text for text in cells if "if create_dbs:" in text)
+        package = "\n".join(text for text in cells if "if create_db_package:" in text)
 
         def attach_metal(builder, **options):
             self.assertIs(options["policy"], policy)
@@ -232,18 +234,18 @@ class MetalsNotebookTest(unittest.TestCase):
 
         with contextlib.ExitStack() as stack:
             stack.enter_context(patch("importlib.reload", side_effect=lambda module: module))
-            stack.enter_context(patch("por_supplier_linking.configure_por_export_support"))
-            stack.enter_context(patch("metals_scenario_policy.attach_metal_steel_policy", side_effect=attach_metal))
-            stack.enter_context(patch("metals_scenario_policy.attach_metal_steel_package_provenance",
+            stack.enter_context(patch("lca_transience.cases.por.por_supplier_linking.configure_por_export_support"))
+            stack.enter_context(patch("lca_transience.circularity.metals_scenario_policy.attach_metal_steel_policy", side_effect=attach_metal))
+            stack.enter_context(patch("lca_transience.circularity.metals_scenario_policy.attach_metal_steel_package_provenance",
                                       side_effect=lambda *args, **options: events.append(("provenance",))))
-            stack.enter_context(patch("por_supplier_linking.attach_por_supplier_linking",
+            stack.enter_context(patch("lca_transience.cases.por.por_supplier_linking.attach_por_supplier_linking",
                                       side_effect=lambda *args, **options: events.append(("por", options.get("stage")))))
-            stack.enter_context(patch("por_supplier_linking.preflight_por_brightway_export", return_value=[]))
-            stack.enter_context(patch("por_supplier_linking.attach_por_pathways_export",
+            stack.enter_context(patch("lca_transience.cases.por.por_supplier_linking.preflight_por_brightway_export", return_value=[]))
+            stack.enter_context(patch("lca_transience.cases.por.por_supplier_linking.attach_por_pathways_export",
                                       side_effect=lambda *args, **options: events.append(("por", "pathways"))))
-            stack.enter_context(patch("por_carbon_emissions.attach_por_carbon_emissions"))
-            stack.enter_context(patch("por_carbon_emissions.attach_carbon_package_provenance"))
-            stack.enter_context(patch("lifetime_extension.attach_lifetime_extension", side_effect=attach_lifetime))
+            stack.enter_context(patch("lca_transience.cases.por.por_carbon_emissions.attach_por_carbon_emissions"))
+            stack.enter_context(patch("lca_transience.cases.por.por_carbon_emissions.attach_carbon_package_provenance"))
+            stack.enter_context(patch("lca_transience.circularity.lifetime_extension.attach_lifetime_extension", side_effect=attach_lifetime))
             stack.enter_context(patch("config.store_generated_package",
                                       side_effect=store_package))
             stack.enter_context(contextlib.redirect_stdout(io.StringIO()))

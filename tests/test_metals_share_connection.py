@@ -8,7 +8,7 @@ import unittest
 
 import yaml
 
-from metals_scenario_policy import (
+from lca_transience.circularity.metals_scenario_policy import (
     MetalPolicyError, MetalSteelPolicy, StaleMetalPolicyError, apply_database,
     classify_supply, plan_database,
 )

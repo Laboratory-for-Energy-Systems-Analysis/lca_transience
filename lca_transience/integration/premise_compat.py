@@ -80,7 +80,7 @@ def _compile_none_safe_relink(original: Callable) -> Callable | None:
         raise RuntimeError(
             "The premise external relinking implementation has changed. "
             "Expected exactly one minimum and one maximum guard; "
-            f"found {transformer.changed_fields}. Review premise_compat.py."
+            f"found {transformer.changed_fields}. Review lca_transience/integration/premise_compat.py."
         )
     ast.fix_missing_locations(tree)
     namespace = original.__globals__.copy()

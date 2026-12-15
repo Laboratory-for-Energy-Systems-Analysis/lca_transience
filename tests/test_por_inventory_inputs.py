@@ -10,8 +10,8 @@ import pandas as pd
 import yaml
 from openpyxl import Workbook
 
-import por_inventory_inputs as inputs
-from por_input_validation import sha256
+from lca_transience.cases.por import por_inventory_inputs as inputs
+from lca_transience.cases.por.por_input_validation import sha256
 
 
 def fixture(folder):
@@ -130,7 +130,7 @@ class PreparedInputTests(unittest.TestCase):
             self.assertFalse(result.attach_capture(object(), stage="pathways"))
             from dataclasses import replace
             selected = replace(result, ccs_plan_path=result.directory / "ccs_plan.json")
-            with patch("por_flue_gas_ccs.attach_capture", return_value=True) as attach:
+            with patch("lca_transience.cases.por.por_flue_gas_ccs.attach_capture", return_value=True) as attach:
                 self.assertFalse(selected.attach_capture(object(), stage="pathways", enabled=False))
                 self.assertTrue(selected.attach_capture(object(), stage="pathways"))
             self.assertEqual(attach.call_args.kwargs["plan_path"], selected.ccs_plan_path)

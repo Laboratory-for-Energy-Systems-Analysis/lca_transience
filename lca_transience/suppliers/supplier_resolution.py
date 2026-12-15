@@ -15,7 +15,7 @@ from numbers import Number
 from pathlib import Path
 import re
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 TOPOLOGY_DIR = ROOT / "data/iam_variables_mapping/topologies"
 Key = tuple[str, str, str, str]  # name, product, unit, location
 

@@ -6,7 +6,7 @@ import unittest
 import pandas as pd
 import yaml
 
-from por_scenario_inputs import (
+from lca_transience.cases.por.por_scenario_inputs import (
     TERMINAL_RAW, EXTRACTION_GROSS, TERMINAL_PURE_LOCAL, EXTRACTION_NONTERMINAL,
     DERIVED_VARIABLES, annual_raw_px_use, reconcile_px_terminal_purity,
     verify_px_extraction_yield,
@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class ImportPathwaySelectionTest(unittest.TestCase):
     def test_terminal_is_a_distinct_identifier_not_a_substring(self):
-        from por_supplier_linking import _import_pathway
+        from lca_transience.cases.por.por_supplier_linking import _import_pathway
         for variable in (
             "Intermediate Product|benzene|benzene_terminal_BAT",
             "Material Input|methanol|DAC_methanol_terminal_BATplus",
@@ -36,7 +36,7 @@ class ImportPathwaySelectionTest(unittest.TestCase):
                 self.assertFalse(_import_pathway("route", {"production volume": {"variable": variable}}))
 
     def test_other_explicit_import_signals_remain_protected(self):
-        from por_supplier_linking import _import_pathway
+        from lca_transience.cases.por.por_supplier_linking import _import_pathway
         entries = (
             ("route", {"production volume": {"variable": "Trade|To PoR|raw_para_xylene"}}),
             ("route", {"production volume": {"variable": "Trade|To PoR|raw_para_xylene|nonterminal_supply"}}),
@@ -187,7 +187,7 @@ class RealPoRPurityTests(unittest.TestCase):
         self.assertEqual([a["amount"] for a in upgrade["add"]], [.055555556, .8])
 
     def test_purified_wrapper_is_import_protected_and_no_extra_energy(self):
-        from por_supplier_linking import PorLinkingPolicy
+        from lca_transience.cases.por.por_supplier_linking import PorLinkingPolicy
         policy = PorLinkingPolicy.from_files()
         pair = ("p-xylene, purified, imported from outside EU (por)", "p-xylene")
         self.assertIn(pair, policy.import_pairs)
@@ -201,7 +201,7 @@ class RealPoRPurityTests(unittest.TestCase):
 
         # A local copy/import wrapper must never feed itself through the new
         # PoR market, nor switch its outside-EU source to an NL supplier.
-        from por_supplier_linking import link_por_database, exchange_key
+        from lca_transience.cases.por.por_supplier_linking import link_por_database, exchange_key
         def activity(name, location, exchanges=None):
             return {"name": name, "reference product": "p-xylene", "unit": "kilogram",
                     "location": location, "code": name + location, "exchanges": exchanges or []}
@@ -214,7 +214,7 @@ class RealPoRPurityTests(unittest.TestCase):
 
     def test_constructed_extraction_is_not_a_protected_import(self):
         from copy import deepcopy
-        from por_supplier_linking import PorLinkingPolicy, link_por_database
+        from lca_transience.cases.por.por_supplier_linking import PorLinkingPolicy, link_por_database
         policy = PorLinkingPolicy.from_files()
         name = "p-xylene production, from raw p-xylene upgrading (por)"
         pair = (name, "p-xylene")

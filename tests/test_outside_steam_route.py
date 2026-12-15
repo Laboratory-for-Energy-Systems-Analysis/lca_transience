@@ -1,5 +1,5 @@
 import unittest
-from por_steam_market import outside_input_from_blocks
+from lca_transience.cases.por.por_steam_market import outside_input_from_blocks
 
 class OutsideRouteTests(unittest.TestCase):
     def fixture(self,location='NL',name='declared steam'):

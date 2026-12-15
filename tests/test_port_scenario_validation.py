@@ -5,8 +5,8 @@ import unittest
 import pandas as pd
 import yaml
 from test_por_market_variables import fixture
-from por_market_variables import extend_port_market_variables
-from por_input_validation import check_scenario_variables, sha256
+from lca_transience.cases.por.por_market_variables import extend_port_market_variables
+from lca_transience.cases.por.por_input_validation import check_scenario_variables, sha256
 
 
 class PortScenarioValidation(unittest.TestCase):

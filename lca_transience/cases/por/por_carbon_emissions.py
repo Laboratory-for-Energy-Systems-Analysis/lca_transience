@@ -19,9 +19,9 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from carbon_accounting import _itom_formula_fraction
+from lca_transience.analysis.carbon_accounting import _itom_formula_fraction
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[3]
 POLICY = ROOT / "configuration_file/por_carbon_emissions.yaml"
 MARKER = "por carbon emissions"
 ORIGINS = ("fossil", "biogenic", "dac", "unknown")
@@ -632,8 +632,8 @@ def apply_por_carbon_emissions(builder, *, policy_path=POLICY, report_dir=ROOT /
                                stage="export", load_database_func=None, dump_database_func=None,
                                biosphere_codes=None, verbose=True, expected_signatures=None):
     """Stage all scenarios, certify native-store edits, then publish together."""
-    import por_supplier_linking as linking
-    from premise_compat import open_inventory_store, iter_activity_metadata
+    from lca_transience.cases.por import por_supplier_linking as linking
+    from lca_transience.integration.premise_compat import open_inventory_store, iter_activity_metadata
     specs = [load_carbon_spec(scene, policy_path) for scene in builder.scenarios]
     signatures = [s["signature"] if s else None for s in specs]
     if expected_signatures is not None and signatures != expected_signatures:

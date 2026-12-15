@@ -36,7 +36,7 @@ capture-off control. No new build or database export runs during preparation.
 The same preparation is available without importing Brightway:
 
 ```sh
-python por_inventory_inputs.py \
+python -m lca_transience.cases.por.por_inventory_inputs \
   --manifest private_inputs/manifest.json \
   --variant example \
   --scenario-cl private_inputs/CL.xlsx \

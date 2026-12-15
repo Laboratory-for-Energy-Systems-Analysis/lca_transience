@@ -11,7 +11,7 @@ import hashlib
 import json
 import math
 
-from por_steam_market import key, inventory_blocks, recipe_binding, balance_with_capture, retain_outside_exchange
+from lca_transience.cases.por.por_steam_market import key, inventory_blocks, recipe_binding, balance_with_capture, retain_outside_exchange
 
 MARKER = '_por_flue_gas_ccs'
 YEARS = (2035, 2040, 2045, 2050)
@@ -142,7 +142,7 @@ def plan_capture(identities, getter, plan, case, year, *, switch=True):
     receipt = dict(case=case,year=int(year),enabled=enabled(case,year,switch),activities=[],
         source_sha256=plan.get('source_sha256',{}))
     if not receipt['enabled']:return {},receipt
-    from supplier_resolution import substitute_supplier
+    from lca_transience.suppliers.supplier_resolution import substitute_supplier
     bykey = {}
     for meta in identities:bykey.setdefault(key(meta),[]).append(meta)
     def get(identity):
@@ -310,9 +310,9 @@ def _patch_store(tx, source, activity_id, old, new):
 
 def apply_capture(builder, plan, *, report_dir, switch=True):
     """Certify native-store edits and publish all scenarios atomically."""
-    import por_supplier_linking as linking
-    from premise_compat import open_inventory_store,iter_activity_metadata
-    from por_carbon_emissions import MARKER as CARBON_MARKER
+    from lca_transience.cases.por import por_supplier_linking as linking
+    from lca_transience.integration.premise_compat import open_inventory_store,iter_activity_metadata
+    from lca_transience.cases.por.por_carbon_emissions import MARKER as CARBON_MARKER
     directory = Path(report_dir);directory.mkdir(parents=True,exist_ok=True)
     pending = []
     registry = getattr(builder,'_validation_reports',None)

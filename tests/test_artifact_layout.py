@@ -182,16 +182,15 @@ class GeneratedPackageStorageTests(unittest.TestCase):
 class NotebookArtifactHandOffTests(unittest.TestCase):
     def test_notebook_one_preserves_repo_resource_base_for_all_moved_descriptors(self):
         source = next(source for source in code_cells("1_export_packages.ipynb")
-                      if "sps_itom_por = Package(" in source)
+                      if "sps_itom_por =" in source)
         calls = [node for node in ast.parse(source).body if isinstance(node, ast.Assign)
-                 and isinstance(node.value, ast.Call) and isinstance(node.value.func, ast.Name)
-                 and node.value.func.id == "Package"]
-        self.assertEqual(len(calls), 4)
+                 and any(isinstance(v, ast.Call) and isinstance(v.func, ast.Name) and v.func.id == "Package" for v in ast.walk(node.value))]
+        self.assertEqual(len(calls), 5)
         package = Mock()
-        namespace = {"Package": package, "ROOT": ROOT, "Path": Path,
+        namespace = {"prepared": None, "Package": package, "ROOT": ROOT, "Path": Path,
                      "DATAPACKAGE_DIR": config.DATAPACKAGE_DIR}
         exec(compile(ast.Module(body=calls, type_ignores=[]), "descriptor_loading", "exec"), namespace)
-        self.assertEqual({Path(call.args[0]).name for call in package.call_args_list}, set(DESCRIPTORS))
+        self.assertEqual({Path(call.args[0]).name for call in package.call_args_list}, set(DESCRIPTORS) | {"datapackage_itom.json"})
         for call in package.call_args_list:
             self.assertEqual(Path(call.args[0]).parent, config.DATAPACKAGE_DIR)
             self.assertEqual(Path(call.kwargs["base_path"]), ROOT)
@@ -211,27 +210,29 @@ class NotebookArtifactHandOffTests(unittest.TestCase):
     def test_notebook_two_exports_both_calculations_to_ordinary_results_directory(self):
         exports = [source for source in code_cells("2_calc_impacts.ipynb")
                    if "p.export_results(" in source]
-        self.assertEqual(len(exports), 2)
+        self.assertEqual(len(exports), 3)
         with tempfile.TemporaryDirectory(prefix="ordinary_export_") as directory:
             output = Path(directory) / "impacts"
             for source in exports:
                 tree = ast.parse(source)
                 nodes = []
-                for node in tree.body:
+                for node in (tree.body[0].body if isinstance(tree.body[0], ast.If) else tree.body):
+                    if not any(x in ast.unparse(node) for x in ["results_dir =", "results_dir.mkdir", "export_base =", "export_results(", "IMPACT_RESULTS_DIR.mkdir"]):
+                        continue
                     nodes.append(node)
                     if isinstance(node, ast.Assign) and any(
                             isinstance(child, ast.Call) and isinstance(child.func, ast.Attribute)
                             and child.func.attr == "export_results" for child in ast.walk(node)):
                         break
                 export = Mock(return_value=str(output / "fixture.gzip"))
-                namespace = {"IMPACT_RESULTS_DIR": output, "datetime": datetime,
+                namespace = {"IMPACT_RESULTS_DIR": output, "datetime": datetime, "Path": Path,
                              "p": SimpleNamespace(export_results=export)}
                 exec(compile(ast.Module(body=nodes, type_ignores=[]), "ordinary_export", "exec"), namespace)
                 self.assertTrue(output.is_dir())
                 selected = Path(export.call_args.kwargs["filename"])
                 self.assertEqual(selected.parent, output)
-                self.assertTrue(selected.name.startswith("results_"))
-                self.assertEqual(namespace["fp"], str(output / "fixture.gzip"))
+                self.assertTrue(selected.name.startswith(("results_", "poster_source_", "biogenic_poster_source_")))
+                self.assertEqual(namespace[nodes[-1].targets[0].id], str(output / "fixture.gzip"))
 
     def test_notebook_three_loads_latest_ordinary_result_and_respects_explicit_selection(self):
         source = next(source for source in code_cells("3_regionalization_impacts.ipynb")
@@ -275,7 +276,7 @@ class NotebookArtifactHandOffTests(unittest.TestCase):
                 path.write_bytes(b"fixture: no LCA content")
                 os.utime(path, (timestamp, timestamp))
             resolver = Mock(side_effect=lambda name, **kwargs: output / name)
-            namespace = {"EDGES_RESULTS_DIR": output, "RESULTS_FILE": None,
+            namespace = {"EDGES_RESULTS_DIR": output, "output_tag": "por", "RESULTS_FILE": None,
                          "resolve_result_path": resolver, "results_path": None}
             exec(code, namespace)
             self.assertEqual(namespace["results_path"], latest)
@@ -306,7 +307,7 @@ class NotebookArtifactHandOffTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="edges_export_") as directory:
             output = Path(directory) / "edges"
             export = Mock(return_value=str(output / "results_edges_por_fixture.gzip"))
-            namespace = {"EDGES_RESULTS_DIR": output, "Path": Path, "datetime": datetime,
+            namespace = {"EDGES_RESULTS_DIR": output, "output_tag": "por", "Path": Path, "datetime": datetime,
                          "p_edges": SimpleNamespace(export_results=export)}
             exec(compile(ast.Module(body=nodes, type_ignores=[]), "edges_export", "exec"), namespace)
             self.assertTrue(output.is_dir())

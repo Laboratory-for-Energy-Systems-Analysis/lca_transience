@@ -25,7 +25,7 @@ PROFILES = {
     ),
 }
 IMPORT_PACKAGES = {
-    "bw2data": "bw2data", "bw2io": "bw2io", "premise": "premise",
+    "bw2calc": "bw2calc", "bw2data": "bw2data", "bw2io": "bw2io", "premise": "premise",
     "pathways": "pathways", "edges": "edges", "datapackage": "datapackage",
     "constructive_geometries": "constructive-geometries", "pycountry": "pycountry",
     "pandas": "pandas", "numpy": "numpy", "matplotlib": "matplotlib",
@@ -66,7 +66,7 @@ def requirements(filename, active=()):
 
 def source_trees():
     files = list(ROOT.glob("*.py"))
-    for directory in ("scripts", "primary_vs_secondary_metals"):
+    for directory in ("scripts", "primary_vs_secondary_metals", "lca_transience"):
         files.extend((ROOT / directory).rglob("*.py"))
     for path in files:
         # Never read credential file contents, even for a static parse.
@@ -138,7 +138,7 @@ class DependencyManifestTests(unittest.TestCase):
         local = {path.stem for path in ROOT.glob("*.py")}
         local.update(path.stem for path in (ROOT / "primary_vs_secondary_metals").glob("*.py"))
         local.add("primary_vs_secondary_metals")
-        local.add("scripts")
+        local.update({"scripts", "lca_transience"})
         seen, unknown = set(), []
         for label, tree in source_trees():
             for node in ast.walk(tree):

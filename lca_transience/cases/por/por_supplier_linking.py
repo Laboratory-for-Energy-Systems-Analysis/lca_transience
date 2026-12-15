@@ -25,13 +25,13 @@ import uuid
 
 import yaml
 
-from supplier_resolution import (
+from lca_transience.suppliers.supplier_resolution import (
     Key, SupplierLinkingError, dataset_key, exchange_key,
     unique_supplier as _unique, substitute_supplier as _substitute,
     ReferenceSupplierResolver,
 )
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[3]
 LINKING_POLICY_VERSION = 7  # v7 optionally links a checksummed, exact PoR steam buyer list.
 Pair = tuple[str, str]
 _POLICIES: dict[str, "PorLinkingPolicy"] = {}
@@ -176,7 +176,7 @@ class PorLinkingPolicy:
         config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
         rules = None
         if compatibility_rules_path is not None:
-            from inventory_supplier_compat import load_compatibility_rules
+            from lca_transience.suppliers.inventory_supplier_compat import load_compatibility_rules
             rules = load_compatibility_rules(compatibility_rules_path)
             hashes.update(rules.checksums)
         steam_plan = None
@@ -235,7 +235,7 @@ def _raw_source_profile(dataset, policy):
 def _source_profile(dataset, policy, index):
     profile = _raw_source_profile(dataset, policy)
     if policy.compatibility_rules is not None:
-        from inventory_supplier_compat import effective_profile
+        from lca_transience.suppliers.inventory_supplier_compat import effective_profile
         profile = effective_profile(
             dataset, profile, index, policy.compatibility_rules,
             inventory=policy.inventory_path.name if policy.inventory_path else "lci-itom_por.xlsx",
@@ -547,7 +547,7 @@ def link_por_database(database: list[dict], policy: PorLinkingPolicy, *, model="
     if policy.steam_plan:
         # Native newly regionalized recipes can still point at World here until
         # the standard geographic pass above resolves their EUR heat supplier.
-        from por_steam_market import link_buyers
+        from lca_transience.cases.por.por_steam_market import link_buyers
         result, steam_audit = link_buyers(result, policy.steam_plan)
         audit.extend(steam_audit)
         for dataset in result:
@@ -597,11 +597,11 @@ def link_por_database(database: list[dict], policy: PorLinkingPolicy, *, model="
 
 
 def configure_por_export_support(*, verbose=True):
-    from inventory_supplier_compat import install_inventory_supplier_compatibility
-    from premise_compat import (disable_legacy_por_regionalization, install_premise_null_bounds_fix,
+    from lca_transience.suppliers.inventory_supplier_compat import install_inventory_supplier_compatibility
+    from lca_transience.integration.premise_compat import (disable_legacy_por_regionalization, install_premise_null_bounds_fix,
                                install_premise_pathways_mapping_fix, install_premise_source_duplicate_guard)
     install_premise_null_bounds_fix(verbose=verbose)
-    from forecast_methanol_geography import install_forecast_methanol_geography_fix
+    from lca_transience.integration.forecast_methanol_geography import install_forecast_methanol_geography_fix
     install_forecast_methanol_geography_fix(verbose=verbose)
     disable_legacy_por_regionalization(verbose=verbose)
     install_por_export_geography_guard(verbose=verbose)
@@ -745,7 +745,7 @@ def _has_inventory_store(scenario):
 
 def _selected_store_inventory(store, policy):
     """Load background identities only; full exchanges only for linked targets."""
-    from premise_compat import iter_activity_metadata
+    from lca_transience.integration.premise_compat import iter_activity_metadata
     fields = ("name", "reference product", "unit", "location", "code", "database")
     database, activity_ids = [], []
     for activity_id, metadata in iter_activity_metadata(store):
@@ -802,7 +802,7 @@ def _graph_baseline(store, validation):
     required = ("_iter_storage", "_stored_activity_fingerprint", "_stable_hash", "_cycle_signatures")
     if not all(callable(getattr(validation, name, None)) for name in required):
         return None
-    from premise_compat import iter_activity_metadata
+    from lca_transience.integration.premise_compat import iter_activity_metadata
     keys, identities, identifiers = {}, defaultdict(list), {}
     for activity_id, metadata in iter_activity_metadata(store):
         key = (metadata.get("name"), metadata.get("reference product", metadata.get("product")), metadata.get("location"))
@@ -1093,7 +1093,7 @@ def _stage_store_linking(builder, scenario, policy, report_dir, *, progress=None
             progress(name)
     phase("loading updated inventory")
     api = _inventory_store_api()
-    from premise_compat import open_inventory_store
+    from lca_transience.integration.premise_compat import open_inventory_store
     store = open_inventory_store(scenario, api)
     if store is None or not all(callable(getattr(store, name, None)) for name in (
         "materialize", "iter_activity_ids", "activity", "fork", "transaction", "checkpoint",
@@ -1294,7 +1294,7 @@ def _apply_por_supplier_linking(builder, *, policy=None, report_dir=ROOT / "expo
         if _has_inventory_store(scenario):
             prepared = (prepared_native or {}).get(id(scenario))
             if prepared is not None:
-                from premise_compat import checkpoint_token
+                from lca_transience.integration.premise_compat import checkpoint_token
                 if checkpoint_token(scenario) != prepared["source_token"]:
                     raise SupplierLinkingError("Native scenario changed after live PoR linking was captured; recreate the builder.")
                 working = dict(scenario)
@@ -1414,7 +1414,7 @@ def attach_por_supplier_linking(builder, *, policy=None, report_dir=ROOT / "expo
                                 stage="export", install_support=True, verbose=True,
                                 load_database_func=None, dump_database_func=None):
     """Wrap one builder's update so both public export paths run the same post-step."""
-    from premise_compat import attach_native_inventory_export_guard
+    from lca_transience.integration.premise_compat import attach_native_inventory_export_guard
     # Also upgrade an already-linked builder after reloading the repo helpers:
     # export-reader compatibility does not require another expensive update.
     attach_native_inventory_export_guard(builder, api_loader=_inventory_store_api)
@@ -1428,10 +1428,10 @@ def attach_por_supplier_linking(builder, *, policy=None, report_dir=ROOT / "expo
     @wraps(original_update)
     def update_with_por_links(*args, **kwargs):
         policy.verify_sources()
-        from por_scenario_inputs import load_itom_steel_country_mix
+        from lca_transience.cases.steel.markets import load_itom_steel_country_mix
         steel_sources = [load_itom_steel_country_mix(scene) for scene in builder.scenarios]
         steel_signatures = [item["source_signature"] if item else None for item in steel_sources]
-        from premise_compat import capture_updated_stores, checkpoint_token
+        from lca_transience.integration.premise_compat import capture_updated_stores, checkpoint_token
         prepared = {}
         eligible = getattr(builder, "_metal_steel_policy_nonferrous_case", "baseline") == "baseline"
         def capture(scenario, returned_store):
@@ -1502,8 +1502,8 @@ def apply_itom_steel_country_market_aggregation(builder, *, stage="export", verb
     Only declared RER steel markets are changed; native stores are forked and
     certified, and all scenario references are published after every plan passes.
     """
-    from por_scenario_inputs import load_itom_steel_country_mix, plan_itom_steel_country_markets
-    from premise_compat import open_inventory_store, iter_activity_metadata
+    from lca_transience.cases.steel.markets import load_itom_steel_country_mix, plan_itom_steel_country_markets
+    from lca_transience.integration.premise_compat import open_inventory_store, iter_activity_metadata
 
     registry_present = hasattr(builder, "_validation_reports")
     registry = getattr(builder, "_validation_reports", None)
@@ -1653,7 +1653,7 @@ def preflight_por_brightway_export(builder):
     This is not an atomic Brightway replacement or a guarantee against a later
     writer failure. Never fall back to the original reference inventory.
     """
-    from premise_compat import open_checkpoint_with_legacy_base
+    from lca_transience.integration.premise_compat import open_checkpoint_with_legacy_base
     scenarios = getattr(builder, "scenarios", None)
     if not isinstance(scenarios, list) or not scenarios:
         raise SupplierLinkingError("No updated scenarios available for Brightway export preflight.")
@@ -1697,9 +1697,9 @@ def attach_por_pathways_export(package, **kwargs):
     Public/stale class aliases can differ from premise.pathways' imported class.
     Bind the mapper on the concrete instance, not only a global library class.
     """
-    from premise_compat import (PATHWAYS_MAPPING_GUARD_VERSION,
+    from lca_transience.integration.premise_compat import (PATHWAYS_MAPPING_GUARD_VERSION,
                                pathways_activity_mapping_views, write_pathways_activity_mapping)
-    from por_classifications import capture_scenario_classifications, write_classification_snapshot
+    from lca_transience.integration.por_classifications import capture_scenario_classifications, write_classification_snapshot
     package_guard_version = (PATHWAYS_MAPPING_GUARD_VERSION, 2)
     if getattr(package, "_por_pathways_export_guard_version", None) == package_guard_version:
         return False
@@ -1761,7 +1761,7 @@ def attach_por_pathways_export(package, **kwargs):
             raise SupplierLinkingError("The concrete package mapping guard was replaced; recreate the package builder before exporting.")
         if getattr(package._add_classifications_file, "__por_classification_guard_version__", None) != 1:
             raise SupplierLinkingError("The classification export guard was replaced; recreate the package builder.")
-        from premise_compat import native_inventory_export_scope
+        from lca_transience.integration.premise_compat import native_inventory_export_scope
         with native_inventory_export_scope(api_loader=_inventory_store_api):
             return original_create(*args, **options)
 

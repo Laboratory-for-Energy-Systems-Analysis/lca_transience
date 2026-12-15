@@ -19,7 +19,7 @@ import numpy as np
 from scipy import sparse as sps
 import xarray as xr
 
-import por_classifications as compat
+from lca_transience.integration import por_classifications as compat
 
 
 def _solve_with_windows_runtime(_):

@@ -338,7 +338,7 @@ def retain_outside_exchange(market, outside):
 
 def link_buyers(database, plan):
     """Only the supplied NL identities; no quantity/unit changes or mutation."""
-    from supplier_resolution import substitute_supplier
+    from lca_transience.suppliers.supplier_resolution import substitute_supplier
     result = list(database)
     target = (plan["market"], "steam (por)", "megajoule", "NL")
     if sum(key(d) == target for d in database) != 1:

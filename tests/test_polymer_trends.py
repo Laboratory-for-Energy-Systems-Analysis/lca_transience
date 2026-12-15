@@ -31,10 +31,8 @@ def production(variable, value, year=2025, scenario="CL", model="remind"):
 class PolymerTrendsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        notebook = json.loads(NOTEBOOK.read_text(encoding="utf-8"))
-        cls.namespace = {}
-        helper = next(cell for cell in notebook["cells"] if cell.get("id") == "polymer-trends-helpers")
-        exec(compile("".join(helper["source"]), str(NOTEBOOK), "exec"), cls.namespace)
+        from lca_transience.plotting import polymers
+        cls.namespace = vars(polymers)
         cls.prepare = staticmethod(cls.namespace["prepare_polymer_trends"])
         cls.plot = staticmethod(cls.namespace["plot_polymer_trends"])
 
@@ -151,7 +149,7 @@ class PolymerTrendsTest(unittest.TestCase):
         coords = {name: results[name].unique() for name in ("model", "scenario", "region", "year", "variable", "impact_category")}
         lca_array = xr.DataArray(np.zeros(tuple(len(v) for v in coords.values())), coords=coords, dims=list(coords))
         plot = Mock(return_value=[Path("preview.png"), Path("preview.pdf")])
-        namespace = {**self.namespace, "df": results, "p": SimpleNamespace(scenarios=scenario_array, lca_results=lca_array),
+        namespace = {**self.namespace, "RUN_POLYMER_DETAIL": True, "RUN_POR_FIGURES": True, "df": results, "p": SimpleNamespace(scenarios=scenario_array, lca_results=lca_array),
                      "selected_variables": ["EXT - 1 - FE_PET"], "dict_units": {"climate": "kg CO2-eq"},
                      "methods_sel": ["unused first method", "climate"],
                      "plot_polymer_trends": plot, "display": lambda value: None}

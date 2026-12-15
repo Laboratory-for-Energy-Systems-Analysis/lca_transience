@@ -13,11 +13,11 @@ import unittest
 from unittest.mock import patch
 import uuid
 
-import por_supplier_linking as linking
-from inventory_supplier_compat import (
+from lca_transience.cases.por import por_supplier_linking as linking
+from lca_transience.suppliers.inventory_supplier_compat import (
     install_inventory_supplier_compatibility, load_compatibility_rules,
 )
-from por_supplier_linking import (
+from lca_transience.cases.por.por_supplier_linking import (
     LINKING_POLICY_VERSION, PorLinkingPolicy, SupplierLinkingError,
     dataset_key, exchange_key, link_por_database,
 )
@@ -288,11 +288,11 @@ class CompatibilityCacheGuardTest(unittest.TestCase):
                     linking._policy_for_marker(marker)
 
     def test_standard_export_support_installs_the_generic_importer_adapter(self):
-        with patch("inventory_supplier_compat.install_inventory_supplier_compatibility") as adapter, \
-                patch("premise_compat.install_premise_null_bounds_fix"), \
-                patch("premise_compat.disable_legacy_por_regionalization"), \
-                patch("premise_compat.install_premise_pathways_mapping_fix"), \
-                patch("por_supplier_linking.install_por_export_geography_guard"):
+        with patch("lca_transience.suppliers.inventory_supplier_compat.install_inventory_supplier_compatibility") as adapter, \
+                patch("lca_transience.integration.premise_compat.install_premise_null_bounds_fix"), \
+                patch("lca_transience.integration.premise_compat.disable_legacy_por_regionalization"), \
+                patch("lca_transience.integration.premise_compat.install_premise_pathways_mapping_fix"), \
+                patch("lca_transience.cases.por.por_supplier_linking.install_por_export_geography_guard"):
             linking.configure_por_export_support(verbose=False)
         adapter.assert_called_once_with(verbose=False)
 

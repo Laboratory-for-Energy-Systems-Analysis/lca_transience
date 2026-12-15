@@ -103,13 +103,11 @@ class NotebookIntegrationTests(unittest.TestCase):
     def test_appended_cells_use_fresh_current_results_for_both_scenarios(self):
         notebook = json.loads((ROOT / "2_calc_impacts.ipynb").read_text(encoding="utf-8"))
         cells = {c.get("id"): "".join(c.get("source", [])) for c in notebook["cells"]}
-        definitions = [cells[key] for key in ("poster-figures-style", "poster-plot-climate-output", "poster-plot-geography-metals")]
+        definitions = [cells[key] for key in ("poster-figures-style", "poster-settings")]
         source = cells["poster-figures-regenerate"]
         preview = cells["poster-figures-display"]
         for code in definitions + [source, preview]: ast.parse(code)
-        selected_metals = next(ast.literal_eval(node.value) for node in ast.parse(source).body
-            if isinstance(node, ast.Assign)
-            and any(isinstance(target, ast.Name) and target.id == "POSTER_METALS" for target in node.targets))
+        selected_metals = ("Copper", "Lithium", "Dysprosium", "Iridium")
         rows, production = fixture(metals=selected_metals)
         coordinates = ["act_category", "variable", "year", "region", "location", "model", "scenario", "impact_category"]
         lca = rows.set_index(coordinates).value.to_xarray()
@@ -134,7 +132,7 @@ class NotebookIntegrationTests(unittest.TestCase):
         folder.mkdir()
         try:
             os.chdir(folder)
-            namespace = {"p": p, "fp": "old_result_must_not_be_used.gzip",
+            namespace = {"RUN_POR_FIGURES": True, "scenarios_sel": ["CL", "OCE"], "POSTER_CASES": ("CL", "OCE"), "methods_sel": ["RELICS - metals extraction - " + m for m in selected_metals], "p": p, "fp": "old_result_must_not_be_used.gzip",
                          "df": pd.DataFrame(), "IMPACT_RESULTS_DIR": folder / "results"}
             with mock.patch("config.FIGURES_DIR", folder / "figs"), \
                     mock.patch("IPython.display.display") as display:
@@ -173,7 +171,7 @@ class NotebookMetalAxisTests(unittest.TestCase):
         notebook = json.loads((ROOT / "2_calc_impacts.ipynb").read_text(encoding="utf-8"))
         cells = {cell.get("id"): "".join(cell.get("source", [])) for cell in notebook["cells"]}
         cls.namespace = {}
-        for key in ("poster-figures-style", "poster-plot-geography-metals"):
+        for key in ("poster-figures-style",):
             exec(compile(cells[key], key, "exec"), cls.namespace)
 
     def _plot_and_check(self, indices, *, scenario="CL", scale="linear", export=False):
@@ -197,7 +195,7 @@ class NotebookMetalAxisTests(unittest.TestCase):
         folder = parent / ("run_" + uuid4().hex)
         folder.mkdir()
         try:
-            with mock.patch.dict(self.namespace, {"poster_export": capture}):
+            with mock.patch("lca_transience.plotting.posters.poster_export", capture):
                 self.namespace["plot_poster_geography_metals"](data, folder, scenario, "")
             self.assertEqual(len(captured), 1)
             figure = captured[0]
@@ -222,7 +220,7 @@ class NotebookMetalAxisTests(unittest.TestCase):
                     pd.testing.assert_series_equal(data[key], value)
             if export:
                 # Every output format used by the notebook must actually render.
-                paths = self.namespace["poster_export"](figure, folder, "large_metal_indices")
+                paths = self.namespace["posters"].poster_export(figure, folder, "large_metal_indices")
                 self.assertEqual({Path(path).suffix for path in paths}, {".svg", ".pdf", ".png"})
                 self.assertTrue(all(Path(path).stat().st_size > 0 for path in paths))
             else:
@@ -271,10 +269,10 @@ class NotebookBiogenicClimateTests(unittest.TestCase):
             shutil.rmtree(self.folder)
 
     def _namespace(self, *, version="3.12", include_method=True):
-        namespace = {"fp": "stale_results_do_not_read.gzip", "df": pd.DataFrame(),
+        namespace = {"RUN_POR_FIGURES": True, "scenarios_sel": ["CL", "OCE"], "POSTER_CASES": ("CL", "OCE"), "fp": "stale_results_do_not_read.gzip", "df": pd.DataFrame(),
                      "IMPACT_RESULTS_DIR": self.folder / "results"}
         with mock.patch("config.FIGURES_DIR", self.folder / "figs"):
-            for key in ("poster-figures-style", "poster-plot-climate-output", "poster-biogenic-settings"):
+            for key in ("poster-figures-style", "poster-biogenic-settings"):
                 ast.parse(self.cells[key])
                 exec(compile(self.cells[key], key, "exec"), namespace)
         rows, production = fixture(metals=())
@@ -358,7 +356,7 @@ class NotebookBiogenicClimateTests(unittest.TestCase):
             captured.append(figure)
             return []
 
-        with mock.patch.dict(namespace, {"poster_export": capture}):
+        with mock.patch("lca_transience.plotting.posters.poster_export", capture):
             namespace["plot_poster_biogenic_climate_output"](data, self.folder, "CL", "")
         figure = captured[0]
         axis = figure.axes[0]

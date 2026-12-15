@@ -76,7 +76,7 @@ flowchart TD
 
 ## What changes
 
-`por_carbon_emissions.py` runs after native updates and PoR supplier linking.
+`lca_transience/cases/por/por_carbon_emissions.py` runs after native updates and PoR supplier linking.
 It reads the active external package's config, inventory and scenario CSV,
 checksums them together with `configuration_file/por_carbon_emissions.yaml`, and
 checks that the linked methanol market matches the selected case/year.
@@ -219,7 +219,7 @@ list/cache exports use copied recipes and new cache files. Reapplying the same
 adapter does not split an already split activity again. Source/policy changes on
 an adapted inventory require a fresh build.
 
-The optional physical-carbon/lifetime workflow in `carbon_accounting.py` remains
+The optional physical-carbon/lifetime workflow in `lca_transience/analysis/carbon_accounting.py` remains
 read-only and separate. Its unknown-source padding is not used to certify these
 process balances. This adapter changes exported production inventories; it does
 not make the additional lifetime analysis a cradle-to-grave LCA.

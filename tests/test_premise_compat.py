@@ -13,7 +13,7 @@ import contextlib
 import io
 import json
 
-from premise_compat import install_premise_null_bounds_fix
+from lca_transience.integration.premise_compat import install_premise_null_bounds_fix
 
 
 def load_installed_relink():
@@ -130,7 +130,7 @@ class ExportNotebookSafetyTest(unittest.TestCase):
     def run_export_cell(self, fail_update, fail_preflight=False):
         root = Path(__file__).resolve().parents[1]
         notebook = json.loads((root / "1_export_packages.ipynb").read_text(encoding="utf-8"))
-        source = next("".join(cell["source"]) for cell in notebook["cells"]
+        source = "\n".join("".join(cell["source"]) for cell in notebook["cells"]
                       if cell["cell_type"] == "code" and "if create_dbs:" in "".join(cell["source"]))
         events = []
 
@@ -155,7 +155,7 @@ class ExportNotebookSafetyTest(unittest.TestCase):
                 events.append(("write", tuple(name)))
 
         namespace = {
-            "create_dbs": True, "pr": SimpleNamespace(NewDatabase=Builder),
+            "por_prepared_inputs": None, "LIFETIME_CHANGE_2050": None, "MATERIAL_EFFICIENCY_2050": None, "BRIGHTWAY_YEARS": [2050], "BRIGHTWAY_SCENARIO_INDICES": [0], "PACKAGE_YEARS": [2050], "ASSESSMENT_SCOPE": "european_steel", "create_dbs": True, "pr": SimpleNamespace(NewDatabase=Builder),
             "bd": SimpleNamespace(databases=registry), "scenario_names": ["target_CL", "target_OCE"],
             "scenarios": [{"model": "remind", "pathway": "test", "year": 2050},
                           {"model": "remind", "pathway": "test", "year": 2050}],
@@ -166,17 +166,17 @@ class ExportNotebookSafetyTest(unittest.TestCase):
             "load_selected_metal_steel_policy": lambda: SimpleNamespace(case_suffix=""),
             "pd": SimpleNamespace(DataFrame=lambda rows: rows), "display": lambda rows: None,
         }
-        def preflight(builder):
+        def preflight(builder, **kwargs):
             events.append(("preflight", None))
             if fail_preflight:
                 raise RuntimeError("Synthetic checkpoint failure")
             return [{"storage": "fixture"}]
-        with patch("por_supplier_linking.configure_por_export_support",
+        with patch("lca_transience.cases.por.por_supplier_linking.configure_por_export_support",
                    side_effect=lambda: events.append(("install", None))), patch(
-                       "por_supplier_linking.attach_por_supplier_linking",
+                       "lca_transience.cases.por.por_supplier_linking.attach_por_supplier_linking",
                        side_effect=lambda *args, **kwargs: events.append(("attach", None))
-                   ), patch("por_supplier_linking.preflight_por_brightway_export", side_effect=preflight), patch(
-                       "metals_scenario_policy.attach_metal_steel_policy"), patch(
+                   ), patch("lca_transience.cases.por.por_supplier_linking.preflight_por_brightway_export", side_effect=preflight), patch(
+                       "lca_transience.circularity.metals_scenario_policy.attach_metal_steel_policy"), patch(
                        "importlib.reload", side_effect=lambda module: module
                    ), contextlib.redirect_stdout(io.StringIO()):
             if fail_update:
@@ -209,8 +209,8 @@ class ExportNotebookSafetyTest(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         notebook = json.loads((root / "1_export_packages.ipynb").read_text(encoding="utf-8"))
         cells = ["".join(c["source"]) for c in notebook["cells"] if c["cell_type"] == "code"]
-        brightway = next(source for source in cells if "if create_dbs:" in source)
-        package = next(source for source in cells if "if create_db_package:" in source)
+        brightway = "\n".join(source for source in cells if "if create_dbs:" in source)
+        package = "\n".join(source for source in cells if "if create_db_package:" in source)
         resource = object()
         inventory_snapshot = object()
         definitions = [{"model": "remind", "pathway": "test", "year": 2050,
@@ -242,7 +242,7 @@ class ExportNotebookSafetyTest(unittest.TestCase):
             self.assertNotIn("applied functions", item)
             self.assertNotIn("_inventory_checkpoint", item)
             self.assertIs(item["external scenarios"][0]["data"], resource)
-        namespace = {"create_dbs": True, "create_db_package": True,
+        namespace = {"por_prepared_inputs": None, "LIFETIME_CHANGE_2050": None, "MATERIAL_EFFICIENCY_2050": None, "BRIGHTWAY_YEARS": [2050], "BRIGHTWAY_SCENARIO_INDICES": None, "PACKAGE_YEARS": [2050], "ASSESSMENT_SCOPE": "european_steel", "create_dbs": True, "create_db_package": True,
                      "pr": SimpleNamespace(NewDatabase=Builder, PathwaysDataPackage=Package),
                      "bd": SimpleNamespace(databases={}), "scenario_names": ["OCE", "CL"],
                      "scenarios": definitions, "DB_NAME_INIT": "test", "EI_VERSION": "3.12",
@@ -253,11 +253,11 @@ class ExportNotebookSafetyTest(unittest.TestCase):
                          display=lambda value: None, Path=Path,
                          PATHWAYS_PACKAGE_BASENAME="remind-transience_por",
                          load_selected_metal_steel_policy=lambda: SimpleNamespace(case_suffix=""))
-        with patch("por_supplier_linking.configure_por_export_support"), patch("por_supplier_linking.attach_por_supplier_linking"), patch(
-                "por_supplier_linking.preflight_por_brightway_export", return_value=[]), patch(
-                "por_supplier_linking.attach_por_pathways_export"), patch(
-                "metals_scenario_policy.attach_metal_steel_policy"), patch(
-                "metals_scenario_policy.attach_metal_steel_package_provenance"), patch(
+        with patch("lca_transience.cases.por.por_supplier_linking.configure_por_export_support"), patch("lca_transience.cases.por.por_supplier_linking.attach_por_supplier_linking"), patch(
+                "lca_transience.cases.por.por_supplier_linking.preflight_por_brightway_export", return_value=[]), patch(
+                "lca_transience.cases.por.por_supplier_linking.attach_por_pathways_export"), patch(
+                "lca_transience.circularity.metals_scenario_policy.attach_metal_steel_policy"), patch(
+                "lca_transience.circularity.metals_scenario_policy.attach_metal_steel_package_provenance"), patch(
                 "config.store_generated_package",
                 side_effect=lambda name: root / "results/datapackages" / (name + ".zip")), patch(
                 "importlib.reload", side_effect=lambda module: module):
@@ -308,7 +308,7 @@ class ReferenceDatabaseSafetyTest(unittest.TestCase):
             def write_db_to_brightway(self, *, name):
                 events.append(("write", name))
 
-        def preflight(builder):
+        def preflight(builder, **kwargs):
             self.assertIsInstance(builder, Builder)
             events.append(("preflight", None))
             if failure == "preflight":
@@ -328,7 +328,7 @@ class ReferenceDatabaseSafetyTest(unittest.TestCase):
             "KEY_PREMISE": "placeholder", "BIOSPHERE_DB": "test_biosphere",
         }
         exec(compile(ast.Module(body=[function], type_ignores=[]), "reference_cell", "exec"), namespace)
-        with patch("premise_compat.preflight_reference_database_export", side_effect=preflight,
+        with patch("lca_transience.integration.premise_compat.preflight_reference_database_export", side_effect=preflight,
                    create=True), contextlib.redirect_stdout(io.StringIO()):
             if failure is not None:
                 with self.assertRaisesRegex(RuntimeError, "Synthetic reference"):
@@ -374,11 +374,11 @@ class ReferenceDatabaseSafetyTest(unittest.TestCase):
 
 class ReferencePreflightCompatibilityTest(unittest.TestCase):
     def preflight(self, builder, events):
-        from premise_compat import preflight_reference_database_export
+        from lca_transience.integration.premise_compat import preflight_reference_database_export
 
-        with patch("premise_compat.install_premise_source_duplicate_guard",
+        with patch("lca_transience.integration.premise_compat.install_premise_source_duplicate_guard",
                    side_effect=lambda **kwargs: events.append("install")), patch(
-                       "premise_compat.attach_native_inventory_export_guard",
+                       "lca_transience.integration.premise_compat.attach_native_inventory_export_guard",
                        side_effect=lambda target: events.append(("attach", target))):
             return preflight_reference_database_export(builder, verbose=False)
 

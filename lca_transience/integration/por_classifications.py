@@ -33,7 +33,7 @@ import zipfile
 
 import yaml
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_RULES_PATH = ROOT / "configuration_file/por_classifications.yaml"
 DEFAULT_REFERENCE_PATH = ROOT / "configuration_file/por_classification_references.json"
 DEFAULT_CATALOG_PATH = ROOT / "configuration_file/ecoinvent_312_classification_catalog.json"
@@ -242,7 +242,7 @@ def _legacy_sidecar_classifications(scenario, source_hashes):
 
 
 def _open_checkpoint_store(path):
-    import premise_compat
+    from lca_transience.integration import premise_compat
     return premise_compat.open_checkpoint_with_legacy_base(_inventory_store_api(), path)
 
 

@@ -4,8 +4,8 @@ from uuid import uuid4
 
 def stage_native_inventory(builder, scenario, directory, *, eligible, planner, transformation, prefix,
                            source=None, records=None):
-    import por_supplier_linking as linking
-    from premise_compat import iter_activity_metadata, open_inventory_store
+    from lca_transience.cases.por import por_supplier_linking as linking
+    from lca_transience.integration.premise_compat import iter_activity_metadata, open_inventory_store
 
     api = linking._inventory_store_api()
     source = open_inventory_store(scenario, api) if source is None else source
@@ -118,4 +118,3 @@ def stage_legacy_inventory(scenario, planner_factory, loader=None, dumper=None):
     else:
         working = dict(scenario)
     return working, audit, "legacy_cache" if scenario.get("database") is None else "legacy_list"
-

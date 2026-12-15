@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from lcia_configuration import LciaCatalogue, LciaSelection, context_version, recorded_version
+from lca_transience.core.lcia_configuration import LciaCatalogue, LciaSelection, context_version, recorded_version
 
 
 class LciaConfigurationTests(unittest.TestCase):
@@ -20,7 +20,7 @@ class LciaConfigurationTests(unittest.TestCase):
             path.write_text(json.dumps([{"name": ["test", "indicator", "score"],
                                          "unit": unit, "exchanges": []}]))
         distribution = SimpleNamespace(locate_file=lambda name: self.root / name)
-        self.mock = patch("lcia_configuration.metadata.distribution", return_value=distribution)
+        self.mock = patch("lca_transience.core.lcia_configuration.metadata.distribution", return_value=distribution)
         self.mock.start()
         self.addCleanup(self.mock.stop)
 
@@ -93,7 +93,7 @@ class MixedCatalogueTests(unittest.TestCase):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(entries))
         distribution = SimpleNamespace(locate_file=lambda name: self.root / name)
-        mock = patch("lcia_configuration.metadata.distribution", return_value=distribution)
+        mock = patch("lca_transience.core.lcia_configuration.metadata.distribution", return_value=distribution)
         mock.start()
         self.addCleanup(mock.stop)
 

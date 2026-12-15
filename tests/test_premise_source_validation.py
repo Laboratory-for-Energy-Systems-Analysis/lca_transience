@@ -12,7 +12,7 @@ from types import ModuleType, SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-import premise_compat as compat
+from lca_transience.integration import premise_compat as compat
 
 
 LITHIUM_NAME = "lithium carbonate production, from Salar del Hombre Muerto"

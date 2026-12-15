@@ -17,7 +17,7 @@ from typing import Any, MutableMapping
 import unittest
 from unittest.mock import patch
 
-from por_supplier_linking import apply_por_supplier_linking, _graph_baseline, _columnar_supplier_graph
+from lca_transience.cases.por.por_supplier_linking import apply_por_supplier_linking, _graph_baseline, _columnar_supplier_graph
 import tests.test_por_inventory_store as native_fixtures
 from tests.test_por_supplier_linking import activity, policy
 
@@ -54,8 +54,8 @@ class NativeLinkingPerformanceTest(unittest.TestCase):
     valid_database = staticmethod(native_fixtures.NativeStoreIntegrationTest.valid_database)
 
     def native_apply(self, builder, directory):
-        with patch("por_supplier_linking._inventory_store_api", return_value=self.api), patch(
-            "por_supplier_linking._inventory_validation_api", return_value=self.validation
+        with patch("lca_transience.cases.por.por_supplier_linking._inventory_store_api", return_value=self.api), patch(
+            "lca_transience.cases.por.por_supplier_linking._inventory_validation_api", return_value=self.validation
         ):
             return apply_por_supplier_linking(
                 builder,
@@ -197,7 +197,7 @@ class NativeLinkingPerformanceTest(unittest.TestCase):
                                             "location": data[0]["location"], "type": "technosphere", "amount": 0})
             for candidate in (columnar, staged):
                 candidate._state.activity_fingerprints.clear()
-                with patch("por_supplier_linking._columnar_supplier_graph", return_value=None):
+                with patch("lca_transience.cases.por.por_supplier_linking._columnar_supplier_graph", return_value=None):
                     expected = _graph_baseline(candidate, self.validation)
                 candidate._state.activity_fingerprints.clear()
                 actual = _graph_baseline(candidate, self.validation)

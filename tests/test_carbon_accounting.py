@@ -17,7 +17,7 @@ import pandas as pd
 import yaml
 import xarray as xr
 
-import carbon_accounting as carbon
+from lca_transience.analysis import carbon_accounting as carbon
 
 
 ROOT = Path(__file__).resolve().parents[1]

@@ -9,7 +9,7 @@ import importlib.util
 import unittest
 import numpy as np
 import pandas as pd
-from por_market_variables import extend_port_market_variables
+from lca_transience.cases.por.por_market_variables import extend_port_market_variables
 
 
 def fixture():

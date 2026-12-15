@@ -1,7 +1,7 @@
 import copy
 from types import SimpleNamespace
 import unittest
-from forecast_methanol_geography import install_forecast_methanol_geography_fix
+from lca_transience.integration.forecast_methanol_geography import install_forecast_methanol_geography_fix
 
 class GeographyTests(unittest.TestCase):
     def test_actual_relink_scopes_consumers_and_preserves_original_market(self):

@@ -2,7 +2,7 @@
 from copy import deepcopy
 import unittest
 import yaml
-import por_carbon_emissions as a
+from lca_transience.cases.por import por_carbon_emissions as a
 
 
 def ds(name, product, unit='kilogram', exchanges=()):

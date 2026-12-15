@@ -11,8 +11,8 @@ from unittest.mock import patch
 import pandas as pd
 import yaml
 
-import por_carbon_emissions as adapter
-from carbon_accounting import _itom_formula_fraction as fraction
+from lca_transience.cases.por import por_carbon_emissions as adapter
+from lca_transience.analysis.carbon_accounting import _itom_formula_fraction as fraction
 
 ROOT = Path(__file__).resolve().parents[1]
 CODES = {("Carbon dioxide, non-fossil", "air", "unspecified", "kilogram"): "nonfossil-code"}
@@ -473,8 +473,8 @@ class IntegrationTests(unittest.TestCase):
     def test_native_checkpoint_and_mapping_survive_split(self):
         import gc
         from premise.inventory_store import create_inventory_store
-        from premise_compat import open_inventory_store
-        import por_supplier_linking as linking
+        from lca_transience.integration.premise_compat import open_inventory_store
+        from lca_transience.cases.por import por_supplier_linking as linking
         db,spec=fixture()
         for ds in db:
             ds['exchanges'].insert(0,dict(type='production',name=ds['name'],product=ds['reference product'],
@@ -597,7 +597,7 @@ class IntegrationTests(unittest.TestCase):
         pathways=next(s for s in cells if 'if create_db_package:' in s and 'attach_por_pathways_export' in s)
         self.assertLess(pathways.index('attach_por_supplier_linking(ndb.datapackage'),pathways.index('attach_por_carbon_emissions(ndb.datapackage'))
         self.assertLess(pathways.index('attach_por_carbon_emissions(ndb.datapackage'),pathways.index('attach_por_pathways_export(ndb'))
-        bw=next(s for s in cells if 'if create_dbs:' in s and 'attach_por_supplier_linking(ndb,' in s)
+        bw="\n".join(s for s in cells if 'if create_dbs:' in s)
         self.assertLess(bw.index('attach_por_supplier_linking(ndb,'),bw.index('attach_por_carbon_emissions(ndb,'))
         self.assertLess(bw.index('attach_por_carbon_emissions(ndb,'),bw.index('ndb.update()'))
 

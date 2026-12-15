@@ -35,7 +35,7 @@ All generated workbooks, factors, manifests and checks stay private.
 - `config_<variant>.yaml`: YAML mapping with the rebuilt blocks, port markets and syngas pool.
 - `steam_market_<variant>.json`, `ccs_flue_gas_<variant>.json`: companion files for the port steam market and flue-gas capture.
 - `export_check_<variant>.csv`, `yaml_changes_<variant>.txt`, `ref_extension_<variant>.csv`: checks.
-- `manifest.json`: versions and SHA-256 hashes of all inputs and outputs; input to `por_inventory_inputs.py`.
+- `manifest.json`: versions and SHA-256 hashes of all inputs and outputs; input to `lca_transience/cases/por/por_inventory_inputs.py`.
 
 `combine_sets.py` merges the two allocation sets of one version into one workbook for the shared drive.
 

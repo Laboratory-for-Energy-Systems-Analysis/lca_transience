@@ -14,7 +14,7 @@ from unittest.mock import patch
 
 import yaml
 
-from premise_compat import (
+from lca_transience.integration.premise_compat import (
     PATHWAYS_MAPPING_GUARD_VERSION,
     install_premise_pathways_mapping_fix,
     pathways_activity_mapping_views,

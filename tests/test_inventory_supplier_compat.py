@@ -12,8 +12,8 @@ import unittest
 
 import yaml
 
-import inventory_supplier_compat as compat
-from supplier_resolution import dataset_key, exchange_key
+from lca_transience.suppliers import inventory_supplier_compat as compat
+from lca_transience.suppliers.supplier_resolution import dataset_key, exchange_key
 
 
 def supplier(name="photovoltaic commercial", product="electricity, medium voltage", location="MA"):

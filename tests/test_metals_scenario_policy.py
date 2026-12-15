@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from metals_scenario_policy import (
+from lca_transience.circularity.metals_scenario_policy import (
     MetalSteelPolicy, MetalPolicyError, MissingMetalSupplierError,
     StaleMetalPolicyError, apply_database, classify_supply,
     is_policy_market, plan_database,
@@ -73,12 +73,12 @@ class MetalPolicyTests(unittest.TestCase):
         class ForbiddenSource:
             def __iter__(self):
                 raise AssertionError("Native baseline must not load unused source recipes")
-        with patch("metals_scenario_policy._supplier_index", side_effect=AssertionError("Unused supplier index")):
+        with patch("lca_transience.circularity.metals_scenario_policy._supplier_index", side_effect=AssertionError("Unused supplier index")):
             plan = plan_database(inventory(market()), policy(), scenario={"year": 2050}, source_database=ForbiddenSource())
         self.assertEqual(plan.changes, ())
 
     def test_already_satisfied_case_does_not_build_supplier_index(self):
-        with patch("metals_scenario_policy._supplier_index", side_effect=AssertionError("Unused supplier index")):
+        with patch("lca_transience.circularity.metals_scenario_policy._supplier_index", side_effect=AssertionError("Unused supplier index")):
             plan = plan_database(inventory(market()), policy("high_recycling"), scenario={"year": 2025})
         self.assertEqual(plan.changes, ())
 

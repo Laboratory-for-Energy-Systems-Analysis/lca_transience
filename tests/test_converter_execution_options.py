@@ -19,7 +19,7 @@ SPEC.loader.exec_module(converter)
 
 class ExecutionOptions(unittest.TestCase):
     def test_disabled_port_flows_never_call_extension(self):
-        with TemporaryDirectory() as tmp,patch('por_market_variables.extend_port_market_variables',
+        with TemporaryDirectory() as tmp,patch('lca_transience.cases.por.por_market_variables.extend_port_market_variables',
                 side_effect=AssertionError('Disabled extension was called')):
             default,_,_=self.run_fixture(Path(tmp),write=False)
             disabled,_,_=self.run_fixture(Path(tmp),write=False,port_market_flows=False)
@@ -28,7 +28,7 @@ class ExecutionOptions(unittest.TestCase):
     def test_market_flow_files_are_tagged_inside_selected_destination(self):
         def extend(frame,sources):
             return {'data':frame,'row_directions':pd.DataFrame([{'direction':'production'}])}
-        with TemporaryDirectory() as tmp,patch('por_market_variables.extend_port_market_variables',side_effect=extend):
+        with TemporaryDirectory() as tmp,patch('lca_transience.cases.por.por_market_variables.extend_port_market_variables',side_effect=extend):
             destination=Path(tmp)/'outputs'
             result,_,_=self.run_fixture(Path(tmp),port_market_flows=True,output_dir=destination,output_tag='check')
             path=result['market_tables']['row_directions']
@@ -40,7 +40,7 @@ class ExecutionOptions(unittest.TestCase):
         def extend(frame,sources):
             calls.append(set(sources))
             return {'data':frame,'row_directions':pd.DataFrame([{'direction':'production'}])}
-        with TemporaryDirectory() as tmp,patch('por_market_variables.extend_port_market_variables',side_effect=extend):
+        with TemporaryDirectory() as tmp,patch('lca_transience.cases.por.por_market_variables.extend_port_market_variables',side_effect=extend):
             destination=Path(tmp)/'never-written'
             result,_,_=self.run_fixture(Path(tmp),write=False,port_market_flows=True,output_dir=destination)
             self.assertEqual(calls,[{'CL','OCE'}])

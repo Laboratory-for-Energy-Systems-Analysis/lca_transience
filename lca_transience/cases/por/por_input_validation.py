@@ -43,7 +43,7 @@ def _check_membrane_variables(data, converter_audit, years):
             raise ValueError(f'Membrane source fingerprint mismatch: {scenario}')
         sheets[scenario] = pd.read_excel(path, sheet_name=[
             'production_volume', 'use_volume', 'transport_to_PoR', 'transport_from_PoR'])
-    from por_market_variables import extend_port_market_variables
+    from lca_transience.cases.por.por_market_variables import extend_port_market_variables
     physical_data = data.loc[~data['variables'].str.endswith('|inventory_basis')]
     expected = extend_port_market_variables(physical_data, sheets)
     expected_data = expected['data'].rename(columns={int(y): y for y in years})
@@ -100,7 +100,7 @@ def check_scenario_variables(config, scenario_csv, *, converter_audit=None):
         steam_audit = (converter_audit or {}).get('steam_market')
         if not steam_audit:
             raise ValueError('Inventory-basis steam variables require their dedicated source audit.')
-        from por_steam_market import quantities
+        from lca_transience.cases.por.por_steam_market import quantities
         sources = {scenario: {sheet: pd.read_excel(path, sheet_name=sheet)
                             for sheet in ('production_volume', 'use_volume')}
                    for scenario, path in converter_audit['port_market_flows']['source_files_by_scenario'].items()}

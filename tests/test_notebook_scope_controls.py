@@ -34,7 +34,8 @@ class NotebookScopeTests(unittest.TestCase):
         array.attrs["units"] = dict.fromkeys(variables, "Mt/yr")
         p = SimpleNamespace(scenarios=array, mapping={v: {"dataset": [
             {"name": "activity " + v, "reference product": "test product", "unit": "kilogram"}]} for v in variables})
-        return dict(scope=preset, p=p, pd=pd, np=np, re=re, display=Mock(), ASSESSMENT_SCOPE=scope,
+        from lca_transience.analysis.demand import select_demand_variables, steel_market_demand
+        return dict(select_demand_variables=select_demand_variables, steel_market_demand=steel_market_demand, scope=preset, p=p, pd=pd, np=np, re=re, display=Mock(), ASSESSMENT_SCOPE=scope,
                     PRODUCT_ALIASES=None, VARIABLES_OVERRIDE=None, exclude_obsolete_pbr=True,
                     production_mass_factor=production_mass_factor, STEEL_VIEW="market")
 
@@ -110,7 +111,7 @@ class NotebookScopeTests(unittest.TestCase):
         for scope, builds, expected in [("por_polymers", True, 1), ("european_steel", True, 0), ("por_polymers", False, 0)]:
             stage = Mock(return_value={"source_path": "test", "sha256": "test", "manifest_path": "test"})
             ns = dict(ASSESSMENT_SCOPE=scope, create_dbs=builds, create_db_package=False,
-                      stage_itom_inventory=stage, print=lambda *args: None)
+                      por_prepared_inputs=None, stage_itom_inventory=stage, print=lambda *args: None)
             exec(compile(ast.Module(body=[node], type_ignores=[]), "stage-scope", "exec"), ns)
             self.assertEqual(stage.call_count, expected)
 
@@ -138,8 +139,15 @@ class ScopeFigureTests(unittest.TestCase):
         self.directory.mkdir(parents=True)
         self.ns = dict(np=np, pd=pd, mpl=matplotlib, plt=plt, re=re, Path=Path,
                        display=Mock(), save_figure=Mock(side_effect=lambda fig, path, **kw: Path(path)))
-        source = next("".join(c["source"]) for c in cells("2_calc_impacts.ipynb") if c.get("id") == "scope-impact-plot-functions")
-        exec(compile(source, "scope-plot-functions", "exec"), self.ns)
+        from unittest.mock import patch
+        from lca_transience.plotting import overview
+        for name in ("save_figure", "display"):
+            replacement = patch.object(overview, name, self.ns[name])
+            replacement.start()
+            self.addCleanup(replacement.stop)
+        self.ns.update(scope_plot_data=overview.scope_plot_data,
+                       plot_scope_impacts=overview.plot_scope_impacts,
+                       export_por_plot_data=overview.export_por_plot_data)
 
     def tearDown(self):
         self.directory.resolve().relative_to((ROOT / "tmp").resolve())

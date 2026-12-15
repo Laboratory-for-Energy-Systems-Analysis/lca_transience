@@ -157,3 +157,11 @@ ref_extension_*.csv
 yaml_changes*.txt
 config_itom_por_stage_based*.yaml
 !tests/test_inventory_builder.py
+
+# Notebook workflows and regression checks
+!tests/test_demand.py
+!docs/notebooks.md
+!docs/carbon_workflows.md
+!scripts/
+scripts/*
+!scripts/por_poster_figures.py

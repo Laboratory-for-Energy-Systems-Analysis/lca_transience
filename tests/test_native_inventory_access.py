@@ -8,7 +8,7 @@ import json
 import tempfile
 import unittest
 
-from premise_compat import (
+from lca_transience.integration.premise_compat import (
     capture_updated_stores, checkpoint_token, iter_activity_metadata,
     legacy_delta_base_columnar_scope, open_inventory_store,
 )

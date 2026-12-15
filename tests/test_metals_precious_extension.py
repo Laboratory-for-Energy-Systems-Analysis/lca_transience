@@ -9,7 +9,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from metals_scenario_policy import (
+from lca_transience.circularity.metals_scenario_policy import (
     MetalPolicyError, MetalSteelPolicy, apply_database, classify_supply,
     plan_database,
 )

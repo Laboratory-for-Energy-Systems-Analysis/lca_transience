@@ -2,7 +2,7 @@
 from copy import deepcopy
 import unittest
 import yaml
-import por_carbon_emissions as a
+from lca_transience.cases.por import por_carbon_emissions as a
 
 
 def fixture(technology="MTA", mode=1, allocation="energy"):
@@ -54,7 +54,7 @@ class AllocatedOrigins(unittest.TestCase):
         db,spec=fixture('MTO');spec['policy']['processes']['synthetic_mass']=dict(name_fragment='synthetic mass',yields={'ethylene':.35})
         mass=deepcopy(db[3]);mass['name']='ethylene production, synthetic mass'
         mass['exchanges'][0]['amount']=1/.35
-        from carbon_accounting import _itom_formula_fraction as c
+        from lca_transience.analysis.carbon_accounting import _itom_formula_fraction as c
         mass['exchanges'][1]['amount']=(c('CH4O')-.35*c('C2H4'))/c('CO2')/.35
         db.append(mass);spec['active'].add(mass['name']);spec['declared'].add(mass['name'])
         _,report=plan(db,spec)

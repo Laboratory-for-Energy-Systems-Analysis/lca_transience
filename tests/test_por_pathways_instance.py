@@ -14,7 +14,7 @@ from unittest.mock import Mock, patch
 
 import yaml
 
-import por_supplier_linking as linking
+from lca_transience.cases.por import por_supplier_linking as linking
 
 
 def installed_mapper():

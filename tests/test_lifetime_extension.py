@@ -10,8 +10,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-import lifetime_extension as lifetime
-from por_scenario_inputs import fresh_scenario_definitions
+from lca_transience.circularity import lifetime_extension as lifetime
+from lca_transience.cases.por.por_scenario_inputs import fresh_scenario_definitions
 from tests import test_por_classifications as classification_fixtures
 
 
@@ -293,8 +293,8 @@ class NativeLifetimeTests(unittest.TestCase):
         builder = SimpleNamespace(scenarios=[{"model": "remind", "year": 2050, "_inventory_store": store}],
                                   _certify_scenario_store=lambda *args, **kwargs: calls.append(kwargs))
         with tempfile.TemporaryDirectory() as directory, \
-             patch("por_supplier_linking._inventory_store_api", return_value=self.api), \
-             patch("por_supplier_linking._inventory_validation_api", return_value=validation):
+             patch("lca_transience.cases.por.por_supplier_linking._inventory_store_api", return_value=self.api), \
+             patch("lca_transience.cases.por.por_supplier_linking._inventory_validation_api", return_value=validation):
             reports = lifetime.apply_lifetime_extension(builder, policy=lifetime.load_lifetime_policy(.2),
                                                         report_dir=directory, verbose=False)
             result = builder.scenarios[0]["_inventory_store"]
@@ -317,8 +317,8 @@ class NativeLifetimeTests(unittest.TestCase):
             original = store.checkpoint(Path(directory) / "original.inventory-store")
             builder = SimpleNamespace(scenarios=[{"model": "remind", "year": 2050, "_inventory_checkpoint": original}],
                                       _certify_scenario_store=lambda *args, **kwargs: None)
-            with patch("por_supplier_linking._inventory_store_api", return_value=self.api), \
-                 patch("por_supplier_linking._inventory_validation_api", return_value=validation):
+            with patch("lca_transience.cases.por.por_supplier_linking._inventory_store_api", return_value=self.api), \
+                 patch("lca_transience.cases.por.por_supplier_linking._inventory_validation_api", return_value=validation):
                 reports = lifetime.apply_lifetime_extension(builder, policy=lifetime.load_lifetime_policy(.2),
                                                             report_dir=directory, verbose=False)
             modified = builder.scenarios[0]["_inventory_checkpoint"]
@@ -365,9 +365,9 @@ class NativeLifetimeTests(unittest.TestCase):
         calls = []
         builder = SimpleNamespace(_certify_scenario_store=lambda *args, **kwargs: None)
         with tempfile.TemporaryDirectory() as directory, \
-             patch("por_supplier_linking._inventory_store_api", return_value=self.api), \
-             patch("por_supplier_linking._inventory_validation_api", return_value=validation), \
-             patch("por_supplier_linking._certify_linked_store", side_effect=lambda *args: calls.append(args)):
+             patch("lca_transience.cases.por.por_supplier_linking._inventory_store_api", return_value=self.api), \
+             patch("lca_transience.cases.por.por_supplier_linking._inventory_validation_api", return_value=validation), \
+             patch("lca_transience.cases.por.por_supplier_linking._certify_linked_store", side_effect=lambda *args: calls.append(args)):
             lifetime._stage_native(builder, {"year": 2050, "_inventory_store": store},
                                    lifetime.load_lifetime_policy(.2), Path(directory))
         self.assertEqual(calls[0][4].baseline_cycles, frozenset({whole_cycle, target_cycle}))

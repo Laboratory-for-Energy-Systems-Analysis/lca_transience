@@ -10,13 +10,13 @@ import uuid
 import tempfile
 import unittest
 
-from por_supplier_linking import (
+from lca_transience.cases.por.por_supplier_linking import (
     PorLinkingPolicy, SupplierLinkingError, apply_por_supplier_linking,
     attach_por_supplier_linking, dataset_key, exchange_key, link_por_database,
     install_por_export_geography_guard, _register_policy,
     LINKING_POLICY_VERSION,
 )
-from premise_compat import disable_legacy_por_regionalization
+from lca_transience.integration.premise_compat import disable_legacy_por_regionalization
 
 
 def activity(name, product, location="NL", exchanges=None, unit="kilogram"):

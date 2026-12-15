@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from por_scenario_inputs import fresh_scenario_definitions
+from lca_transience.cases.por.por_scenario_inputs import fresh_scenario_definitions
 
 
 class OpaqueResource:
@@ -34,7 +34,7 @@ class FreshScenarioInputsTest(unittest.TestCase):
             return original_import(name, *args, **kwargs)
 
         spec = importlib.util.spec_from_file_location(
-            "isolated_scenario_inputs", Path(__file__).resolve().parents[1] / "por_scenario_inputs.py"
+            "isolated_scenario_inputs", Path(__file__).resolve().parents[1] / "lca_transience/cases/por/por_scenario_inputs.py"
         )
         module = importlib.util.module_from_spec(spec)
         with patch("builtins.__import__", side_effect=checked_import):

@@ -725,7 +725,7 @@ def write_carbon_outputs(tables, output_root, *, source_paths=(), assumptions=No
 # Read-only ITOM and inventory source adapters.
 """Read-only ITOM adapters for the optional physical carbon workflows.
 
-This fragment is merged into carbon_accounting.py by the parent implementation.
+This fragment is merged into lca_transience/analysis/carbon_accounting.py by the parent implementation.
 All source paths are read-only. Inferred carbon mixing never changes inventories.
 """
 
@@ -1065,7 +1065,7 @@ def audit_carbon_inventory_workbook(path):
 def carbon_workflow_preflight(config_path=None):
     """Read and validate the additional workflow's connected source files."""
     import yaml
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[2]
     path = (root / "configuration_file/carbon_workflows.yaml" if config_path is None
             else Path(config_path).expanduser().resolve())
     settings = yaml.safe_load(path.read_text(encoding="utf-8"))

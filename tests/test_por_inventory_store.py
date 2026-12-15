@@ -19,7 +19,7 @@ import unittest
 from unittest.mock import patch
 import uuid
 
-from por_supplier_linking import apply_por_supplier_linking, attach_por_supplier_linking, SupplierLinkingError, PorLinkingPolicy
+from lca_transience.cases.por.por_supplier_linking import apply_por_supplier_linking, attach_por_supplier_linking, SupplierLinkingError, PorLinkingPolicy
 from tests.test_por_supplier_linking import activity, basic_database, feed, policy
 
 
@@ -103,8 +103,8 @@ class StoreCompatibilityTest(unittest.TestCase):
         validation = SimpleNamespace(ValidationIntent=SimpleNamespace,
                                      inventory_baseline_snapshot=lambda store: ({}, frozenset()),
                                      inventory_cycle_signatures=lambda store: frozenset())
-        with patch("por_supplier_linking._inventory_store_api", return_value=api), patch(
-                "por_supplier_linking._inventory_validation_api", return_value=validation):
+        with patch("lca_transience.cases.por.por_supplier_linking._inventory_store_api", return_value=api), patch(
+                "lca_transience.cases.por.por_supplier_linking._inventory_validation_api", return_value=validation):
             return apply_por_supplier_linking(builder, policy=policy(), report_dir=Path(directory) / "reports",
                                               verbose=False)
 
@@ -244,7 +244,7 @@ class StoreCompatibilityTest(unittest.TestCase):
         calls = []
         builder.update = lambda **kwargs: calls.append(kwargs) or "native update result"
         with tempfile.TemporaryDirectory() as directory, patch(
-                "por_supplier_linking._inventory_store_api", return_value=SimpleNamespace(InventoryStore=FakeStore)):
+                "lca_transience.cases.por.por_supplier_linking._inventory_store_api", return_value=SimpleNamespace(InventoryStore=FakeStore)):
             attach_por_supplier_linking(builder, policy=policy(), report_dir=Path(directory) / "reports",
                                        install_support=False, verbose=False)
             self.assertEqual(builder.update(persist=False), "native update result")
@@ -367,7 +367,7 @@ class NativeStoreIntegrationTest(unittest.TestCase):
             mapping = api._compact_scenario_mapping({"Petchem": {"FE_PPP": [store._state.activities[0]]}}, store, original)
             definition = scenario(_inventory_checkpoint=original, _inventory_export_handoff=store, mapping=mapping)
             builder = SimpleNamespace(scenarios=[definition])
-            with patch("por_supplier_linking._inventory_store_api", return_value=api):
+            with patch("lca_transience.cases.por.por_supplier_linking._inventory_store_api", return_value=api):
                 apply_por_supplier_linking(builder, policy=policy(), report_dir=Path(directory) / "reports", verbose=False)
             updated = builder.scenarios[0]
             self.assertNotEqual(updated["_inventory_checkpoint"], original)
@@ -392,7 +392,7 @@ class NativeStoreIntegrationTest(unittest.TestCase):
             gc.collect()  # Release native Windows memory maps before temp cleanup.
 
     def test_itom_country_market_recipes_are_certified_and_survive_native_checkpoint_export(self):
-        from por_supplier_linking import apply_itom_steel_country_market_aggregation
+        from lca_transience.cases.por.por_supplier_linking import apply_itom_steel_country_market_aggregation
         from tests.test_itom_steel_conversion import country_mix_scenario, country_market_database
         api, validation = self.api, self.validation
         data = country_market_database()[:-1]
@@ -415,8 +415,8 @@ class NativeStoreIntegrationTest(unittest.TestCase):
                     scene["_inventory_store"] = original
                     scene["mapping"] = {"steel": {"Production|Steel": [original._state.activities[0]]}}
                 builder = self.validating_builder([scene])
-                with patch("por_supplier_linking._inventory_store_api", return_value=api), patch(
-                        "por_supplier_linking._inventory_validation_api", return_value=validation):
+                with patch("lca_transience.cases.por.por_supplier_linking._inventory_store_api", return_value=api), patch(
+                        "lca_transience.cases.por.por_supplier_linking._inventory_validation_api", return_value=validation):
                     reports = apply_itom_steel_country_market_aggregation(
                         builder, report_dir=Path(directory) / "reports", verbose=False)
                 self.assertEqual(reports[0]["changed_markets"], 2)
@@ -474,8 +474,8 @@ class NativeStoreIntegrationTest(unittest.TestCase):
                          "GRAPH.NEW_FORBIDDEN_CYCLE"} <= {issue.rule_id for issue in broad.errors})
         before = validation.inventory_activity_fingerprints(original)
         builder = self.validating_builder([scenario(_inventory_store=original)])
-        with tempfile.TemporaryDirectory() as directory, patch("por_supplier_linking._inventory_store_api", return_value=api), patch(
-                "por_supplier_linking._inventory_validation_api", return_value=validation):
+        with tempfile.TemporaryDirectory() as directory, patch("lca_transience.cases.por.por_supplier_linking._inventory_store_api", return_value=api), patch(
+                "lca_transience.cases.por.por_supplier_linking._inventory_validation_api", return_value=validation):
             reports = apply_por_supplier_linking(builder, policy=policy(), report_dir=Path(directory) / "reports", verbose=False)
         updated = builder.scenarios[0]
         report = validation.ValidationReport.from_dict(updated["_validation_report"])
@@ -505,8 +505,8 @@ class NativeStoreIntegrationTest(unittest.TestCase):
             source_reader = api.InventoryStore.open(checkpoint)
             original_loss = deepcopy(dict(source_reader.materialize()[0]["exchanges"][1]))
             builder = self.validating_builder([scenario(_inventory_checkpoint=checkpoint)])
-            with patch("por_supplier_linking._inventory_store_api", return_value=api), patch(
-                    "por_supplier_linking._inventory_validation_api", return_value=validation):
+            with patch("lca_transience.cases.por.por_supplier_linking._inventory_store_api", return_value=api), patch(
+                    "lca_transience.cases.por.por_supplier_linking._inventory_validation_api", return_value=validation):
                 reports = apply_por_supplier_linking(
                     builder, policy=selected_policy, report_dir=Path(directory) / "reports", verbose=False,
                 )
@@ -572,8 +572,8 @@ class NativeStoreIntegrationTest(unittest.TestCase):
                 before = validation.inventory_activity_fingerprints(original)
                 builder = self.validating_builder([scenario(_inventory_store=original)])
                 with tempfile.TemporaryDirectory() as directory, patch(
-                        "por_supplier_linking._inventory_store_api", return_value=api), patch(
-                        "por_supplier_linking._inventory_validation_api", return_value=validation):
+                        "lca_transience.cases.por.por_supplier_linking._inventory_store_api", return_value=api), patch(
+                        "lca_transience.cases.por.por_supplier_linking._inventory_validation_api", return_value=validation):
                     with self.assertRaisesRegex(SupplierLinkingError, "Direct self-supply"):
                         apply_por_supplier_linking(builder, policy=chosen_policy,
                                                    report_dir=Path(directory) / "reports", verbose=False)
@@ -589,8 +589,8 @@ class NativeStoreIntegrationTest(unittest.TestCase):
                                      "unit": "kilogram", "location": "NL", "type": "technosphere", "amount": .1})
         original = api.create_inventory_store(data, scenario_identity="CL")
         builder = self.validating_builder([scenario(_inventory_store=original)])
-        with tempfile.TemporaryDirectory() as directory, patch("por_supplier_linking._inventory_store_api", return_value=api), patch(
-                "por_supplier_linking._inventory_validation_api", return_value=validation):
+        with tempfile.TemporaryDirectory() as directory, patch("lca_transience.cases.por.por_supplier_linking._inventory_store_api", return_value=api), patch(
+                "lca_transience.cases.por.por_supplier_linking._inventory_validation_api", return_value=validation):
             with self.assertRaisesRegex(SupplierLinkingError, "new technosphere cycle"):
                 apply_por_supplier_linking(builder, policy=policy(), report_dir=Path(directory) / "reports", verbose=False)
         self.assertIs(builder.scenarios[0]["_inventory_store"], original)
@@ -602,8 +602,8 @@ class NativeStoreIntegrationTest(unittest.TestCase):
         data[0]["exchanges"].append(dict(data[0]["exchanges"][1]))
         original = api.create_inventory_store(data, scenario_identity="CL")
         builder = self.validating_builder([scenario(_inventory_store=original)])
-        with tempfile.TemporaryDirectory() as directory, patch("por_supplier_linking._inventory_store_api", return_value=api), patch(
-                "por_supplier_linking._inventory_validation_api", return_value=validation):
+        with tempfile.TemporaryDirectory() as directory, patch("lca_transience.cases.por.por_supplier_linking._inventory_store_api", return_value=api), patch(
+                "lca_transience.cases.por.por_supplier_linking._inventory_validation_api", return_value=validation):
             reports = apply_por_supplier_linking(builder, policy=policy(), report_dir=Path(directory) / "reports", verbose=False)
         report = validation.ValidationReport.from_dict(builder.scenarios[0]["_validation_report"])
         self.assertFalse(report.errors)
@@ -619,9 +619,9 @@ class NativeStoreIntegrationTest(unittest.TestCase):
         def introduce_duplicate(database, linked, audit):
             linked[0]["exchanges"].append(dict(linked[0]["exchanges"][1]))
             return 0
-        with tempfile.TemporaryDirectory() as directory, patch("por_supplier_linking._inventory_store_api", return_value=api), patch(
-                "por_supplier_linking._inventory_validation_api", return_value=validation), patch(
-                "por_supplier_linking._preserve_relinked_source_components", side_effect=introduce_duplicate):
+        with tempfile.TemporaryDirectory() as directory, patch("lca_transience.cases.por.por_supplier_linking._inventory_store_api", return_value=api), patch(
+                "lca_transience.cases.por.por_supplier_linking._inventory_validation_api", return_value=validation), patch(
+                "lca_transience.cases.por.por_supplier_linking._preserve_relinked_source_components", side_effect=introduce_duplicate):
             with self.assertRaises(SupplierLinkingError) as caught:
                 apply_por_supplier_linking(builder, policy=policy(), report_dir=Path(directory) / "reports", verbose=False)
         self.assertIn("exchange count", str(caught.exception))
@@ -634,8 +634,8 @@ class NativeStoreIntegrationTest(unittest.TestCase):
         data[0]["exchanges"].append(dict(data[0]["exchanges"][1], name="market for methanol (por)", location="NL"))
         original = api.create_inventory_store(data, scenario_identity="CL")
         builder = self.validating_builder([scenario(_inventory_store=original)])
-        with tempfile.TemporaryDirectory() as directory, patch("por_supplier_linking._inventory_store_api", return_value=api), patch(
-                "por_supplier_linking._inventory_validation_api", return_value=validation):
+        with tempfile.TemporaryDirectory() as directory, patch("lca_transience.cases.por.por_supplier_linking._inventory_store_api", return_value=api), patch(
+                "lca_transience.cases.por.por_supplier_linking._inventory_validation_api", return_value=validation):
             reports = apply_por_supplier_linking(builder, policy=policy(), report_dir=Path(directory) / "reports", verbose=False)
         feeds = builder.scenarios[0]["_inventory_store"].materialize()[0]["exchanges"][1:]
         self.assertEqual([e["amount"] for e in feeds], [2, 2])
@@ -659,8 +659,8 @@ class NativeStoreIntegrationTest(unittest.TestCase):
         data.append(background)
         original = api.create_inventory_store(data, scenario_identity="CL")
         builder = self.validating_builder([scenario(_inventory_store=original)])
-        with tempfile.TemporaryDirectory() as directory, patch("por_supplier_linking._inventory_store_api", return_value=api), patch(
-                "por_supplier_linking._inventory_validation_api", return_value=validation):
+        with tempfile.TemporaryDirectory() as directory, patch("lca_transience.cases.por.por_supplier_linking._inventory_store_api", return_value=api), patch(
+                "lca_transience.cases.por.por_supplier_linking._inventory_validation_api", return_value=validation):
             reports = apply_por_supplier_linking(builder, policy=policy(), report_dir=Path(directory) / "reports", verbose=False)
         self.assertEqual(reports[0]["native_validation_background_cycle_reconfigurations"], 1)
         self.assertEqual(reports[0]["native_validation_new_cycles"], 0)
@@ -677,8 +677,8 @@ class NativeStoreIntegrationTest(unittest.TestCase):
         generation = original.generation
         fingerprint = validation.inventory_store_fingerprint(original)
         builder = self.validating_builder([scenario(_inventory_store=original)])
-        with tempfile.TemporaryDirectory() as directory, patch("por_supplier_linking._inventory_store_api", return_value=api), patch(
-                "por_supplier_linking._inventory_validation_api", return_value=validation):
+        with tempfile.TemporaryDirectory() as directory, patch("lca_transience.cases.por.por_supplier_linking._inventory_store_api", return_value=api), patch(
+                "lca_transience.cases.por.por_supplier_linking._inventory_validation_api", return_value=validation):
             reports = apply_por_supplier_linking(builder, policy=PorLinkingPolicy.from_files(),
                                                 report_dir=Path(directory) / "reports", verbose=False)
         self.assertEqual(original.generation, generation)

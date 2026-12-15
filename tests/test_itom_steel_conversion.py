@@ -20,7 +20,8 @@ import numpy as np
 import pandas as pd
 import pycountry
 import yaml
-import por_scenario_inputs as scenario_inputs
+from lca_transience.cases.steel import markets
+from lca_transience.cases.por import por_scenario_inputs as scenario_inputs
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -447,7 +448,7 @@ class EuropeanCountryMarketLinkingTests(unittest.TestCase):
         source = country_market_iamc()
         unrelated = source.assign(scenario="unrelated", model="other_model")
         unrelated.loc[:, ["2025", "2050"]] *= 1000.
-        spec = scenario_inputs.load_itom_steel_country_mix(country_mix_scenario(pd.concat([source, unrelated])))
+        spec = markets.load_itom_steel_country_mix(country_mix_scenario(pd.concat([source, unrelated])))
         self.assertEqual(spec["model"], "itom-steel")
         self.assertEqual(spec["scenario"], "test")
         self.assertEqual(spec["region"], "RER")
@@ -458,7 +459,7 @@ class EuropeanCountryMarketLinkingTests(unittest.TestCase):
         self.assertEqual(spec["markets"], STEEL_MARKETS)
 
     def test_intermediate_year_interpolates_national_volumes_before_normalizing(self):
-        spec = scenario_inputs.load_itom_steel_country_mix(country_mix_scenario(year=2030))
+        spec = markets.load_itom_steel_country_mix(country_mix_scenario(year=2030))
         self.assertAlmostEqual(spec["country_volumes"]["DE"], 176.)
         self.assertAlmostEqual(spec["country_volumes"]["AT"], 104.)
         self.assertAlmostEqual(spec["total"], 280.)
@@ -466,22 +467,22 @@ class EuropeanCountryMarketLinkingTests(unittest.TestCase):
         self.assertNotAlmostEqual(spec["weights"]["DE"], .2 + .2 * (.8 - .2))
 
     def test_outside_year_bounds_use_one_coherent_endpoint(self):
-        first = scenario_inputs.load_itom_steel_country_mix(country_mix_scenario(year=2020))
-        last = scenario_inputs.load_itom_steel_country_mix(country_mix_scenario(year=2060))
+        first = markets.load_itom_steel_country_mix(country_mix_scenario(year=2020))
+        last = markets.load_itom_steel_country_mix(country_mix_scenario(year=2060))
         self.assertEqual(first["weights"], {"AT": .8, "DE": .2})
         self.assertEqual(last["weights"], {"AT": .2, "DE": .8})
         self.assertEqual(first["effective_year"], 2025)
         self.assertEqual(last["effective_year"], 2050)
 
     def test_undeclared_packages_and_zero_production_are_explicit(self):
-        self.assertIsNone(scenario_inputs.load_itom_steel_country_mix(country_mix_scenario(declaration=False)))
+        self.assertIsNone(markets.load_itom_steel_country_mix(country_mix_scenario(declaration=False)))
         source = country_market_iamc()
         source.loc[:, ["2025", "2050"]] = 0.
-        spec = scenario_inputs.load_itom_steel_country_mix(country_mix_scenario(source))
+        spec = markets.load_itom_steel_country_mix(country_mix_scenario(source))
         self.assertEqual(spec["status"], "no_european_production")
         self.assertEqual(spec["weights"], {})
         self.assertEqual(spec["total"], 0.)
-        linked, receipt, changed = scenario_inputs.plan_itom_steel_country_markets([], spec)
+        linked, receipt, changed = markets.plan_itom_steel_country_markets([], spec)
         self.assertEqual(linked, [])
         self.assertFalse(changed)
 
@@ -493,7 +494,7 @@ class EuropeanCountryMarketLinkingTests(unittest.TestCase):
             invalid.loc[country_mask, "2025"] = value
             with self.subTest(value=value):
                 with self.assertRaises(ValueError):
-                    scenario_inputs.load_itom_steel_country_mix(country_mix_scenario(invalid))
+                    markets.load_itom_steel_country_mix(country_mix_scenario(invalid))
         duplicate = pd.concat([source, source.loc[country_mask]], ignore_index=True)
         inconsistent = source.copy()
         inconsistent.loc[inconsistent.region.eq("RER") & inconsistent.variables.eq("Production|Steel"), "2025"] = 200.
@@ -504,13 +505,13 @@ class EuropeanCountryMarketLinkingTests(unittest.TestCase):
         for invalid in (duplicate, inconsistent, invalid_region, wrong_unit):
             with self.subTest(invalid=invalid.to_dict("records")):
                 with self.assertRaises(ValueError):
-                    scenario_inputs.load_itom_steel_country_mix(country_mix_scenario(invalid))
+                    markets.load_itom_steel_country_mix(country_mix_scenario(invalid))
 
     def test_rer_buys_same_grade_national_markets_and_retains_national_footprints(self):
-        spec = scenario_inputs.load_itom_steel_country_mix(country_mix_scenario())
+        spec = markets.load_itom_steel_country_mix(country_mix_scenario())
         database = country_market_database()
         before = deepcopy(database)
-        linked, receipt, changed = scenario_inputs.plan_itom_steel_country_markets(database, spec)
+        linked, receipt, changed = markets.plan_itom_steel_country_markets(database, spec)
         self.assertEqual(database, before, "Planning must not mutate the scenario before validation")
         self.assertEqual(set(changed), {0, 3})
         for position in changed:
@@ -550,16 +551,16 @@ class EuropeanCountryMarketLinkingTests(unittest.TestCase):
             self.assertEqual(linked[position], before[position])
 
     def test_zero_weight_country_does_not_require_an_unproduced_national_market(self):
-        spec = scenario_inputs.load_itom_steel_country_mix(country_mix_scenario())
+        spec = markets.load_itom_steel_country_mix(country_mix_scenario())
         self.assertIn("FI", spec["country_volumes"])
         self.assertNotIn("FI", spec["weights"])
-        linked, _, _ = scenario_inputs.plan_itom_steel_country_markets(country_market_database(), spec)
+        linked, _, _ = markets.plan_itom_steel_country_markets(country_market_database(), spec)
         for dataset in linked:
             if dataset["location"] == "RER" and dataset["name"] in {m["name"] for m in STEEL_MARKETS}:
                 self.assertFalse(any(e.get("location") == "FI" for e in dataset["exchanges"]))
 
     def test_positive_missing_duplicate_or_wrong_grade_national_market_fails_transactionally(self):
-        spec = scenario_inputs.load_itom_steel_country_mix(country_mix_scenario())
+        spec = markets.load_itom_steel_country_mix(country_mix_scenario())
         source = country_market_database()
         missing = source[:1] + source[2:]
         duplicate = source + [deepcopy(source[1])]
@@ -569,28 +570,28 @@ class EuropeanCountryMarketLinkingTests(unittest.TestCase):
             before = deepcopy(invalid)
             with self.subTest(kind=len(invalid)):
                 with self.assertRaises(ValueError):
-                    scenario_inputs.plan_itom_steel_country_markets(invalid, spec)
+                    markets.plan_itom_steel_country_markets(invalid, spec)
                 self.assertEqual(invalid, before)
 
     def test_stale_national_production_volume_is_rejected_and_float32_rounding_is_allowed(self):
-        spec = scenario_inputs.load_itom_steel_country_mix(country_mix_scenario())
+        spec = markets.load_itom_steel_country_mix(country_mix_scenario())
         source = country_market_database()
         source[1]["exchanges"][0]["production volume"] = 200.
         with self.assertRaises(ValueError):
-            scenario_inputs.plan_itom_steel_country_markets(source, spec)
-        spec = scenario_inputs.load_itom_steel_country_mix(country_mix_scenario(year=2030))
+            markets.plan_itom_steel_country_markets(source, spec)
+        spec = markets.load_itom_steel_country_mix(country_mix_scenario(year=2030))
         source = country_market_database({"DE": 176., "AT": 104.})
         for dataset in source:
             for exchange in dataset["exchanges"]:
                 if "production volume" in exchange:
                     exchange["production volume"] = float(np.float32(exchange["production volume"]))
-        linked, _, changed = scenario_inputs.plan_itom_steel_country_markets(source, spec)
+        linked, _, changed = markets.plan_itom_steel_country_markets(source, spec)
         self.assertEqual(set(changed), {0, 3})
 
     def test_rer_country_market_replacement_is_idempotent(self):
-        spec = scenario_inputs.load_itom_steel_country_mix(country_mix_scenario())
-        first, _, _ = scenario_inputs.plan_itom_steel_country_markets(country_market_database(), spec)
-        second, _, changed = scenario_inputs.plan_itom_steel_country_markets(first, spec)
+        spec = markets.load_itom_steel_country_mix(country_mix_scenario())
+        first, _, _ = markets.plan_itom_steel_country_markets(country_market_database(), spec)
+        second, _, changed = markets.plan_itom_steel_country_markets(first, spec)
         self.assertEqual(second, first)
         self.assertFalse(changed)
 
@@ -619,14 +620,14 @@ class EuropeanCountryMarketExportTests(unittest.TestCase):
         return dict(country_mix_scenario(), database=country_market_database(), **{"applied functions": ["external"]})
 
     def test_existing_update_hook_also_handles_steel_without_por(self):
-        from por_supplier_linking import attach_por_supplier_linking
+        from lca_transience.cases.por.por_supplier_linking import attach_por_supplier_linking
         scene = country_mix_scenario()
         def native_update():
             scene.update(database=country_market_database(), **{"applied functions": ["external"]})
             return "native result"
         builder = SimpleNamespace(scenarios=[scene], update=native_update)
         policy = SimpleNamespace(verify_sources=lambda: None)
-        with mock.patch("por_supplier_linking.ROOT", self.directory):
+        with mock.patch("lca_transience.cases.por.por_supplier_linking.ROOT", self.directory):
             attach_por_supplier_linking(builder, policy=policy, install_support=False, verbose=False,
                 report_dir=self.directory / "por", load_database_func=self.load, dump_database_func=self.dump)
             self.assertEqual(builder.update(), "native result")
@@ -641,7 +642,7 @@ class EuropeanCountryMarketExportTests(unittest.TestCase):
         self.assertNotIn("itom steel market aggregation", fresh)
 
     def test_cache_roundtrip_and_repeated_application_do_not_lose_country_mix(self):
-        from por_supplier_linking import apply_itom_steel_country_market_aggregation as apply
+        from lca_transience.cases.por.por_supplier_linking import apply_itom_steel_country_market_aggregation as apply
         scene = self.scene()
         self.dump(scene)
         original = scene["database filepath"]
@@ -659,7 +660,7 @@ class EuropeanCountryMarketExportTests(unittest.TestCase):
         self.assertEqual(json.loads(Path(second[0]["report_path"]).read_text())["weights"], {"AT": .8, "DE": .2})
 
     def test_failure_never_publishes_partial_scenario_replacements(self):
-        from por_supplier_linking import apply_itom_steel_country_market_aggregation as apply
+        from lca_transience.cases.por.por_supplier_linking import apply_itom_steel_country_market_aggregation as apply
         first, second = self.scene(), self.scene()
         second["database"].pop(2)  # Missing the positive AT low-alloyed market.
         old_first, old_second = first["database"], second["database"]
@@ -671,7 +672,7 @@ class EuropeanCountryMarketExportTests(unittest.TestCase):
         self.assertNotIn("itom steel market aggregation", first)
 
     def test_installed_legacy_premise_cache_functions_export_the_country_recipe(self):
-        from por_supplier_linking import apply_itom_steel_country_market_aggregation as apply
+        from lca_transience.cases.por.por_supplier_linking import apply_itom_steel_country_market_aggregation as apply
         legacy = Path.home() / ".conda/envs/premise_pathways/Lib/site-packages/premise/utils.py"
         if not legacy.is_file():
             self.skipTest("Optional premise 2.3.8 environment not installed")
@@ -694,7 +695,7 @@ class EuropeanCountryMarketExportTests(unittest.TestCase):
         self.assertEqual({e["location"]: e["amount"] for e in supplies}, {"AT": .8, "DE": .2})
 
     def test_changed_or_incomplete_sources_fail_before_rewriting_inventory(self):
-        from por_supplier_linking import apply_itom_steel_country_market_aggregation as apply
+        from lca_transience.cases.por.por_supplier_linking import apply_itom_steel_country_market_aggregation as apply
         scene = self.scene()
         before = deepcopy(scene["database"])
         builder = SimpleNamespace(scenarios=[scene])

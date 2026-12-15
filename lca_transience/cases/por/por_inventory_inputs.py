@@ -11,10 +11,10 @@ import json
 from pathlib import Path
 import shutil
 
-from inventory_validation import check_inventory
-from por_input_validation import check_scenario_variables, sha256
+from lca_transience.core.inventory_validation import check_inventory
+from lca_transience.cases.por.por_input_validation import check_scenario_variables, sha256
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[3]
 
 
 def _manifest_file(folder, filename):
@@ -67,7 +67,7 @@ class PreparedInputs:
         return self
 
     def linking_policy(self):
-        from por_supplier_linking import PorLinkingPolicy
+        from lca_transience.cases.por.por_supplier_linking import PorLinkingPolicy
         self.verify()
         return PorLinkingPolicy.from_files(
             self.config_path, self.workbook_path, steam_plan_path=self.steam_plan_path)
@@ -76,7 +76,7 @@ class PreparedInputs:
         self.verify()
         if self.ccs_plan_path is None or not enabled:
             return False
-        from por_flue_gas_ccs import attach_capture
+        from lca_transience.cases.por.por_flue_gas_ccs import attach_capture
         return attach_capture(builder, plan_path=self.ccs_plan_path,
                               report_dir=self.directory / "audit" / stage / "ccs")
 

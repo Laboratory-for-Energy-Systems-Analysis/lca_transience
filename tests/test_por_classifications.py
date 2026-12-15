@@ -18,8 +18,8 @@ import zipfile
 
 import yaml
 
-import por_classifications as classifications
-from por_classifications import (
+from lca_transience.integration import por_classifications as classifications
+from lca_transience.integration.por_classifications import (
     capture_scenario_classifications,
     prepare_pathways_classifications, write_classification_snapshot, _project_reference_records,
 )
@@ -109,7 +109,7 @@ class ClassificationCaptureTest(unittest.TestCase):
         stale = MetadataOnlyStore([activity("wrong", "wrong")])
         definition = {"_inventory_checkpoint": "fixture.inventory-store", "_inventory_export_handoff": stale}
         api = SimpleNamespace(InventoryStore=SimpleNamespace(open=lambda path: proper))
-        with patch("por_classifications._inventory_store_api", return_value=api):
+        with patch("lca_transience.integration.por_classifications._inventory_store_api", return_value=api):
             snapshot = self.capture(SimpleNamespace(scenarios=[definition]))
         self.assertNotIn(("wrong", "wrong"), snapshot.classifications)
         self.assertEqual(set(definition), {"_inventory_checkpoint", "_inventory_export_handoff"})
@@ -323,8 +323,8 @@ class ClassificationRulesAndExportTest(unittest.TestCase):
         self.assertEqual(rows[0]["classifications"], {"CPC": "341: Chemical products"})
         self.assertEqual(set(hashes), {str(path.resolve())})
         self.assertNotIn("exchanges", rows[0])
-        with patch("por_classifications._bundled_reference_records", return_value=([], {})), patch(
-                "por_classifications._project_reference_records", return_value=(rows, hashes)):
+        with patch("lca_transience.integration.por_classifications._bundled_reference_records", return_value=([], {})), patch(
+                "lca_transience.integration.por_classifications._project_reference_records", return_value=(rows, hashes)):
             snapshot = capture_scenario_classifications(builder([activity("reviewed reference", "reviewed product")]), rules_path=None)
         self.assertEqual(snapshot.classifications[("reviewed reference", "reviewed product")]["CPC"], "341: Chemical products")
         self.assertEqual(snapshot.source_hashes, hashes)

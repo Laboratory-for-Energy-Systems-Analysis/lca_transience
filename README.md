@@ -23,6 +23,20 @@ Circular-economy measures are an explicit part of the framework. Waste-derived f
 > [!NOTE]
 > **Recommended modelling version: premise 2.5.5.** The current recycling comparisons use this version because its metal-resource correction distinguishes secondary recovery from primary extraction. Earlier inspected inventories could wrongly assign direct virgin-resource flows to recycling activities. This recommendation is specific to the workflow and checks described below, not a claim that every inventory or indicator is now validated. See [why premise 2.5.5 is recommended](#why-premise-255-is-recommended).
 
+## Choose a workflow
+
+Start Jupyter in the repository root. Use a fresh kernel and run each selected notebook from the top. The first cells show the settings for that notebook. A change in one notebook does not automatically update another.
+
+| Question | Start here | What to check |
+|---|---|---|
+| How do I build a prospective inventory? | [1 · Build and export](1_export_packages.ipynb) | Check the input variant, scenario order and years. Enable `create_db_package` to produce a ZIP. |
+| What are the impacts of the selected products or steel supply? | [2 · Calculate impacts](2_calc_impacts.ipynb) | Pick the ZIP, confirm annual demand in kg, then run through step 7. |
+| Where are the contributing activities located? | [3 · Geographic contributions](3_regionalization_impacts.ipynb) | Open the ordinary result from 2. This groups existing scores. |
+| How does location affect the impact of a flow? | [4 · Regionalized impacts](4_edges_regionalized_impacts.ipynb) | Start from the same ZIP as 2, or reopen an EDGES result. This uses regional factors. |
+| Do the port's physical flows balance? | [5 · Cluster balance](5_cluster_balance.ipynb) | Start from the original ITOM workbooks. This check runs independently of 1–4. |
+
+See the [step-by-step guide](docs/notebooks.md) for a first run, optional analyses and the new import paths.
+
 ## Contents
 
 - [What the framework does](#what-the-framework-does)
@@ -112,7 +126,7 @@ The material scenarios change the recycled-input share of selected **non-ferrous
 
 This is not a model of local plastic collection or polymer recycling, and it does not solve global scrap availability. The supported options include a version-native `baseline`, a fixed reference case and alternative recycling sensitivities. Existing recovery inventories and their burdens are retained. More ambitious shares are conditional modelling assumptions, not proof that the required scrap quantity and quality will be available.
 
-The distinction between a configured target and an applied market share is central. An absent or differently graded market may not be changed by a rule that looks relevant by name. The lithium example is documented in the [metals policy guide](docs/metals_scenario_policy.md): generic GLO carbonate is supported, but battery-grade GLO markets remain native, and the inspected RELICS lithium definition does not cover `Spodumene`. A small indicator change must not be presented as evidence that lithium recycling offers little benefit.
+The distinction between a configured target and an applied market share is central. An absent or differently graded market may not be changed by a rule that looks relevant by name. The lithium example is documented in the metals policy guide: generic GLO carbonate is supported, but battery-grade GLO markets remain native, and the inspected RELICS lithium definition does not cover `Spodumene`. A small indicator change must not be presented as evidence that lithium recycling offers little benefit.
 
 ## Circular-economy options
 
@@ -311,7 +325,7 @@ flowchart LR
 
 For the PoR case, the normal execution order is:
 
-1. Convert the CL and OCE ITOM workbooks with `0_convert_ITOM_por_to_IAMC.py`.
+1. Convert the CL and OCE ITOM workbooks with `0_convert_ITOM_por_to_iamc.py`.
 2. Review the scenario data, YAML mapping, and custom inventory workbook.
 3. Run `1_export_packages.ipynb` to assemble the prospective scenarios and create `results/datapackages/remind-transience_por.zip` and/or Brightway databases.
 4. Run `2_calc_impacts.ipynb` to calculate and export LCA results.
@@ -320,89 +334,21 @@ For the PoR case, the normal execution order is:
 
 ## Repository structure
 
+The five notebooks, `config.py` and `0_*` commands stay at the repository root. The Python package groups reusable code by task.
+
 ```text
 lca_transience/
-├── 0_convert_ITOM_por_to_IAMC.py   # Convert CL and OCE ITOM outputs to IAMC data
-├── 0_convert_ITOM_steel_to_IAMC.py # Convert European ITOM steel, energy and material outputs
-├── 0_export_act_to_excel.py        # Extract candidate ecoinvent activities for LCI development
-├── 1_export_packages.ipynb         # Build prospective databases and the Pathways package
-├── 2_calc_impacts.ipynb            # Calculate LCIA results and scenario figures
-├── 3_regionalization_impacts.ipynb # Attribute results by activity location
-├── 4_edges_regionalized_impacts.ipynb # EDGES regionalized LCIA and geographic comparisons
-├── config.py                       # Brightway, ecoinvent and shared input/output paths
-├── configuration_file/             # External-scenario YAML mappings
-├── inventories/                    # Custom Excel inventory workbooks
-├── scenario_data/                  # IAMC scenario CSVs and source model workbooks
-├── datapackages/                   # External-scenario datapackage_*.json descriptors
-├── supplier_resolution.py          # Shared supplier identities and active-IAM geography
-├── por_supplier_linking.py         # Post-update supplier linking and export guards
-├── inventory_supplier_compat.py    # Reviewed supplier-version compatibility rules
-├── premise_compat.py               # premise compatibility and native inventory access
-├── por_classifications.py          # Classification export and complete Pathways grouping
-├── por_scenario_inputs.py          # Fresh scenario inputs and p-xylene purity reconciliation
-├── metals_scenario_policy.py       # Non-ferrous policy, update hooks and package provenance
-├── primary_vs_secondary_metals/    # Supporting metal-market transformation code
-├── figs/                           # Generated figures and selected plot data
-├── results/                        # Generated analysis artifacts; not scenario inputs
-│   ├── datapackages/               # Pathways ZIPs, including remind-transience_por*.zip
-│   ├── impacts/                    # Ordinary LCIA results_*.gzip Parquet exports
-│   ├── edges/                      # EDGES results_edges_por_*.gzip and JSON sidecars
-│   └── input_snapshots/            # Hash-addressed LCI snapshots and staging manifests
-├── requirements.txt               # Current premise 2.5.5 pip profile
-├── requirements-common.txt        # Shared reviewed numerical/runtime pins
-├── requirements-legacy.txt        # Optional premise 2.3.8 comparison profile
-├── lca_transience.yml              # Portable Conda setup for the default profile
-├── lca_transience_legacy.yml       # Separate optional legacy Conda setup
-└── README.md
+    core/           Inventory checks and impact method selection
+    integration/    premise and Pathways compatibility, classifications
+    suppliers/      Supplier matching and geography
+    cases/por/      Port inputs, markets, supplier links, carbon origins and capture
+    cases/steel/    Country production shares and European market recipes
+    circularity/    Metals, lifetime extension and material efficiency
+    analysis/       Shared demand, EDGES validation and physical carbon accounts
+    plotting/       Standard panels, polymer trends, posters and regional figures
 ```
 
-### Consolidated helper modules
-
-The framework has seven top-level helper modules, organized by responsibility.
-Scenario reconciliation is in `por_scenario_inputs.py`; classification export
-and Pathways grouping are in `por_classifications.py`; non-ferrous policy and
-its export workflow are in `metals_scenario_policy.py`; premise compatibility
-and certified inventory-store access are in `premise_compat.py`. Supplier
-resolution, post-update linking and reviewed inventory compatibility remain
-separate because they serve different stages of the workflow.
-
-For a normal calculation, you work mainly with the numbered notebooks and their
-input settings. The helper modules enforce the shared rules; they are not a
-second series of scripts that must be run by hand. Older helper names were
-consolidated into the modules above rather than kept as forwarding wrappers.
-Restart an existing notebook kernel after updating the code so that imports use
-the current functions. A module refactor alone does not change scenario quantities,
-LCI exchanges or modelling assumptions.
-See [helper responsibilities and import migration](docs/helper_modules.md).
-
-### Generated files
-
-The workflow can produce large local artifacts, including:
-
-- `results/datapackages/remind-transience_por.zip` — the Pathways datapackage used for calculations;
-- scenario-specific Brightway databases;
-- `results/impacts/results_YYYYMMDD_HHMMSS.gzip` — ordinary exported calculation results;
-- `results/edges/results_edges_por_*.gzip` and their JSON sidecars — separate regionalized EDGES results and calculation provenance;
-- `pathways.log`, `edges.log`, and `unlinked.log` — diagnostic logs;
-- PNG and PDF figures in `figs/`.
-
-Most generated databases, archives, credentials, and temporary files should remain local. Check `.gitignore` before adding outputs to version control.
-
-Input descriptors and generated scenario archives are deliberately separate:
-`datapackages/` contains the small JSON inputs; `results/datapackages/` contains
-the generated ZIPs consumed by notebooks 2 and 4. The shared paths and artifact
-resolvers live in `config.py`: `DATAPACKAGE_DIR`, `PACKAGE_OUTPUT_DIR`,
-`IMPACT_RESULTS_DIR` and `EDGES_RESULTS_DIR` are rooted at `ROOT`, the repository
-directory. New result exports go into their respective
-subdirectories, so notebook 3 does not accidentally select an EDGES run as an
-ordinary LCIA run. Figures remain in `figs/` and diagnostic/audit reports remain
-in `export/`; those directories have not been moved.
-
-Existing archives and saved result files are relocated without recalculation or
-changes to their contents. Reusing an existing package name on a subsequent
-build replaces that generated ZIP, as before; preserve a separately named copy
-when an earlier run must remain reproducible. JSON sidecars stay beside their
-EDGES result file.
+Input workbooks and scenarios live in `inventories/` and `scenario_data/`. The mappings in `configuration_file/` and descriptors in `datapackages/` connect them. The [inventory builder](inventory_builder/README.md) prepares foreground data. Metal supply inputs are in `primary_vs_secondary_metals/`. Generated ZIPs and calculation results go to `results/`, figures to `figs/` and checks to `tests/`.
 
 ## Installation and access
 
@@ -448,7 +394,7 @@ resource requirements remain part of the LCA.
 
 This is not a blanket guarantee that all metal results are complete. Market-grade
 coverage, allocation, supplier recipes and characterization still need checking.
-In particular, the lithium limitations described in the [metals guide](docs/metals_scenario_policy.md#generic-lithium-carbonate-and-upstream-hydroxide-22-october-2026)
+In particular, the lithium limitations described in the metals guide
 remain separate from the copper/cobalt correction. Native premise baselines also
 remain version-dependent; switching versions is a model change, not just a faster
 way of reproducing the same database.
@@ -756,7 +702,7 @@ converter inputs simply to shorten a build.
 ### 1. Convert both ITOM scenarios
 
 ```bash
-python 0_convert_ITOM_por_to_IAMC.py
+python 0_convert_ITOM_por_to_iamc.py
 ```
 
 Expected outputs:
@@ -778,7 +724,7 @@ extraction. They sum to the original local extraction output, with proportional
 origin allocation to other use/re-exports. Domestic raw supply still receives
 its additional 1:1 purification step. All 14 scenario/year balances and source
 hashes are recorded in `scenario_data/p_xylene_terminal_purity_audit.json`.
-See [terminal p-xylene purity and reconciliation](docs/por_px_terminal_purity.md).
+See terminal p-xylene purity and reconciliation.
 
 Review the three active resources together, and distinguish them from the
 supporting inventory record:
@@ -829,7 +775,7 @@ For the optional Brightway route, also align `bw_scenarios` and
 `bw_scenario_names`; do not change one without the other.
 
 > [!CAUTION]
-> When `create_dbs=True`, the notebook replaces only the explicitly selected scenario database names, after successful updating, linking and an inventory-readability preflight. Replacement is not atomic: a later writer failure can still leave a target absent. Use a dedicated project, inspect the deletion cell, and back up any database that must be retained. The repo-owned [native export compatibility guard](docs/por_supplier_linking.md#native-brightway-checkpoint-compatibility-premise-252) handles premise 2.5.2's legacy-Arrow delta-base reader mismatch without disabling corruption checks.
+> When `create_dbs=True`, the notebook replaces only the explicitly selected scenario database names, after successful updating, linking and an inventory-readability preflight. Replacement is not atomic: a later writer failure can still leave a target absent. Use a dedicated project, inspect the deletion cell, and back up any database that must be retained. The repo-owned native export compatibility guard handles premise 2.5.2's legacy-Arrow delta-base reader mismatch without disabling corruption checks.
 
 The notebook currently composes two scenarios from:
 
@@ -936,7 +882,7 @@ python 0_export_act_to_excel.py
 python 0_export_act_to_excel.py --model image --output export/reference_candidates_image.xlsx
 ```
 
-Select the IAM used in the subsequent scenario workflow. The shared `supplier_resolution.py` reads the corresponding topology JSON relative to the repository, not the terminal's working directory. REMIND and IMAGE definitions are kept in separate namespaces: NL maps to EUR or WEU, respectively, while MA maps to MEA or NAF. A missing topology fails explicitly instead of proceeding without geographic definitions.
+Select the IAM used in the subsequent scenario workflow. The shared `lca_transience/suppliers/supplier_resolution.py` reads the corresponding topology JSON relative to the repository, not the terminal's working directory. REMIND and IMAGE definitions are kept in separate namespaces: NL maps to EUR or WEU, respectively, while MA maps to MEA or NAF. A missing topology fails explicitly instead of proceeding without geographic definitions.
 
 The exporter retains the existing 26 target slots and their NL/MA destinations, and keeps the Brightway-importable `lci` worksheet layout. PET (amorphous), PLA, purified terephthalic acid, long-chain polyether polyols and PP use canonical names/products verified in the local ecoinvent 3.12 reference database; the PET/polyol grades match the existing PoR configuration. It reads only reference-database activity identities and the selected inventories' exchanges, without updating the reference database. Importing the script does not switch Brightway projects or write a workbook. All found inventories must pass preparation before writing starts; missing suppliers and ambiguous identities stop the export. Missing **targets** are warned and listed in the JSON report; `--strict-targets` makes these fatal as well. A different reference product can never be accepted just because its activity name is similar.
 
@@ -954,7 +900,7 @@ External model results are represented in a wide IAMC-style table with the colum
 model | scenario | region | variables | unit | 2020 | 2025 | ... | 2050
 ```
 
-For ITOM PoR, `0_convert_ITOM_por_to_IAMC.py` reads each scenario workbook independently. The required sheets are:
+For ITOM PoR, `0_convert_ITOM_por_to_iamc.py` reads each scenario workbook independently. The required sheets are:
 
 - `products` — product classifications;
 - `production_volume` — production and use by product and technology;
@@ -1086,7 +1032,7 @@ For a sensitivity run, choose `reference`, `conservative`, `moderate_recycling`,
 
 Steel is treated separately. Its market mixes and production routes remain endogenous to the selected IAM or explicitly enabled EDM-I link. There is no additional steel scenario selector, recycled-content floor or primary-only override. An electric primary route is not classified as recycling merely because it uses electricity. No separate metals notebook, spreadsheet-generation script or edits inside `site-packages` are needed.
 
-The implementation in `metals_scenario_policy.py` reads `configuration_file/metals_scenario_policy.yaml` and the live numeric inputs in `primary_vs_secondary_metals/scenario_data/`. It applies the same validated post-update policy to both Brightway and Pathways exports, before PoR supplier linking and classification capture. The approved scope is **eleven market rules for ten metal families**:
+The implementation in `lca_transience/circularity/metals_scenario_policy.py` reads `configuration_file/metals_scenario_policy.yaml` and the live numeric inputs in `primary_vs_secondary_metals/scenario_data/`. It applies the same validated post-update policy to both Brightway and Pathways exports, before PoR supplier linking and classification capture. The approved scope is **eleven market rules for ten metal families**:
 
 - aluminium cast alloy, copper cathode, nickel class 1, cobalt and lead;
 - generic lithium carbonate in `GLO` and battery-grade lithium carbonate in `World`;
@@ -1096,7 +1042,7 @@ The conservative, moderate and high cases are **minimum recycled-input floors**,
 
 Product quality and inventory boundaries still matter. Only the supported `World` battery-grade carbonate interface retains an inherited generic recovered-carbonate grade proxy; no additional purification is invented. Ordinary hydroxide benefits upstream through its existing generic-carbonate input, without a second override or credit. Battery-grade `GLO` carbonate/hydroxide remain native. Silver's Parkes-process input is kept in the non-secondary remainder because its feedstock origin is not established as recycled. Unsupported ores and grades are not overridden, and proposed new refinery inventories are not silently imported.
 
-These assumptions make a useful controlled comparison, but they do not establish that the required scrap stocks, collection systems or product quality will be available. Nor does the policy recalculate transport logistics. Check the **applied** market shares in the audit rather than inferring coverage from the chosen scenario name. A target for an absent market does not change a different market automatically. Lithium also has a separate LCIA limitation: the inspected RELICS definition counts the `Lithium` resource flow but not `Spodumene`. A small reported lithium change therefore cannot be read as a complete assessment of lithium recycling. See [evidence, assumptions and deferred candidates](docs/metals_literature_review.md).
+These assumptions make a useful controlled comparison, but they do not establish that the required scrap stocks, collection systems or product quality will be available. Nor does the policy recalculate transport logistics. Check the **applied** market shares in the audit rather than inferring coverage from the chosen scenario name. A target for an absent market does not change a different market automatically. Lithium also has a separate LCIA limitation: the inspected RELICS definition counts the `Lithium` resource flow but not `Spodumene`. A small reported lithium change therefore cannot be read as a complete assessment of lithium recycling. See evidence, assumptions and deferred candidates.
 
 #### Where the metal assumptions are read
 
@@ -1110,11 +1056,11 @@ Evidence scope is also explicit in `metal_product_family_mapping.csv`: optional 
 
 One historical filename is easy to misread: `primary_secondary_split_baseline.yaml` supplies **`moderate_recycling`**, not the native `baseline` selector. `reference` uses year 2020 of `metal_primary_secondary_shares.yaml`; conservative/high use their separately named files. Commit-pinned upstream premise YAMLs and hash provenance are retained under `configuration_file/upstream/premise_metals`, with their original catalogue unchanged. Opt-in supplier selectors preserve the existing weights within secondary supply. The installed premise package is not edited.
 
-Alternative cases receive a `__metals-<case>` suffix in database/package names, while baseline keeps the standard names. The notebook prints the ZIP to select in notebook 2. CSV/JSON audits are written under `export/metals_policy/`; the ZIP also contains `metal_steel_policy.json` with the selected case, resolved configuration, source snapshots/fingerprints and provenance. Its historical filename does not enable a steel override. If a consumed share file or raw input changes, reload the selection and construct fresh builders. The full parameter and safeguard reference is in [non-ferrous cases, endogenous steel and live source files](docs/metals_scenario_policy.md).
+Alternative cases receive a `__metals-<case>` suffix in database/package names, while baseline keeps the standard names. The notebook prints the ZIP to select in notebook 2. CSV/JSON audits are written under `export/metals_policy/`; the ZIP also contains `metal_steel_policy.json` with the selected case, resolved configuration, source snapshots/fingerprints and provenance. Its historical filename does not enable a steel override. If a consumed share file or raw input changes, reload the selection and construct fresh builders. The full parameter and safeguard reference is in non-ferrous cases, endogenous steel and live source files.
 
 #### Completing the cluster's supplier links
 
-Creating an NL copy of a process does not by itself make every embedded supplier Dutch. For example, a copied nitrobenzene market could still buy RoW nitrobenzene, and its NL producer could still retain generic worldwide electricity or chemical inputs. The repo-owned step in `por_supplier_linking.py` checks these eligible links after the normal premise update. It is attached to both Brightway output and the internal builder used by `PathwaysDataPackage`.
+Creating an NL copy of a process does not by itself make every embedded supplier Dutch. For example, a copied nitrobenzene market could still buy RoW nitrobenzene, and its NL producer could still retain generic worldwide electricity or chemical inputs. The repo-owned step in `lca_transience/cases/por/por_supplier_linking.py` checks these eligible links after the normal premise update. It is attached to both Brightway output and the internal builder used by `PathwaysDataPackage`.
 
 The linker applies the declared PoR replacement rules and completes domestic product supply inside regionalized background markets. Thus the configured `market for nitrobenzene`, NL, can use the declared NL `nitrobenzene production` counterpart. It does not redirect explicit country imports, unconfigured producers or constructed PoR market mixes. Technology quantities/shares and ancillary transport are unchanged. The audit labels these corrections `regionalized_market_product_supply` and reports a missing domestic counterpart as `unavailable_local_supplier`.
 
@@ -1122,11 +1068,11 @@ It also reviews eligible inputs inside the NL production inventories, even where
 
 This is geographical matching under explicit modelling rules, **not an optimisation for the lowest environmental score**. A European provider is not assumed to be universally lower-impact. Explicit foreign material/process sourcing, imported products and the fixed renewable-power recipe are protected, while eligible operational energy in copied NL plants is sourced for NL. Exchange quantities, uncertainty, biosphere emissions and transport distances are preserved. Where no suitable regional supplier exists, the audit retains and flags the broad proxy as `retained_geographic_proxy` rather than inventing a local activity.
 
-The reusable **inventory supplier compatibility adapter** runs before PoR inventories are imported. Rules in `configuration_file/inventory_supplier_compatibility.yaml` select reviewed exact provider identities in priority order; a versioned repo-owned fallback inventory can be loaded if no native candidate exists. The first rule handles Moroccan commercial PV at medium versus low voltage without changing the 50% solar/50% wind quantities. Import and protected post-linking use the same per-consumer decision, and rule/fallback hashes invalidate stale prepared exports. For another supplier rename, add a scoped, documented YAML rule rather than editing installed premise files or guessing a substitute. See [inventory supplier compatibility](docs/inventory_supplier_compatibility.md) for its schema, provenance and tests.
+The reusable **inventory supplier compatibility adapter** runs before PoR inventories are imported. Rules in `configuration_file/inventory_supplier_compatibility.yaml` select reviewed exact provider identities in priority order; a versioned repo-owned fallback inventory can be loaded if no native candidate exists. The first rule handles Moroccan commercial PV at medium versus low voltage without changing the 50% solar/50% wind quantities. Import and protected post-linking use the same per-consumer decision, and rule/fallback hashes invalidate stale prepared exports. For another supplier rename, add a scoped, documented YAML rule rather than editing installed premise files or guessing a substitute. See inventory supplier compatibility for its schema, provenance and tests.
 
-Supplier checks also distinguish an invalid new self-link from an inherited electricity-market loss exchange. Verified, unchanged self-consuming loss exchanges in standard electricity markets retain their original amounts and uncertainty and are reported separately. Newly introduced self-links and non-electricity self-supply remain forbidden. This is included in the same linker for both export routes and supported premise versions, without another adapter file. See [inherited electricity losses](docs/por_supplier_linking.md#inherited-electricity-loss-self-inputs-policy-version-6).
+Supplier checks also distinguish an invalid new self-link from an inherited electricity-market loss exchange. Verified, unchanged self-consuming loss exchanges in standard electricity markets retain their original amounts and uncertainty and are reported separately. Newly introduced self-links and non-electricity self-supply remain forbidden. This is included in the same linker for both export routes and supported premise versions, without another adapter file. See inherited electricity losses.
 
-CSV/JSON change reports are saved under `export/por_supplier_linking/`. A scoped export guard prevents later geographic preparation from undoing validated links; where an old manually added pre-market hook is present, it is disabled in memory. No installed package file needs editing. The technical policy history includes domestic market-supply completion in version 2, embedded-input regionalization in version 3, compatibility decisions in version 4 and inherited electricity-loss handling in version 6. For current selection rules, cache transactions and limitations, see [post-update supplier linking](docs/por_supplier_linking.md).
+CSV/JSON change reports are saved under `export/por_supplier_linking/`. A scoped export guard prevents later geographic preparation from undoing validated links; where an old manually added pre-market hook is present, it is disabled in memory. No installed package file needs editing. The technical policy history includes domestic market-supply completion in version 2, embedded-input regionalization in version 3, compatibility decisions in version 4 and inherited electricity-loss handling in version 6. For current selection rules, cache transactions and limitations, see post-update supplier linking.
 
 For supported premise columnar stores, baseline validation reads supplier columns directly and decodes missing activity fingerprints through premise's fast row reader. Supplier choices, quantities, uncertainty, native hashes and whole-network cycle checks are retained. Older or unsupported stores use the original reader. An isolated 2050 OCE benchmark with 40,048 activities and 463 supplier changes took 21.7 seconds instead of 43.7 seconds, with identical inventories, audits and validation outcomes; timings depend on the inventory and machine. Each run records its own breakdown in the JSON report's `phase_seconds` field.
 
@@ -1186,7 +1132,7 @@ The files in this repository form an interface chain. Each interface has a minim
 
 ### ITOM source-workbook contract
 
-The PoR converter expects one workbook per scenario. The filenames are controlled by `SCENARIO_INPUTS` in `0_convert_ITOM_por_to_IAMC.py`.
+The PoR converter expects one workbook per scenario. The filenames are controlled by `SCENARIO_INPUTS` in `0_convert_ITOM_por_to_iamc.py`.
 
 | Sheet | Purpose | Information used by the converter |
 |---|---|---|
@@ -1700,7 +1646,7 @@ Pay special attention to unit differences in source sheets. A value reported in 
 
 For DAC methanol, retain the distinction between capture, methanol synthesis, distillation, and transport. A negative CO2 input into methanol production is not equivalent to permanent storage because the carbon can be released at product use or end of life.
 
-The current imported DAC-methanol inventory assumes Morocco and a fixed 50% solar/50% onshore-wind operating electricity mix. Dedicated supply activities in `lci-itom_por.xlsx` power synthesis, DAC, heat-pump heat, steam auxiliaries and explicit PEM electrolysis hydrogen. Steam heat retains its natural-gas proxy. The origin, energy shares, wind geography proxy and plant utilization are provisional assumptions. See [renewable power for DAC methanol](docs/por_dac_methanol_renewable_power.md) for supplier identities, retained amounts, voltage simplifications and rebuilding instructions.
+The current imported DAC-methanol inventory assumes Morocco and a fixed 50% solar/50% onshore-wind operating electricity mix. Dedicated supply activities in `lci-itom_por.xlsx` power synthesis, DAC, heat-pump heat, steam auxiliaries and explicit PEM electrolysis hydrogen. Steam heat retains its natural-gas proxy. The origin, energy shares, wind geography proxy and plant utilization are provisional assumptions. See renewable power for DAC methanol for supplier identities, retained amounts, voltage simplifications and rebuilding instructions.
 
 ### Polymer production and retrofit routes
 
@@ -1914,8 +1860,7 @@ Do not compare the two methods as though they were duplicate implementations of 
 The end of `2_calc_impacts.ipynb` includes a **Companion climate figures including
 biogenic CO₂** section for CL and OCE. It reuses the exact IPCC 2021 GWP100
 method already selected in `methods_sel`, including biogenic CO₂ and short-lived
-climate forcers (SLCFs). Run the poster style and annual-plot definition cells,
-then the companion section. It works independently of the metal-indicator
+climate forcers (SLCFs). Run the poster settings in step 9, then the companion section. It works independently of the metal-indicator
 poster run. Separate figures, signed source tables and provenance are written
 to `figs/poster_figures/biogenic_CO2/`; the EF figures are retained.
 
@@ -1959,7 +1904,7 @@ CO2 destinations. Source files, assumptions and outputs are recorded in unique
 `results/carbon_accounting/` run directories.
 
 Use `configuration_file/carbon_workflows.yaml` and the connected tables under
-`carbon_workflows/`. The ready-to-run lifetime and waste-treatment profiles are
+`carbon_workflows/`. Supply these tables separately and enable the optional workflow in notebook 2. Lifetime and waste-treatment profiles are
 explicit screening sensitivities, not observed Rotterdam application data.
 Unknown composition/origin and missing treatment-process LCIA coefficients stay
 unresolved. No extra uptake credit or complete cradle-to-grave score is invented.
@@ -1983,7 +1928,7 @@ Use `3_regionalization_impacts.ipynb` to inspect activity locations and notebook
 
 Notebook 1 captures classifications before premise releases the scenario inventories and exports a populated classification resource with CSV/JSON audits. Notebook 2 repairs existing package metadata in memory and shows coverage plus provisional/unresolved assignments. Verified native classifications take priority; explicit rules in `configuration_file/por_classifications.yaml` fill foreground gaps, while genuine unknowns remain visible as `undefined`. No inventory exchanges or characterization factors are changed.
 
-Restart the kernel and rerun notebook 2 to replace previously incomplete results; changing labels cannot restore contributions already missing from a saved result. See [classification workflow, audits and rule extension](docs/por_classifications.md) and [classification sources](docs/por_classification_rules_sources.md).
+Restart the kernel and rerun notebook 2 to replace previously incomplete results; changing labels cannot restore contributions already missing from a saved result. See classification workflow, audits and rule extension and classification sources.
 
 ## Result data and figure outputs
 
@@ -2485,7 +2430,7 @@ The current calculation notebook already selects `False` when more than one scen
 
 In premise 2.3.8, `ExternalScenario.relink_to_new_datasets` creates optional `minimum` and `maximum` fields with `None` values when bounds are absent. A later replacement checks only whether the keys exist before scaling them. The FORECAST `market for methanol (SPS)` followed by the PoR `market for methanol (por)` can therefore trigger `None * float`, even when the original exchange had no uncertainty bounds.
 
-`premise_compat.py` applies a scoped runtime workaround: both guards now require a non-null bound. Numeric bounds, including zero, keep the original scaling behavior; missing bounds stay unspecified. Installed package files and inventory quantities are unchanged. `1_export_packages.ipynb` installs this workaround through `configure_por_export_support()` in the setup, Brightway-export and Pathways-package cells, so either export route is covered.
+`lca_transience/integration/premise_compat.py` applies a scoped runtime workaround: both guards now require a non-null bound. Numeric bounds, including zero, keep the original scaling behavior; missing bounds stay unspecified. Installed package files and inventory quantities are unchanged. `1_export_packages.ipynb` installs this workaround through `configure_por_export_support()` in the setup, Brightway-export and Pathways-package cells, so either export route is covered.
 
 Rerun the edited setup cell and the failed export cell, or restart the kernel and run the notebook in order. Create a fresh `NewDatabase` instance; do not call `ndb.update()` again on the instance whose update failed partway through. Existing scenario databases are now replaced only after the new update succeeds, and only the named export targets are removed.
 
@@ -2837,11 +2782,12 @@ Laboratory for Energy Systems Analysis
 - Romain Sacchi (PSI)
 - Christian Bauer (PSI)
 - Aleksandr Gavrikov (PSI)
-- Gergő Sütő (Utrecht University)
 
 This work has been developed within the **TRANSIENCE Horizon Europe project** (Grant Agreement No. 101137606).
 
 The framework builds on Brightway, `premise`, `pathways`, ecoinvent, and scenario information supplied by TRANSIENCE project partners. The authors thank the model developers and data providers whose work makes the coupled assessment possible.
+
+The development of LCA-TRANSIENCE was supported by OpenAI’s ChatGPT (GPT-6), particularly for code development, refactoring, debugging, testing and documentation. All modelling decisions, assumptions and interpretations remain the responsibility of the authors.
 
 ## License and citation
 

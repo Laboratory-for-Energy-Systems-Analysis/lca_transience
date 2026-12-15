@@ -12,9 +12,9 @@ import unittest
 from unittest.mock import patch
 import uuid
 
-import premise_compat as compatibility
-import por_supplier_linking as por_linking
-from por_supplier_linking import attach_por_supplier_linking, SupplierLinkingError
+from lca_transience.integration import premise_compat as compatibility
+from lca_transience.cases.por import por_supplier_linking as por_linking
+from lca_transience.cases.por.por_supplier_linking import attach_por_supplier_linking, SupplierLinkingError
 from tests.test_por_supplier_linking import basic_database, policy
 
 
@@ -102,21 +102,21 @@ class ScopedExportGuardTests(unittest.TestCase):
         events = []
         api = fake_api(events)
         builder = fake_builder(api, events)
-        with patch("por_supplier_linking._inventory_store_api", return_value=api):
+        with patch("lca_transience.cases.por.por_supplier_linking._inventory_store_api", return_value=api):
             self.assertTrue(attach_por_supplier_linking(builder, policy=policy(), install_support=False, verbose=False))
             self.assertFalse(attach_por_supplier_linking(builder, policy=policy(), install_support=False, verbose=False))
             self.assertEqual(builder.write_db_to_brightway(name=["fixture"]), "compact columnar base")
         self.assertEqual(sum(event[0] == "export" for event in events), 1)
 
     def test_export_guard_composes_with_the_existing_metals_policy_guard(self):
-        from metals_scenario_policy import attach_metal_steel_policy
+        from lca_transience.circularity.metals_scenario_policy import attach_metal_steel_policy
         from tests.test_metals_policy_workflow import fixture_policy
         events = []
         api = fake_api(events)
         builder = fake_builder(api, events)
         selected_policy = fixture_policy()
-        with patch("metals_scenario_policy.verify_metal_steel_policy", return_value=True) as verify, patch(
-                "por_supplier_linking._inventory_store_api", return_value=api):
+        with patch("lca_transience.circularity.metals_scenario_policy.verify_metal_steel_policy", return_value=True) as verify, patch(
+                "lca_transience.cases.por.por_supplier_linking._inventory_store_api", return_value=api):
             attach_metal_steel_policy(builder, policy=selected_policy, verbose=False)
             attach_por_supplier_linking(builder, policy=policy(), install_support=False, verbose=False)
             self.assertEqual(builder.write_db_to_brightway(name=["fixture"]), "compact columnar base")
@@ -291,7 +291,7 @@ class ActualNativeBrightwayLoaderTests(unittest.TestCase):
             before = dict(definition)
             files_before = self.checkpoint_hashes(directory)
             builder = SimpleNamespace(scenarios=[definition])
-            with patch("por_supplier_linking._inventory_store_api", return_value=api), patch.object(
+            with patch("lca_transience.cases.por.por_supplier_linking._inventory_store_api", return_value=api), patch.object(
                     api.CompactInventoryStore, "materialize", side_effect=AssertionError("Preflight must remain lazy")), patch.object(
                     api.CompactInventoryStore, "_checkout_materialized", side_effect=AssertionError("Preflight must not consume inventories")):
                 por_linking.preflight_por_brightway_export(builder)

@@ -10,9 +10,9 @@ from unittest.mock import patch
 
 import yaml
 
-import material_efficiency as material
-import lifetime_extension as lifetime
-from por_scenario_inputs import fresh_scenario_definitions
+from lca_transience.circularity import material_efficiency as material
+from lca_transience.circularity import lifetime_extension as lifetime
+from lca_transience.cases.por.por_scenario_inputs import fresh_scenario_definitions
 from tests import test_por_classifications as fixtures
 
 
@@ -253,7 +253,7 @@ class NativeMaterialTests(unittest.TestCase):
         store = self.api.create_inventory_store([ds], backend="compact", scenario_identity="material")
         builder = SimpleNamespace(scenarios=[dict(model="remind", year=2050, _inventory_store=store)], _source_inventory_store=store)
         policy = material.load_material_efficiency_policy(.1)
-        with tempfile.TemporaryDirectory() as directory, patch("por_supplier_linking._inventory_store_api", return_value=self.api):
+        with tempfile.TemporaryDirectory() as directory, patch("lca_transience.cases.por.por_supplier_linking._inventory_store_api", return_value=self.api):
             report = material.apply_material_efficiency(builder, policy=policy, report_dir=directory, verbose=False)[0]
             staged = builder.scenarios[0]["_inventory_store"]
             self.assertEqual(list(store._state.activity_exchanges[0]), list(staged._state.activity_exchanges[0]))

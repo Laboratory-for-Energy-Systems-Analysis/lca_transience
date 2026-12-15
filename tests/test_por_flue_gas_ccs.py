@@ -4,8 +4,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
-import por_flue_gas_ccs as ccs
-from por_steam_market import key
+from lca_transience.cases.por import por_flue_gas_ccs as ccs
+from lca_transience.cases.por.por_steam_market import key
 
 def activity(name,product,unit='kilogram',exchanges=()):
     return dict(name=name,**{'reference product':product},unit=unit,location='NL',
@@ -165,7 +165,7 @@ class CaptureTests(unittest.TestCase):
 
     def test_native_store_retains_capture_and_source(self):
         from premise.inventory_store import create_inventory_store
-        from por_carbon_emissions import MARKER as CARBON_MARKER
+        from lca_transience.cases.por.por_carbon_emissions import MARKER as CARBON_MARKER
         db,plan=fixture()
         db[2]['exchanges'].append(dict(db[0]['exchanges'][0],amount=.1))
         plan['emitters'].append(dict(identity=key(db[2]),eligible_CO2_kg_per_unit=.1,**{'class':'our blocks'}))
@@ -191,9 +191,9 @@ class CaptureTests(unittest.TestCase):
 
     def test_second_transform_on_columnar_checkpoint_and_persistence(self):
         from premise.inventory_store import create_inventory_store
-        from premise_compat import open_inventory_store
-        import por_supplier_linking as links
-        from por_carbon_emissions import MARKER as CARBON_MARKER
+        from lca_transience.integration.premise_compat import open_inventory_store
+        from lca_transience.cases.por import por_supplier_linking as links
+        from lca_transience.cases.por.por_carbon_emissions import MARKER as CARBON_MARKER
         db,plan=fixture()
         for ds in db:
             ds['exchanges'].insert(0,dict(type='production',name=ds['name'],product=ds['reference product'],location='NL',unit=ds['unit'],amount=1))

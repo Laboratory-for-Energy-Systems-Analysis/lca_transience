@@ -10,7 +10,7 @@ import unittest
 
 import pandas as pd
 
-from por_steam_market import quantities, link_buyers, recipe_binding, MERGED_HEAT
+from lca_transience.cases.por.por_steam_market import quantities, link_buyers, recipe_binding, MERGED_HEAT
 
 
 def fixture():
@@ -145,7 +145,7 @@ class SteamMarketTests(unittest.TestCase):
                 stack.enter_context(patch.object(converter,name))
             stack.enter_context(patch.object(converter,'annual_raw_px_use',return_value=pd.DataFrame()))
             stack.enter_context(patch.object(converter,'reconcile_px_terminal_purity',side_effect=lambda f,_:(f,[])))
-            stack.enter_context(patch('por_steam_market.resolve_plan',return_value=plan))
+            stack.enter_context(patch('lca_transience.cases.por.por_steam_market.resolve_plan',return_value=plan))
             result=converter.main(config_path=cfg, scenario_inputs=paths, write=False, port_market_flows=True,
                                   steam_market_config=folder/'sidecar.json', steam_native_reference=folder/'reference.json')
         selected=result['data'].loc[result['data'].variables.eq(var)]
@@ -174,7 +174,7 @@ class SteamMarketTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'wrong-unit'): link_buyers(database, plan)
 
     def test_post_update_policy_uses_same_plan_and_preserves_foreign_copy(self):
-        from por_supplier_linking import PorLinkingPolicy, link_por_database
+        from lca_transience.cases.por.por_supplier_linking import PorLinkingPolicy, link_por_database
         _, _, plan = fixture()
         plan['outside_supplier']['name'] = 'outside wrapper'
         config = {'production pathways': {}, 'markets': [{'name':plan['market'], 'reference product':'steam (por)',

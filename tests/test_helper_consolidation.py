@@ -14,22 +14,22 @@ RETIRED_MODULES = frozenset({
     "pathways_classification_compat", "por_px_terminal_purity",
 })
 PUBLIC_APIS = {
-    "premise_compat": (
+    "lca_transience.integration.premise_compat": (
         "install_premise_null_bounds_fix", "install_premise_pathways_mapping_fix",
         "iter_activity_metadata", "checkpoint_token", "open_inventory_store",
         "capture_updated_stores", "legacy_delta_base_columnar_scope",
     ),
-    "metals_scenario_policy": (
+    "lca_transience.circularity.metals_scenario_policy": (
         "MetalSteelPolicy", "plan_database", "apply_database",
         "apply_metal_steel_policy", "verify_metal_steel_policy",
         "attach_metal_steel_policy", "attach_metal_steel_package_provenance",
     ),
-    "por_classifications": (
+    "lca_transience.integration.por_classifications": (
         "ClassificationError", "ClassificationSnapshot",
         "capture_scenario_classifications", "write_classification_snapshot",
         "prepare_pathways_classifications", "install_pathways_classification_guard",
     ),
-    "por_scenario_inputs": (
+    "lca_transience.cases.por.por_scenario_inputs": (
         "fresh_scenario_definitions", "verify_px_extraction_yield",
         "validate_px_source_flows", "annual_raw_px_use",
         "reconcile_px_terminal_purity",
@@ -40,7 +40,7 @@ PUBLIC_APIS = {
 def _python_files():
     """Avoid generated inventories, results, caches and environment directories."""
     files = set(ROOT.glob("*.py"))
-    for directory in ("scripts", "primary_vs_secondary_metals", "tests"):
+    for directory in ("scripts", "primary_vs_secondary_metals", "tests", "lca_transience"):
         files.update((ROOT / directory).rglob("*.py"))
     return sorted(files)
 
