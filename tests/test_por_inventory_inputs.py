@@ -103,8 +103,12 @@ class PreparedInputTests(unittest.TestCase):
             for name in left:
                 a, b = automatic.directory / name, explicit.directory / name
                 if name.as_posix() == "inputs/ccs_plan.json":
-                    self.assertEqual(a.read_text().replace(str(automatic.directory), "<prepared>"),
-                                     b.read_text().replace(str(explicit.directory), "<prepared>"))
+                    def relative_plan(path, root):
+                        plan = json.loads(path.read_text())
+                        plan["source_sha256"] = {Path(k).relative_to(root): v
+                                                 for k, v in plan["source_sha256"].items()}
+                        return plan
+                    self.assertEqual(relative_plan(a, automatic.directory), relative_plan(b, explicit.directory))
                 elif name.as_posix() == "prepared_inputs.json":
                     # Provenance stores the path-dependent capture-plan hash.
                     x, y = json.loads(a.read_text()), json.loads(b.read_text())
@@ -136,6 +140,22 @@ class PreparedInputTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     self.prepare(kwargs, data)
                 self.assertFalse((native.parent / "prepared").exists())
+
+    def test_extended_reference_adds_2025_only_for_the_matching_build(self):
+        with TemporaryDirectory() as directory:
+            kwargs, data = fixture(Path(directory))
+            native = self.add_bundled_steam(kwargs)
+            data["2025"] = 2.
+            override = Path(directory) / "extension.json"
+            kwargs["native_steam_reference"] = override
+            for digest in ("wrong", sha256(native)):
+                override.write_text(json.dumps(dict(valid_run_years=[2025, 2050],
+                                                    base_reference_sha256=digest)))
+                if digest == "wrong":
+                    with self.assertRaisesRegex(ValueError, "Extended steam reference"):
+                        self.prepare(kwargs, data)
+                else:
+                    self.assertEqual(self.prepare(kwargs, data).valid_years, (2025, 2050))
 
     def test_explicit_reference_overrides_a_broken_bundled_copy(self):
         with TemporaryDirectory() as directory:

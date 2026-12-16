@@ -2,8 +2,9 @@
 
 This option connects a privately supplied inventory manifest to the existing
 `1_export_packages.ipynb` workflow. It preserves the upstream lifetime,
-material-efficiency, metal-supply and FORECAST geography controls. The option
-is disabled by default. LCIA catalogue selection uses
+material-efficiency, metal-supply and FORECAST geography controls. Check the
+[workflow diagram and mode selection](../README.md#por-inventories-in-notebook-1)
+before running a saved notebook. LCIA catalogue selection uses
 `config.LCIA_ECOINVENT_VERSION`: the default is `"3.12"`, with `"3.11"` selectable.
 `config.LCIA_SUPPLEMENTARY_METHODS` explicitly selects the eight RELICS metals
 methods from the 3.11 catalogue. See [LCIA release](#lcia-release) for provenance.
@@ -13,20 +14,23 @@ versioned inputs consumed by this option.
 
 ## Inputs and preparation
 
-1. Set a literal `POR_PRIVATE_INPUTS = "/path/to/private_inputs"` in the
-   repository-root `private_keys.py` (or set the environment variable, which
-   takes precedence). The builder reads the path assignment without executing
-   the file or inspecting credential values.
-2. From the repository root, run
-   `python inventory_builder/make_model_inputs.py <version> <private output root>`.
-   Use a version of the form `invYYYY-MM-DD`, optionally followed by one
-   lowercase letter. The builder combines the reference workbook
-   `inventories/lci-itom_por.xlsx` with our rebuilt activities into one merged
-   workbook; `--ref` and `--yaml` remain explicit overrides.
-3. In notebook 1 set `POR_INPUT_MANIFEST`, `POR_INPUT_VARIANT` and
-   `POR_SCENARIO_INPUTS` (a mapping with both `CL` and `OCE` workbook paths).
-   `POR_NATIVE_STEAM_REFERENCE` and `POR_PREPARED_INPUTS_DIR` are optional:
-   leave them as `None` to use the build's reference and a fresh directory.
+In notebook 1, step 3 selects how the port inventory is obtained. Steel runs skip this step.
+
+- **shared** uses the existing workbook without building inventories.
+- **build** reads the raw folder specified by `POR_PRIVATE_INPUTS` in
+  `private_keys.py` or the environment. Choose a fresh `POR_INVENTORY_VERSION`
+  such as `inv2026-12-16a`. Step 4 builds both allocation variants under
+  `POR_OUTPUT_ROOT`, outside the repository. The default `POR_BUILD_REFERENCE`
+  points to the clean November workbook in the private bundle. Set it to
+  `None` only if the repository workbook has no rebuilt activities.
+- **reuse** opens the same version without rebuilding. Keep the output root and
+  version unchanged or set `POR_INPUT_MANIFEST` to an existing manifest path.
+  Select `itom-rebuild-economic` or `itom-rebuild-energy` in `POR_INPUT_VARIANT`.
+
+Run steps 3 and 4 again to change allocation. Both versioned modes use the
+converter's CL and OCE workbooks unless you set `POR_SCENARIO_INPUTS` to a
+dictionary with both paths. Pathways defaults to verified years within the
+scope. Explicit `PACKAGE_YEARS_OVERRIDE` and Brightway years must be covered.
 
 The native-steam reference records verified steam use by native background
 activities and the years covered by that check. The builder copies it unchanged
@@ -39,6 +43,13 @@ an explicit `POR_NATIVE_STEAM_REFERENCE`; no substitute is inferred. With no
 explicit output override, preparation creates
 `<manifest folder>/prepared/<variant>_<UTC timestamp>`; it never reuses an
 existing folder. Select years within the reference's `valid_run_years`.
+
+For the December 2026 build, a local `inventories/steam_native_reference_2025_2050.json`
+extends coverage to 2025. All four Dutch buyers' heat inputs matched the archived
+CL and OCE 2025 matrices exactly. The extension records the original reference
+checksum and is rejected if that reference changes. Keep the extension private.
+Without this file, set `POR_NATIVE_STEAM_REFERENCE = None` to use only the
+years verified in the build itself.
 
 The manifest selects the merged workbook and YAML and records their SHA-256
 hashes. Steam and capture sidecars must also be checksummed. Preparation reads

@@ -165,3 +165,5 @@ config_itom_por_stage_based*.yaml
 !scripts/
 scripts/*
 !scripts/por_poster_figures.py
+
+inventories\por_private_inputs*

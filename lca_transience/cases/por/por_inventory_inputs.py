@@ -144,6 +144,13 @@ def prepare_inventory_inputs(*, manifest_path, variant, scenario_inputs,
                 raise ValueError(f"Input checksum mismatch: {filename}")
         else:
             native = Path(native_steam_reference).expanduser().resolve(strict=True)
+            # An extension verified against one build must not replace a different recipe.
+            base_hash = json.loads(native.read_text(encoding="utf-8")).get("base_reference_sha256")
+            if base_hash is not None:
+                filename = manifest.get("native_steam_reference")
+                if (not filename or base_hash != manifest["checksums"].get(filename)
+                        or sha256(_manifest_file(folder, filename)) != base_hash):
+                    raise ValueError("Extended steam reference does not match the build's original reference.")
     for path in [configuration, workbook, *sidecars.values()]:
         if sha256(path) != manifest["checksums"].get(path.name):
             raise ValueError(f"Input checksum mismatch: {path.name}")

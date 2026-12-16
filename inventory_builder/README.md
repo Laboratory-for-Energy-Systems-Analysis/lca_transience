@@ -4,7 +4,12 @@ The builder reads private inputs and combines the reference workbook with our
 rebuilt activities into one merged workbook for the model. No input data or
 generated inventories belong in this repository.
 
-## Three steps
+Use [notebook 1 steps 3 and 4](../docs/port_inventory_runtime.md) to build and
+reuse inventories directly. The command-line alternative below requires a
+clean reference workbook. Use `--ref` if the local workbook already contains
+rebuilt activities.
+
+## Command-line alternative
 
 1. In the repository-root `private_keys.py`, add a **literal string**:
 
@@ -34,6 +39,7 @@ generated inventories belong in this repository.
 3. In `1_export_packages.ipynb`, set only:
 
    ```python
+   POR_INPUT_MODE = "reuse"
    POR_INPUT_MANIFEST = "/path/to/private_outputs/inv2030-01-01/manifest.json"
    POR_INPUT_VARIANT = "itom-rebuild-economic"
    POR_SCENARIO_INPUTS = {"CL": "/path/to/CL.xlsx", "OCE": "/path/to/OCE.xlsx"}

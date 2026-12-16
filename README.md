@@ -35,7 +35,7 @@ Start Jupyter in the repository root. Use a fresh kernel and run each selected n
 | How does location affect the impact of a flow? | [4 · Regionalized impacts](4_edges_regionalized_impacts.ipynb) | Start from the same ZIP as 2, or reopen an EDGES result. This uses regional factors. |
 | Do the port's physical flows balance? | [5 · Cluster balance](5_cluster_balance.ipynb) | Start from the original ITOM workbooks. This check runs independently of 1–4. |
 
-See the [step-by-step guide](docs/notebooks.md) for a first run, optional analyses and the new import paths.
+For Rotterdam, start with [choosing a PoR inventory in notebook 1](#por-inventories-in-notebook-1). The [notebook guide](docs/notebooks.md) covers the other workflows.
 
 ## Contents
 
@@ -45,6 +45,7 @@ See the [step-by-step guide](docs/notebooks.md) for a first run, optional analys
 - [Where to start](#where-to-start)
 - [Audience, scope, and conceptual model](#audience-scope-and-conceptual-model)
 - [Workflow at a glance](#workflow-at-a-glance)
+- [PoR inventories in notebook 1](#por-inventories-in-notebook-1)
 - [Repository structure](#repository-structure)
 - [Installation and access](#installation-and-access)
 - [Shared SharePoint or OneDrive inventory](#shared-sharepoint-or-onedrive-inventory)
@@ -190,10 +191,7 @@ under the Git-ignored export directory. This does not make the resulting
 inventory databases or matrix packages freely redistributable; see the
 [data-sharing boundary](docs/material_efficiency.md#audit-and-extension).
 
-The optional [manifest-selected port-input workflow](docs/port_inventory_runtime.md)
-connects external inventory variants to the existing export notebook. It adds
-inventory-basis steam, post-origin flue-gas capture and frozen input provenance.
-The option is disabled by default and retains the existing CE and geographic controls.
+The [PoR inventory workflow](#por-inventories-in-notebook-1) lets you compare economic and energy allocation while keeping the same circular economy and geographic settings.
 
 ## Where to start
 
@@ -202,7 +200,7 @@ The option is disabled by default and retains the existing CE and geographic con
 in `config.py` supplies package names, default years/regions and pathway aliases.
 Scenario dictionaries and all premise/Pathways calls remain in the notebooks.
 
-1. In notebook 1, check `PACKAGE_YEARS`, `BRIGHTWAY_YEARS` and optional
+1. In notebook 1, check `PACKAGE_YEARS_OVERRIDE`, `BRIGHTWAY_YEARS` and optional
    `BRIGHTWAY_SCENARIO_INDICES`. Review the explicit scenario dictionaries before
    running the existing database/package export cells.
 2. In notebook 2, select the scope and metals case, or set `PACKAGE_FILE` to an
@@ -323,14 +321,110 @@ flowchart LR
     I --> J[Scenario and geographic figures]
 ```
 
-For the PoR case, the normal execution order is:
+## PoR inventories in notebook 1
 
-1. Convert the CL and OCE ITOM workbooks with `0_convert_ITOM_por_to_iamc.py`.
-2. Review the scenario data, YAML mapping, and custom inventory workbook.
-3. Run `1_export_packages.ipynb` to assemble the prospective scenarios and create `results/datapackages/remind-transience_por.zip` and/or Brightway databases.
-4. Run `2_calc_impacts.ipynb` to calculate and export LCA results.
-5. Run `3_regionalization_impacts.ipynb` to compare the activity-location distribution of impacts.
-6. Run `4_edges_regionalized_impacts.ipynb` for location-specific water-scarcity, particulate-matter and acidification characterization using EDGES.
+In [notebook 1](1_export_packages.ipynb), select `ASSESSMENT_SCOPE = "por_polymers"` in step 2. Enable `create_db_package` for a Pathways ZIP, `create_dbs` for Brightway databases, or both. Step 4 skips port preparation for steel runs and when both exports are off.
+
+**Choose one mode in step 3.** Check the saved setting before running the notebook.
+
+| `POR_INPUT_MODE` | When to use it | What step 4 does |
+|---|---|---|
+| `"shared"` | You have a combined workbook and matching scenario CSV and YAML. | Stages and checks the workbook. Follow the [shared workflow](#quick-start-port-of-rotterdam) to refresh the CSV. |
+| `"build"` | You have the private source files and need a new inventory version. | Builds both allocation variants, then prepares CL and OCE for the selected variant. |
+| `"reuse"` | You already have a build and want to run it again or change allocation. | Reads the existing manifest and prepares a fresh set of scenario inputs. The raw builder files are unnecessary. |
+
+```mermaid
+flowchart TD
+    A["Private source files and clean reference workbook"] --> B["build · Generate both allocation variants"]
+    B --> C["Version folder · Excel inventories, YAML mappings and manifest.json"]
+    R["reuse · Select an existing version"] --> C
+    C --> D["Choose economic or energy allocation"]
+    E["ITOM workbooks · CL and OCE"] --> F["Verify files and convert both scenarios to IAMC"]
+    D --> F
+    F --> G["New prepared folder · Scenario data, inventory, mapping and applicable steam and CCS plans"]
+    S["shared · Stage existing workbook with its YAML and scenario CSV"] --> H["Apply scenario updates in premise"]
+    G --> H
+    H --> I["Link suppliers and trace carbon origins"]
+    I --> J["Apply eligible flue-gas capture and selected equipment measures"]
+    J --> K["Brightway databases"]
+    J --> L["Pathways ZIP"]
+    L --> M["Notebook 2 · Calculate impacts"]
+    M --> N["Notebook 3 · Examine activity locations"]
+    L --> O["Notebook 4 · Regionalized impacts with EDGES"]
+```
+
+### First build from private inputs
+
+1. **Point the builder to the raw files once.** Add a literal string to the repository's local `private_keys.py`. Replace the example with the folder **containing** the `inventories/` subfolder shown in the [private input layout](inventory_builder/README.md#private-input-layout).
+
+   ```python
+   POR_PRIVATE_INPUTS = "D:/private/por_inputs"
+   ```
+
+   A relative path in this file starts at the repository root. An environment variable of the same name takes precedence. Keep the source files private. Git ignores `private_keys.py`, but paths can also appear in saved notebook outputs.
+
+2. **Select a fresh version in step 3.** For example, to start with economic allocation, use
+
+   ```python
+   POR_INPUT_MODE = "build"
+   POR_INVENTORY_VERSION = "inv2026-12-16"
+   POR_INPUT_VARIANT = "itom-rebuild-economic"
+   ```
+
+   Check `POR_BUILD_REFERENCE` before building. The notebook points to a clean November workbook under the private input folder. If you supply another workbook, check that it does not already contain the rebuilt activities. Appending them twice causes duplicate activity errors. Set this option to `None` only when the repository's `inventories/lci-itom_por.xlsx` is a clean base.
+
+3. **Run step 4 and check the printed paths and years.** The notebook calls the [builder](inventory_builder/make_model_inputs.py) and [prepares the selected inventory](lca_transience/cases/por/por_inventory_inputs.py). Both versioned modes read the CL and OCE workbooks automatically. You can skip the terminal commands in the shared workflow.
+
+   Pathways uses the years common to the scope, scenario data and verified steam reference. For example, a reference covering 2030–2050 in five-year steps excludes 2025. Set `PACKAGE_YEARS_OVERRIDE = [2050]` for a short run. Explicit Pathways and Brightway years must be covered.
+
+4. **Continue through the export cells.** Step 4 prepares the inputs. The later cells create the actual databases or ZIP. Open the ZIP in [notebook 2](2_calc_impacts.ipynb) to calculate impacts.
+
+### Reuse a build and compare allocation methods
+
+Keep the version and output root unchanged. In step 3, switch to `POR_INPUT_MODE = "reuse"`. To compare how the same process burdens are divided among co-products, change `POR_INPUT_VARIANT` to `"itom-rebuild-energy"` and rerun from step 3 through export. Keep the scenario workbooks, years, capture and circular economy settings fixed for this comparison.
+
+**Give each comparison ZIP a distinct name.** The export name does not automatically include allocation or capture. Set `PATHWAYS_PACKAGE_BASENAME` in step 2 before each export, for example `"remind-transience_por_economic"` and `"remind-transience_por_energy"`. Select each resulting file explicitly with `PACKAGE_FILE` in notebook 2.
+
+Use a new version such as `inv2026-12-16a` when the underlying inventory data change. The builder never overwrites an existing version. If a build stopped before writing its manifest, fix the cause and use a fresh version.
+
+### Where the files go
+
+`POR_OUTPUT_ROOT = ROOT.parent / "por_private_outputs"` places generated inventories alongside the repository. Each build has one manifest listing the files and their checksums. Each preparation creates a separate timestamped folder for the chosen variant.
+
+```text
+project/
+├── lca_transience/
+│   ├── private_keys.py
+│   ├── scenario_data/                       CL and OCE workbooks
+│   └── results/datapackages/                Exported Pathways ZIPs
+└── por_private_outputs/
+    └── inv2026-12-16/
+        ├── manifest.json
+        ├── lci_itom-rebuild-economic_merged.xlsx
+        ├── lci_itom-rebuild-energy_merged.xlsx
+        ├── config_itom-rebuild-economic.yaml
+        ├── config_itom-rebuild-energy.yaml
+        ├── steam_native_reference.json
+        └── prepared/
+            └── itom-rebuild-economic_<UTC timestamp>/
+                ├── datapackage.json
+                ├── prepared_inputs.json
+                └── inputs/                  Frozen files, scenario CSV and plans
+```
+
+Keep the **whole version folder** for reuse. The manifest alone cannot reproduce a run. Record the CL and OCE workbook versions as well, since preparation reads them again on every run.
+
+### Optional settings in step 3
+
+| Setting | Behaviour |
+|---|---|
+| `POR_INPUT_MANIFEST = None` | Look for `<output root>/<version>/manifest.json`. An explicit file path is accepted only in `reuse` mode. |
+| `POR_SCENARIO_INPUTS = None` | Use the [converter's](0_convert_ITOM_por_to_iamc.py) CL and OCE filenames under `scenario_data/`. To override, provide both paths in a dictionary keyed by `"CL"` and `"OCE"`. |
+| `POR_NATIVE_STEAM_REFERENCE = None` | Verify and use the steam reference listed in the manifest. Older builds without one require an explicit reference. |
+| `POR_PREPARED_INPUTS_DIR = None` | Create a fresh folder under `prepared/`. An explicit destination must be new. |
+| `POR_ENABLE_CAPTURE = True` | Apply separate flue-gas capture where the prepared plan supports it. Set to `False` for a capture-off comparison. This leaves capture already embedded in process inventories unchanged. |
+
+See [port inventory preparation and checks](docs/port_inventory_runtime.md) for the transformation order, verification rules and command-line alternative.
 
 ## Repository structure
 
@@ -662,7 +756,7 @@ Complete this checklist before a full package build. It is faster to detect an i
 
 ### Datapackage alignment
 
-- [ ] `datapackages/datapackage_itom_por.json` points to the current combined CSV, YAML, and inventory workbook.
+- [ ] For `shared`, check the resources in `datapackages/datapackage_itom_por.json`. For `build` or `reuse`, check the selected variant and the generated `datapackage.json` in the prepared folder.
 - [ ] All active external modules are compatible with the configured ecoinvent version.
 - [ ] Every YAML production variable exists in the scenario data or has an intentional zero.
 - [ ] Every non-ecoinvent provider referenced by the YAML exists in the custom inventory workbook.
@@ -692,6 +786,8 @@ Complete this checklist before a full package build. It is faster to detect an i
 For a new mapping, begin with a smoke test. A successful import is not sufficient validation, but it exposes naming, schema, and linking failures much faster than a full run.
 
 ## Quick start: Port of Rotterdam
+
+**Steps 1 and 2 below apply to `POR_INPUT_MODE = "shared"`.** For `"build"` or `"reuse"`, follow [PoR inventories in notebook 1](#por-inventories-in-notebook-1) instead, then continue with [impact calculation](#4-calculate-impacts).
 
 The sequence below takes you from the supplied ITOM workbooks to an interpretable
 PoR result. It assumes that the CL/OCE files, custom inventories, licensed source
@@ -749,6 +845,7 @@ Changing only one of these resources can create missing pathways, unused scenari
 Open `1_export_packages.ipynb`, run it from top to bottom, and verify the user settings near the beginning:
 
 ```python
+POR_INPUT_MODE = "shared"
 create_db_package = True
 create_dbs = False
 NONFERROUS_METALS_SCENARIO = "baseline"
