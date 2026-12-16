@@ -515,7 +515,7 @@ despite different source: retain the full revision and `direct_url.json`.
 Run from the repository root:
 
 ```bash
-git clone https://github.com/tomterlouw/lca_transience.git
+git clone https://github.com/Laboratory-for-Energy-Systems-Analysis/lca_transience
 cd lca_transience
 conda env create -f lca_transience.yml
 conda activate lca_transience_255
