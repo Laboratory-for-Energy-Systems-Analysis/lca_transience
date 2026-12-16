@@ -167,3 +167,4 @@ scripts/*
 !scripts/por_poster_figures.py
 
 inventories/por_private_inputs*
+scenario_data/scenario_data_forecast*
