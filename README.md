@@ -389,7 +389,7 @@ Use a new version such as `inv2026-12-16a` when the underlying inventory data ch
 
 ### Where the files go
 
-`POR_OUTPUT_ROOT = ROOT.parent / "por_private_outputs"` places generated inventories alongside the repository. Each build has one manifest listing the files and their checksums. Each preparation creates a separate timestamped folder for the chosen variant.
+`POR_OUTPUT_ROOT = ROOT.parent / "por_private_outputs"` places generated inventories alongside the repository. Each build has one manifest listing the files and their checksums. Notebook 1 prepares each run separately under `ROOT.parent / "por_runs"` to keep temporary CCS checkpoint paths short on Windows.
 
 ```text
 project/
@@ -397,6 +397,11 @@ project/
 │   ├── private_keys.py
 │   ├── scenario_data/                       CL and OCE workbooks
 │   └── results/datapackages/                Exported Pathways ZIPs
+├── por_runs/
+│   └── <UTC timestamp>/
+│       ├── datapackage.json
+│       ├── prepared_inputs.json
+│       └── inputs/                          Frozen files, scenario CSV and plans
 └── por_private_outputs/
     └── inv2026-12-16/
         ├── manifest.json
@@ -404,12 +409,7 @@ project/
         ├── lci_itom-rebuild-energy_merged.xlsx
         ├── config_itom-rebuild-economic.yaml
         ├── config_itom-rebuild-energy.yaml
-        ├── steam_native_reference.json
-        └── prepared/
-            └── itom-rebuild-economic_<UTC timestamp>/
-                ├── datapackage.json
-                ├── prepared_inputs.json
-                └── inputs/                  Frozen files, scenario CSV and plans
+        └── steam_native_reference.json
 ```
 
 Keep the **whole version folder** for reuse. The manifest alone cannot reproduce a run. Record the CL and OCE workbook versions as well, since preparation reads them again on every run.
@@ -421,7 +421,7 @@ Keep the **whole version folder** for reuse. The manifest alone cannot reproduce
 | `POR_INPUT_MANIFEST = None` | Look for `<output root>/<version>/manifest.json`. An explicit file path is accepted only in `reuse` mode. |
 | `POR_SCENARIO_INPUTS = None` | Use the [converter's](0_convert_ITOM_por_to_iamc.py) CL and OCE filenames under `scenario_data/`. To override, provide both paths in a dictionary keyed by `"CL"` and `"OCE"`. |
 | `POR_NATIVE_STEAM_REFERENCE = None` | Verify and use the steam reference listed in the manifest. Older builds without one require an explicit reference. |
-| `POR_PREPARED_INPUTS_DIR = None` | Create a fresh folder under `prepared/`. An explicit destination must be new. |
+| `POR_PREPARED_INPUTS_DIR = None` | Create a fresh folder under `ROOT.parent / "por_runs"` each time step 4 runs. An explicit destination must be new. |
 | `POR_ENABLE_CAPTURE = True` | Apply separate flue-gas capture where the prepared plan supports it. Set to `False` for a capture-off comparison. This leaves capture already embedded in process inventories unchanged. |
 
 See [port inventory preparation and checks](docs/port_inventory_runtime.md) for the transformation order, verification rules and command-line alternative.

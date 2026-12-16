@@ -47,8 +47,8 @@ rebuilt activities.
 
    Leave `POR_NATIVE_STEAM_REFERENCE` and `POR_PREPARED_INPUTS_DIR` as `None`
    unless you want explicit overrides. Preparation uses the checksummed steam
-   reference in the build and creates a new folder beside the manifest at
-   `prepared/<variant>_<UTC timestamp>`.
+   reference in the build. Notebook 1 prepares a fresh folder under
+   `ROOT.parent / "por_runs"` to keep Windows checkpoint paths short.
 
 ## Private input layout
 

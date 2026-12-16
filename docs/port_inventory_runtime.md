@@ -39,10 +39,10 @@ private-input root into the build, and records its SHA-256 in the manifest.
 
 With no explicit steam-reference override, preparation requires that
 manifest-listed copy and verifies its hash. Older builds without it require
-an explicit `POR_NATIVE_STEAM_REFERENCE`; no substitute is inferred. With no
-explicit output override, preparation creates
-`<manifest folder>/prepared/<variant>_<UTC timestamp>`; it never reuses an
-existing folder. Select years within the reference's `valid_run_years`.
+an explicit `POR_NATIVE_STEAM_REFERENCE`. Notebook 1 defaults to a short path
+under `ROOT.parent / "por_runs"` for Windows checkpoint writes. The standalone
+CLI defaults to `<manifest folder>/prepared/<variant>_<UTC timestamp>`.
+Both require a fresh destination. Select years within the reference's `valid_run_years`.
 
 For the December 2026 build, a local `inventories/steam_native_reference_2025_2050.json`
 extends coverage to 2025. All four Dutch buyers' heat inputs matched the archived
