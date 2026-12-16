@@ -408,7 +408,8 @@ class SharedInventoryNotebookTests(unittest.TestCase):
         for builder_name in ("NewDatabase", "PathwaysDataPackage"):
             with self.subTest(builder=builder_name):
                 route = "if create_dbs:" if builder_name == "NewDatabase" else "if create_db_package:"
-                source = next(source for source in cells if route in source)
+                source = next(source for source in cells if source.lstrip().startswith(route)
+                              and f"pr.{builder_name}(" in source)
                 tree = ast.parse(source)
                 calls = [node for node in ast.walk(tree) if isinstance(node, ast.Call)]
                 builder = next(node for node in calls if isinstance(node.func, ast.Attribute)

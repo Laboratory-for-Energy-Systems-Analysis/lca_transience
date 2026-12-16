@@ -19,6 +19,8 @@ For `STEEL_VIEW = "market"`, the demand is the sum of route outputs within each 
 
 ## Three independent questions
 
+With `PACKAGE_FILE = None`, notebooks 2–4 select the most recently modified ZIP for the chosen scope, including sensitivity runs. Notebook 3 opens the newest notebook 2 result whose recorded ZIP checksum matches. For older exports without a checksum, set `RESULTS_FILE` directly. Notebook 4 uses the ZIP for a new calculation. In saved-result mode it can reopen an EDGES result without the ZIP.
+
 | Analysis | Input | What the result means |
 |---|---|---|
 | [3 · Geographic contributions](../3_regionalization_impacts.ipynb) | An ordinary result from step 6 of notebook 2 | The location of the contributing inventory activity. Choose one demand region if the result contains several. |

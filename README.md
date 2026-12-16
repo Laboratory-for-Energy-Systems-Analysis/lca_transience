@@ -2876,15 +2876,15 @@ Laboratory for Energy Systems Analysis
 
 ### Additional contributors
 
+- Aleksandr Gavrikov (PSI)
 - Romain Sacchi (PSI)
 - Christian Bauer (PSI)
-- Aleksandr Gavrikov (PSI)
 
 This work has been developed within the **TRANSIENCE Horizon Europe project** (Grant Agreement No. 101137606).
 
 The framework builds on Brightway, `premise`, `pathways`, ecoinvent, and scenario information supplied by TRANSIENCE project partners. The authors thank the model developers and data providers whose work makes the coupled assessment possible.
 
-The development of LCA-TRANSIENCE was supported by OpenAI’s ChatGPT (GPT-6), particularly for code development, refactoring, debugging, testing and documentation. All modelling decisions, assumptions and interpretations remain the responsibility of the authors.
+The development of LCA-TRANSIENCE was supported by OpenAI’s ChatGPT (GPT-6), particularly for code development, refactoring, debugging, testing, and documentation. All modelling decisions, assumptions and interpretations remain the responsibility of the authors.
 
 ## License and citation
 

@@ -131,7 +131,7 @@ class ExportNotebookSafetyTest(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         notebook = json.loads((root / "1_export_packages.ipynb").read_text(encoding="utf-8"))
         source = "\n".join("".join(cell["source"]) for cell in notebook["cells"]
-                      if cell["cell_type"] == "code" and "if create_dbs:" in "".join(cell["source"]))
+                      if cell["cell_type"] == "code" and "".join(cell["source"]).lstrip().startswith("if create_dbs:"))
         events = []
 
         class Registry(dict):
@@ -209,8 +209,8 @@ class ExportNotebookSafetyTest(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         notebook = json.loads((root / "1_export_packages.ipynb").read_text(encoding="utf-8"))
         cells = ["".join(c["source"]) for c in notebook["cells"] if c["cell_type"] == "code"]
-        brightway = "\n".join(source for source in cells if "if create_dbs:" in source)
-        package = "\n".join(source for source in cells if "if create_db_package:" in source)
+        brightway = "\n".join(source for source in cells if source.lstrip().startswith("if create_dbs:"))
+        package = "\n".join(source for source in cells if source.lstrip().startswith("if create_db_package:"))
         resource = object()
         inventory_snapshot = object()
         definitions = [{"model": "remind", "pathway": "test", "year": 2050,

@@ -234,7 +234,7 @@ class NotebookArtifactHandOffTests(unittest.TestCase):
                 self.assertTrue(selected.name.startswith(("results_", "poster_source_", "biogenic_poster_source_")))
                 self.assertEqual(namespace[nodes[-1].targets[0].id], str(output / "fixture.gzip"))
 
-    def test_notebook_three_loads_latest_ordinary_result_and_respects_explicit_selection(self):
+    def test_notebook_three_matches_latest_scope_zip_and_respects_explicit_selection(self):
         source = next(source for source in code_cells("3_regionalization_impacts.ipynb")
                       if "if RESULTS_FILE is None:" in source)
         tree = ast.parse(source)
@@ -246,20 +246,36 @@ class NotebookArtifactHandOffTests(unittest.TestCase):
             nodes.append(node)
         code = compile(ast.Module(body=nodes, type_ignores=[]), "ordinary_load", "exec")
         with tempfile.TemporaryDirectory(prefix="ordinary_load_") as directory:
-            output = Path(directory) / "impacts"
+            output = Path(directory).resolve() / "impacts"
             output.mkdir()
             first, latest = output / "results_first.gzip", output / "results_latest.gzip"
             for path, timestamp in ((first, 100), (latest, 200)):
                 path.write_bytes(b"fixture: no LCA content")
                 os.utime(path, (timestamp, timestamp))
-            resolver = lambda name: output / name
-            namespace = {"IMPACT_RESULTS_DIR": output, "RESULTS_FILE": None,
-                         "resolve_result_path": resolver}
-            exec(code, namespace)
-            self.assertEqual(namespace["results_path"], latest)
-            namespace["RESULTS_FILE"] = first.name
-            exec(code, namespace)
-            self.assertEqual(namespace["results_path"], first)
+            for name, timestamp in (("port.zip", 100), ("port_lifetime.zip", 200), ("steel.zip", 300)):
+                archive = output / name
+                archive.write_bytes(name.encode())
+                os.utime(archive, (timestamp, timestamp))
+            for result, name in ((first, "port_lifetime.zip"), (latest, "steel.zip")):
+                result.with_suffix(".gzip.lcia.json").write_text(json.dumps(
+                    {"datapackage_sha256": config._inventory_sha256(output / name)}))
+            namespace = dict(ASSESSMENT_SCOPES={"port": {"package": "port"}}, ASSESSMENT_SCOPE="port",
+                             PACKAGE_FILE=None, RESULTS_FILE=None, datetime=datetime,
+                             select_scope_package=config.select_scope_package,
+                             latest_impact_for_package=config.latest_impact_for_package,
+                             resolve_result_path=config.resolve_result_path)
+            with patch.multiple(config, PACKAGE_OUTPUT_DIR=output, IMPACT_RESULTS_DIR=output):
+                exec(code, namespace)
+                self.assertEqual(namespace["results_path"], first)
+                latest.with_suffix(".gzip.lcia.json").write_bytes(first.with_suffix(".gzip.lcia.json").read_bytes())
+                exec(code, namespace)
+                self.assertEqual(namespace["results_path"], latest)
+                namespace["PACKAGE_FILE"] = "port.zip"
+                with self.assertRaisesRegex(FileNotFoundError, "No notebook 2 result matches"):
+                    exec(code, namespace)
+                namespace["RESULTS_FILE"] = first.name
+                exec(code, namespace)
+                self.assertEqual(namespace["results_path"], first)
 
     def test_notebook_four_loads_only_edges_directory(self):
         source = next(source for source in code_cells("4_edges_regionalized_impacts.ipynb")

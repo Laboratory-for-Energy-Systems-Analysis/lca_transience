@@ -24,14 +24,9 @@ def notebook_cells():
 def notebook_controls(case="baseline"):
     """Read setup split across cells without executing datapackage/build steps."""
     cells = notebook_cells()
-    start = next(index for index, source in enumerate(cells) if "NONFERROUS_METALS_SCENARIO =" in source)
-    pieces = []
-    for source in cells[start:]:
-        if "itom_inventory_snapshot = None" in source:
-            continue
-        pieces.append(source.split("sps_op =", 1)[0])
-        if "sps_op =" in source:
-            break
+    # Input preparation between these two cells needs a separate scenario setup.
+    pieces = [source for source in cells if "NONFERROUS_METALS_SCENARIO =" in source
+              or "def load_selected_metal_steel_policy(" in source]
     tree = ast.parse("\n".join(pieces))
     # Test defaults must not depend on the user's current notebook selection.
     for node in ast.walk(tree):
@@ -217,8 +212,8 @@ class MetalsNotebookTest(unittest.TestCase):
                          pd=SimpleNamespace(DataFrame=lambda rows: SimpleNamespace(head=lambda count: rows)),
                          display=lambda rows: None)
         cells = notebook_cells()
-        brightway = "\n".join(text for text in cells if "if create_dbs:" in text)
-        package = "\n".join(text for text in cells if "if create_db_package:" in text)
+        brightway = "\n".join(text for text in cells if text.lstrip().startswith("if create_dbs:"))
+        package = "\n".join(text for text in cells if text.lstrip().startswith("if create_db_package:"))
 
         def attach_metal(builder, **options):
             self.assertIs(options["policy"], policy)

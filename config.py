@@ -116,6 +116,42 @@ def resolve_package_path(name):
     return _resolve_artifact_path(name, PACKAGE_OUTPUT_DIR)
 
 
+def select_scope_package(scope, package_file=None):
+    """Select an explicit ZIP or the most recently modified ZIP for this scope."""
+    if package_file:
+        path = resolve_package_path(package_file)
+        if not path.is_file():
+            raise FileNotFoundError(path)
+        return path
+    pattern = scope["package"] + "*.zip"
+    candidates = (p for p in PACKAGE_OUTPUT_DIR.glob(pattern) if p.is_file())
+    latest = max(candidates, key=lambda p: (p.stat().st_mtime_ns, p.name), default=None)
+    if latest is None:
+        raise FileNotFoundError(f"No {pattern} in {PACKAGE_OUTPUT_DIR}. Run notebook 1 or set PACKAGE_FILE.")
+    return latest
+
+
+def latest_impact_for_package(package):
+    """Match notebook 2 exports by ZIP contents, even if an archive name was reused."""
+    digest = _inventory_sha256(package)
+    for result in sorted(IMPACT_RESULTS_DIR.glob("results_*.gzip"),
+                         key=lambda p: (p.stat().st_mtime_ns, p.name), reverse=True):
+        sidecar = result.with_suffix(".gzip.lcia.json")
+        if not sidecar.is_file() or not result.is_file():
+            continue
+        try:
+            metadata = _json.loads(sidecar.read_text(encoding="utf-8"))
+        except (_json.JSONDecodeError, UnicodeDecodeError):
+            _warnings.warn(f"Skipping unreadable result metadata: {sidecar.name}")
+            continue
+        if isinstance(metadata, dict) and metadata.get("datapackage_sha256") == digest:
+            return result
+    raise FileNotFoundError(
+        f"No notebook 2 result matches {package.name}. Run notebook 2 for this ZIP "
+        "or set RESULTS_FILE explicitly to open a saved result."
+    )
+
+
 def resolve_result_path(name, *, edges=False):
     """Resolve an ordinary or EDGES result, keeping the two streams separate."""
     return _resolve_artifact_path(name, EDGES_RESULTS_DIR if edges else IMPACT_RESULTS_DIR)
