@@ -31,13 +31,15 @@ scripts
 *.log
 missing_classifications.csv
 
-# Keep only the repo-owned compatibility snapshots and their new tests tracked.
+# Keep compatibility documentation and tests public. Keep licensed inventories local.
 # Existing inventory workbooks, outputs and unrelated tests remain ignored.
 !inventories/
 inventories/*
 !inventories/compatibility/
 inventories/compatibility/*
-!inventories/compatibility/por_pv_ma.json
+/inventories/compatibility/por_pv_ma.json
+/pathways/inventories/
+/pathways_temp/inventories/
 !inventories/compatibility/README.md
 !tests/
 tests/*
