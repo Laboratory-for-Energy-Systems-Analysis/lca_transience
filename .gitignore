@@ -153,3 +153,4 @@ carbon_workflows
 !/tests/test_premise_source_validation.py
 !/tests/test_rebuilt_carbon_origins.py
 !/tests/test_shared_inventory.py
+!/tests/test_sensitivity.py
