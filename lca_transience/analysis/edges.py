@@ -10,6 +10,34 @@ from config import ROOT
 from lca_transience.analysis.demand import select_demand_variables, register_mass_units, steel_market_demand
 
 
+COUNTRIES = {country.alpha_2 for country in pycountry.countries} | {"XK"}
+
+
+def country_contributions(frame, demand_region, top_n=5):
+    """Rank other countries separately for each indicator, scenario and year."""
+    if not isinstance(top_n, int) or top_n < 1:
+        raise ValueError("TOP_COUNTRIES must be a positive integer.")
+    keys = ["scenario", "year", "method"]
+    # Keep model regions (including three-letter codes) out of national totals.
+    codes = frame.location.astype("string").fillna("").str.strip().str.split("-", n=1).str[0]
+    country = codes.where(codes.isin(COUNTRIES), "Unresolved")
+    if demand_region not in COUNTRIES:
+        country = country.mask(frame.location.eq(demand_region), demand_region)
+    data = frame.assign(country=country).groupby(keys + ["country"], observed=True, as_index=False)[
+        ["value", "absolute"]].sum()
+    totals = data.groupby(keys, observed=True)["absolute"].transform("sum")
+    data["absolute_share"] = data.absolute / totals.where(totals > 0)
+    data["is_country"] = data.country.isin(COUNTRIES)
+    other = data.is_country & data.country.ne(demand_region) & data.absolute.gt(0)
+    rank = data.loc[other].groupby(keys, observed=True)["absolute"].rank(ascending=False, method="first")
+    data["rank_other"] = rank.astype("Int64")
+    data["group"] = data.country.mask(other & data.rank_other.gt(top_n), "Other countries")
+    expected = frame.groupby(keys, observed=True)[["value", "absolute"]].sum().sort_index()
+    actual = data.groupby(keys, observed=True)[["value", "absolute"]].sum().reindex(expected.index)
+    np.testing.assert_allclose(actual, expected, rtol=1e-10, atol=1e-10)
+    return data
+
+
 def regional_checks(
     *,
     DEMAND_REGION,

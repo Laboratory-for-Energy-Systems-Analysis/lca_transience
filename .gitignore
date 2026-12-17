@@ -168,3 +168,4 @@ scripts/*
 
 inventories/por_private_inputs*
 scenario_data/scenario_data_forecast*
+lca_transience/plotting/natural_earth_110m.json

@@ -147,47 +147,112 @@ def regional_figures(
         fig.suptitle("Regionalized impacts of assessed PoR products" if is_por else "Regionalized impacts of European steel production", y=0.995, fontsize=11, fontweight="bold")
         return fig
 
-    def plot_composition(grouped, methods, year):
-        focus = grouped.loc[grouped["year"].eq(year)]
-        rows = [(scenario, method) for scenario in scenario_order(focus["scenario"]) for method in methods]
-        layout = pd.DataFrame(rows, columns=["scenario", "method"])
-        layout["x"] = np.arange(len(layout))
-        index = pd.MultiIndex.from_frame(layout[["scenario", "method"]])
-        shares = focus.pivot(index=["scenario", "method"], columns="scope", values="absolute_share")
-        shares = shares.reindex(index=index, columns=SCOPE_ORDER)
-        valid = shares.notna().any(axis=1).to_numpy()
-        fig, ax = plt.subplots(figsize=(max(7.2, 0.9 * len(layout)), 3.8))
-        bottom = np.zeros(len(layout))
-        for scope in SCOPE_ORDER:
-            values = shares[scope].fillna(0).to_numpy()
-            ax.bar(layout["x"], values, bottom=bottom, width=0.72, color=SCOPE_COLORS[scope],
-                   hatch=SCOPE_HATCHES[scope], edgecolor="white", linewidth=0.35)
-            for x, value, base in zip(layout["x"], values, bottom):
-                if value >= 0.08:
-                    ax.text(x, base + value / 2, f"{value:.0%}", ha="center", va="center",
-                            fontsize=7, color="#222222" if scope == SCOPE_ORDER[-1] else "white")
-            bottom += values
-        for index_s, scenario in enumerate(scenario_order(layout["scenario"])):
-            positions = layout.loc[layout["scenario"].eq(scenario), "x"]
-            ax.text(float(positions.mean()), 1.03, scenario_label(scenario), transform=ax.get_xaxis_transform(),
-                    ha="center", fontweight="bold", fontsize=9)
-            if index_s:
-                ax.axvline(float(positions.min()) - 0.5, color="#777777", linewidth=0.7)
-        for x in layout.loc[~valid, "x"]:
-            ax.text(x, 0.5, "n/a", ha="center")
-        short_titles = {
-            ("AWARE 2.0", "Country", "unspecified", "yearly"): "Water scarcity",
-            ("ImpactWorld+ 2.1", "Particulate matter formation", "midpoint"): "Particulate matter",
-            ("ImpactWorld+ 2.1", "Terrestrial acidification", "midpoint"): "Acidification",
-        }
-        ax.set_xticks(layout["x"], [textwrap.fill(short_titles.get(method, " / ".join(method)), 18)
-                                    for method in layout["method"]])
-        ax.set_ylim(0, 1)
-        ax.set_ylabel("Share of absolute exported contributions")
-        ax.yaxis.set_major_formatter(mpl.ticker.PercentFormatter(1))
-        ax.set_title(f"Geographic composition in {year}", loc="left", pad=32, fontweight="bold")
-        fig.legend(handles=scope_handles, loc="lower center", ncol=2, bbox_to_anchor=(0.5, 0))
-        fig.subplots_adjust(left=0.10, right=0.98, top=0.80, bottom=0.27)
+    def short_title(method):
+        return METHOD_TITLES.get(method, " / ".join(method)).split(" · ")[0]
+
+    def panel_data(table, method, scenario, year):
+        return table.loc[table.method.isin([method]) & table.year.eq(year)
+                         & table.scenario.eq(scenario)].sort_values("absolute", ascending=False)
+
+    def country_name(code):
+        return {"US": "United States", "GB": "United Kingdom", "RU": "Russia", "KR": "South Korea",
+                "XK": "Kosovo", "TR": "Türkiye", "IR": "Iran", "VN": "Vietnam"}.get(
+                    code, getattr(pycountry.countries.get(alpha_2=code), "name", code))
+
+    def plot_composition(table, methods, year):
+        scenarios = scenario_order(table.scenario)
+        fig, axes = plt.subplots(len(methods), len(scenarios), squeeze=False,
+                                figsize=(5.8 * len(scenarios), (1.35 + .245 * (TOP_COUNTRIES+3)) * len(methods)),
+                                layout="constrained")
+        for i, method in enumerate(methods):
+            for scenario, ax in zip(scenarios, axes[i]):
+                sub = panel_data(table, method, scenario, year)
+                ax.set_title(f"{scenario_label(scenario)}   {short_title(method)}", loc="left",
+                             color="#162e42", fontweight="bold", pad=9)
+                if sub.empty or not sub.absolute.sum():
+                    ax.text(.5, .5, "No contributions", transform=ax.transAxes, ha="center")
+                    ax.set_axis_off()
+                    continue
+                ranked = sub.loc[sub.rank_other.le(TOP_COUNTRIES)].sort_values("rank_other").country.tolist()
+                groups = ranked + [DEMAND_REGION, "Other countries", "Unresolved"]
+                values = sub.groupby("group").absolute_share.sum().reindex(groups, fill_value=0) * 100
+                labels = [textwrap.shorten(country_name(c), 22, placeholder="…") for c in ranked]
+                home = country_name(DEMAND_REGION) if DEMAND_REGION in ISO_COUNTRIES else DEMAND_REGION + " region"
+                labels += [home, "Other countries", "Broad / unknown"]
+                colors = ["#24718a"] * len(ranked) + ["#b96535", "#86afa9", "#acb7c3"]
+                y = np.arange(len(groups))
+                ax.barh(y, values, height=.67, color=colors)
+                ax.set_yticks(y, labels, fontsize=9)
+                ax.get_yticklabels()[len(ranked)].set_color("#a34f25")
+                ax.get_yticklabels()[len(ranked)].set_fontweight("bold")
+                ax.invert_yaxis()
+                ax.set(xticks=[0,25,50,75,100], xlim=(0,101))
+                ax.xaxis.set_major_formatter(mpl.ticker.PercentFormatter(100, decimals=0))
+                ax.tick_params(length=0, pad=5)
+                ax.tick_params(axis="x", labelbottom=False)
+                ax.grid(axis="x", color="#e4ebef", linewidth=.6)
+                ax.set_axisbelow(True)
+                ax.spines[:].set_visible(False)
+                for j, v in enumerate(values):
+                    label = "<0.1%" if 0 < v < .1 else f"{v:.1f}%"
+                    ax.text(v-1 if v > 84 else v+1, j, label, ha="right" if v > 84 else "left",
+                            va="center", fontsize=8.5, color="#162e42")
+        fig.suptitle(f"Country contributions in {year}", fontsize=15, fontweight="bold", color="#162e42")
+        fig.supxlabel("Share of absolute contributions   ·   Assessment location in orange   ·   Broad and unknown locations in grey",
+                     fontsize=8.5, color="#41556a", wrap=True)
+        return fig
+
+    def plot_country_maps(table, methods, year):
+        """Natural Earth 1:110m country outlines in the Equal Earth projection."""
+        import json
+        from matplotlib.collections import PolyCollection
+        outlines = json.loads(Path(__file__).with_name("natural_earth_110m.json").read_text())
+        def project(ring):
+            lon, lat = np.radians(np.asarray(ring)).T
+            t = np.arcsin(np.sqrt(3) / 2 * np.sin(lat))
+            a, b, c, d = 1.340264, -.081106, .000893, .003796
+            x = 2*np.sqrt(3)*lon*np.cos(t) / (3*(a+3*b*t**2+7*c*t**6+9*d*t**8))
+            return np.column_stack((x, t*(a+b*t**2+c*t**6+d*t**8)))
+        polygons = [(code, project(ring)) for code, rings in outlines.items() for ring in rings]
+        palette = ["#e6ebef", "#d3ece2", "#8ed4bf", "#3ea99e", "#167f89", "#115676", "#142f51"]
+        bins = [0, .1, 1, 5, 10, 20]
+        labels = ["No recorded share", "<0.1%", "0.1–1%", "1–5%", "5–10%", "10–20%", "≥20%"]
+        scenarios = scenario_order(table.scenario)
+        fig, axes = plt.subplots(len(methods), len(scenarios), squeeze=False,
+                                figsize=(6.1 * len(scenarios), 3.05 * len(methods)+1.36))
+        fig.subplots_adjust(left=.02, right=.98, top=1-.76/fig.get_figheight(),
+                            bottom=.63/fig.get_figheight(), wspace=.06, hspace=.27)
+        for i, method in enumerate(methods):
+            for ax, scenario in zip(axes[i], scenarios):
+                sub = panel_data(table, method, scenario, year)
+                ax.set_axis_off()
+                ax.set_title(f"{scenario_label(scenario)}   {short_title(method)}",
+                             loc="left", fontsize=10, fontweight="bold", color="#162e42")
+                if sub.empty or not sub.absolute.sum():
+                    ax.text(.5,.5,"No contributions",ha="center",transform=ax.transAxes)
+                    continue
+                shares = sub.loc[sub.is_country].set_index("country").absolute_share * 100
+                mapped = shares[shares.index.isin(outlines)]
+                colors = [palette[np.searchsorted(bins, shares.get(code, 0), side="right")]
+                          if shares.get(code, 0) > 0 else palette[0] for code, _ in polygons]
+                ax.add_collection(PolyCollection([p for _,p in polygons], facecolors=colors,
+                                                edgecolors="white", linewidth=.32))
+                ax.autoscale_view()
+                ax.margins(.005)
+                ax.set_aspect("equal")
+                broad = 100 - shares.sum()
+                small = shares.sum() - mapped.sum()
+                note = f"Mapped {mapped.sum():.1f}%     Regional or unknown {max(0, broad):.1f}%"
+                if small > .000001:
+                    note += "     No outline " + (f"{small:.1f}%" if small >= .1 else "<0.1%")
+                ax.text(.5, -.047, note, transform=ax.transAxes, ha="center", fontsize=8, color="#40556b")
+        fig.suptitle(f"Geography of supply-chain activities in {year}", fontsize=15,
+                     color="#162e42", fontweight="bold", y=1-.07/fig.get_figheight())
+        fig.legend(handles=[Patch(facecolor=c,label=l) for c,l in zip(palette,labels)],
+                   loc="lower center", bbox_to_anchor=(.5,.245/fig.get_figheight()),
+                   ncol=7 if len(scenarios)>1 else 4, fontsize=8, columnspacing=1.35)
+        fig.text(.5,.08/fig.get_figheight(),"Share of all absolute contributions, including unmapped locations in the denominator.   Boundaries: Natural Earth.",
+                 ha="center", color="#40556b", fontsize=7.5)
         return fig
 
     def country_display(location):
@@ -270,5 +335,6 @@ def regional_figures(
         plot_composition,
         plot_locations,
         plot_scenario_difference,
+        plot_country_maps,
         save_figure,
     )
