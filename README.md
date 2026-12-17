@@ -23,6 +23,30 @@ Circular-economy measures are an explicit part of the framework. Waste-derived f
 > [!NOTE]
 > **Recommended modelling version: premise 2.5.5.** The current recycling comparisons use this version because its metal-resource correction distinguishes secondary recovery from primary extraction. Earlier inspected inventories could wrongly assign direct virgin-resource flows to recycling activities. This recommendation is specific to the workflow and checks described below, not a claim that every inventory or indicator is now validated. See [why premise 2.5.5 is recommended](#why-premise-255-is-recommended).
 
+## Licensed inputs and local results
+
+The BSD licence covers the project code. Obtain the required background databases and
+partner files under their own terms. Keep those files on your machine. A fresh clone
+contains the notebooks, mappings and package descriptors. It needs local inputs before
+you can reproduce the calculations.
+
+1. Follow the environment setup below. Place authorised workbooks in
+   [inventories](inventories/README.md) and scenario files in `scenario_data/`.
+   Choose the files for your workflow. The PoR builder uses its own private inputs.
+2. For ecoinvent 3.12 cut-off, build the classification files once from your own
+   trusted Brightway project. From the repository root run
+   `python scripts/build_local_classifications.py --project-db "PATH/TO/PROJECT/lci/databases.db"`.
+   The script reads activity metadata from the local database in read-only mode.
+   It replaces the two local JSON catalogues in `configuration_file/`. Skip this step
+   if you already have the matching catalogues. Rebuild after replacing the source database.
+3. Run notebook 1 to export packages, then notebook 2 for results. See the
+   workflow guide below for regional analyses. Keep numerical results and executed
+   notebook copies locally. Clear notebook outputs before committing.
+
+Run `python scripts/check_public_files.py` after staging files and before committing.
+The check detects known private paths and notebook outputs in the Git index.
+Review new files separately for third-party restrictions.
+
 ## Choose a workflow
 
 Start Jupyter in the repository root. Use a fresh kernel and run each selected notebook from the top. The first cells show the settings for that notebook. A change in one notebook does not automatically update another.

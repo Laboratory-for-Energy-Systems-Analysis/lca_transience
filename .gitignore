@@ -30,11 +30,13 @@ scripts
 /results/
 *.log
 missing_classifications.csv
+configuration_file/ecoinvent_312_classification_catalog.json
 
 # Keep compatibility documentation and tests public. Keep licensed inventories local.
 # Existing inventory workbooks, outputs and unrelated tests remain ignored.
 !inventories/
 inventories/*
+inventories/lci-*
 !inventories/compatibility/
 inventories/compatibility/*
 /inventories/compatibility/por_pv_ma.json
@@ -91,7 +93,6 @@ tests/*
 !tests/test_forecast_steel_conversion.py
 !tests/test_lifetime_extension.py
 !tests/test_material_efficiency.py
-!inventories/lci-forecast_steel.xlsx
 !docs/
 docs/*
 !docs/forecast_steel.md
@@ -171,3 +172,19 @@ scripts/*
 inventories/por_private_inputs*
 scenario_data/scenario_data_forecast*
 lca_transience/plotting/natural_earth_110m.json
+
+# Local data, including generated classifications and analysis exports
+!inventories/README.md
+/inventories/*.xls*
+/configuration_file/por_classification_references.json
+/configuration_file/*.json.tmp
+/pathways/
+/figs/**/*.csv
+/figs/**/*.xlsx
+/figs/**/*.json
+A_matrix.csv
+B_matrix.csv
+A_matrix_index.csv
+B_matrix_index.csv
+!scripts/build_local_classifications.py
+!scripts/check_public_files.py
